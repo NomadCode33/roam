@@ -9,6 +9,7 @@ import { useToast } from '@/components/toast/ToastProvider';
 import { requestResend } from '@/lib/resend-confirmation';
 import { useCooldown, cooldownMessage } from '@/lib/use-cooldown';
 import PasswordField from '@/components/auth/PasswordField';
+import Captcha from '@/components/auth/Captcha';
 
 function loginMessage(error) {
   switch (error.code) {
@@ -18,6 +19,8 @@ function loginMessage(error) {
       return 'Please confirm your email first. Check your inbox and spam folder for the link.';
     case 'over_request_rate_limit':
       return 'Too many attempts. Please wait a few minutes and try again.';
+    case 'captcha_failed':
+      return "We couldn't verify you're human. Please reload the page and try again.";
     default:
       return 'We could not sign you in. Please try again.';
   }
@@ -32,6 +35,8 @@ export default function Login() {
   const [needsConfirm, setNeedsConfirm] = useState(false);
   const [resending, setResending] = useState(false);
   const [problem, setProblem] = useState(null);
+  const [captchaToken, setCaptchaToken] = useState(null);
+  const [captchaReset, setCaptchaReset] = useState(0);
   const { secondsLeft: resendWait, start: startResendWait } = useCooldown('resend-confirmation');
 
   const reportProblem = (field, message, focusId = field) => {
@@ -69,7 +74,11 @@ export default function Login() {
     setLoading(true);
 
     try {
-      const { error } = await supabase.auth.signInWithPassword({ email, password });
+      const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password,
+        options: { captchaToken: captchaToken ?? undefined },
+      });
       if (error) {
         setNeedsConfirm(error.code === 'email_not_confirmed');
         toast.error(loginMessage(error));
@@ -81,6 +90,8 @@ export default function Login() {
       toast.error('Network error. Please try again.');
     } finally {
       setLoading(false);
+      setCaptchaToken(null);
+      setCaptchaReset((n) => n + 1);
     }
   };
 
@@ -99,8 +110,10 @@ export default function Login() {
     }
 
     setResending(true);
-    const result = await requestResend(email.trim());
+    const result = await requestResend(email.trim(), captchaToken);
     setResending(false);
+    setCaptchaToken(null);
+    setCaptchaReset((n) => n + 1);
     if (result.ok) {
       toast.success(result.message);
       startResendWait();
@@ -165,6 +178,12 @@ export default function Login() {
           )}
 
           <Link href="/forgot-password" className="forgot">Forgot password?</Link>
+          <Captcha
+            onToken={setCaptchaToken}
+            onExpire={() => setCaptchaToken(null)}
+            onError={() => toast.error("We couldn't load the verification. Please reload the page and try again.")}
+            resetKey={captchaReset}
+          />
           <button type="submit" className="submit-btn" disabled={loading}>
             {loading ? 'Signing in...' : 'Sign in'}
           </button>

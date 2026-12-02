@@ -5,11 +5,14 @@ import Link from 'next/link';
 import { useToast } from '@/components/toast/ToastProvider';
 import { requestPasswordReset } from '@/lib/request-password-reset';
 import { useCooldown, cooldownMessage } from '@/lib/use-cooldown';
+import Captcha from '@/components/auth/Captcha';
 
 export default function ForgotPassword() {
   const toast = useToast();
   const [email, setEmail] = useState('');
   const [loading, setLoading] = useState(false);
+  const [captchaToken, setCaptchaToken] = useState(null);
+  const [captchaReset, setCaptchaReset] = useState(0);
   const { secondsLeft, start } = useCooldown('forgot-password');
   const counting = secondsLeft > 0;
 
@@ -28,8 +31,10 @@ export default function ForgotPassword() {
     }
 
     setLoading(true);
-    const result = await requestPasswordReset(email.trim());
+    const result = await requestPasswordReset(email.trim(), captchaToken);
     setLoading(false);
+    setCaptchaToken(null);
+    setCaptchaReset((n) => n + 1);
 
     if (result.ok) {
       toast.success(result.message);
@@ -59,6 +64,12 @@ export default function ForgotPassword() {
               autoComplete="email"
             />
           </div>
+          <Captcha
+            onToken={setCaptchaToken}
+            onExpire={() => setCaptchaToken(null)}
+            onError={() => toast.error("We couldn't load the verification. Please reload the page and try again.")}
+            resetKey={captchaReset}
+          />
           <button
             type="submit"
             className={counting ? 'submit-btn is-cooling' : 'submit-btn'}

@@ -7,6 +7,7 @@ import { IconBrandGoogle } from '@tabler/icons-react';
 import { supabase } from '../../../lib/supabase';
 import { useToast } from '@/components/toast/ToastProvider';
 import PasswordField from '@/components/auth/PasswordField';
+import Captcha from '@/components/auth/Captcha';
 import { MIN_PASSWORD_LENGTH, passwordProblem } from '@/lib/password-policy';
 
 const currentYear = new Date().getFullYear();
@@ -25,6 +26,8 @@ export default function Signup() {
   const [tosAccepted, setTosAccepted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [problem, setProblem] = useState(null);
+  const [captchaToken, setCaptchaToken] = useState(null);
+  const [captchaReset, setCaptchaReset] = useState(0);
 
   const dobInvalid = problem?.field === 'dob' && (!dobMonth || !dobDay || !dobYear);
 
@@ -94,7 +97,8 @@ export default function Signup() {
           email,
           password,
           dateOfBirth,
-          tosAccepted
+          tosAccepted,
+          captchaToken
         })
       });
 
@@ -110,6 +114,8 @@ export default function Signup() {
       toast.error('Network error. Please try again.');
     } finally {
       setLoading(false);
+      setCaptchaToken(null);
+      setCaptchaReset((n) => n + 1);
     }
   };
 
@@ -240,6 +246,13 @@ export default function Signup() {
             )}
           </div>
 
+          <Captcha
+            onToken={setCaptchaToken}
+            onExpire={() => setCaptchaToken(null)}
+            onError={() => toast.error("We couldn't load the verification. Please reload the page and try again.")}
+            resetKey={captchaReset}
+          />
+          
           <button type="submit" className="submit-btn" disabled={loading}>
             {loading ? 'Creating account...' : 'Create account'}
           </button>
