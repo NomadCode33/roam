@@ -35,6 +35,9 @@ function classifySignupError(error) {
   if (code === 'weak_password') {
     return fail(400, 'weak_password', 'Please choose a stronger password.');
   }
+  if (code === 'captcha_failed') {
+    return fail(400, 'captcha_failed', "We couldn't verify you're human. Please reload the page and try again.");
+  }
 
   Sentry.captureException(error);
 
@@ -46,7 +49,7 @@ function classifySignupError(error) {
 
 async function handler(req) {
   const body = await req.json();
-  const { email, password, dateOfBirth, tosAccepted } = body;
+  const { email, password, dateOfBirth, tosAccepted, captchaToken } = body;
 
   if (!tosAccepted) {
     return fail(400, 'tos_required', 'You must accept the Terms and Privacy Policy.');
@@ -107,6 +110,7 @@ async function handler(req) {
         tos_accepted_at: tosAcceptedAt,
       },
       emailRedirectTo: `${origin}/auth/callback`,
+      captchaToken: typeof captchaToken === 'string' ? captchaToken : undefined,
     },
   });
 

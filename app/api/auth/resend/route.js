@@ -10,6 +10,9 @@ import * as Sentry from '@sentry/nextjs';
 const SUCCESS_MESSAGE =
   'If that address has an unconfirmed account, a new confirmation link is on its way. It can take a minute, so check your spam folder too.';
 
+const CAPTCHA_MESSAGE =
+  "We couldn't verify you're human. Please reload the page and try again.";
+
 function fail(status, code, error) {
   return NextResponse.json({ error, code }, { status });
 }
@@ -23,6 +26,7 @@ async function handler(req) {
   }
 
   const email = body?.email;
+  const captchaToken = typeof body?.captchaToken === 'string' ? body.captchaToken : undefined;
   if (typeof email !== 'string' || !/^\S+@\S+\.\S+$/.test(email.trim())) {
     return fail(400, 'invalid_email', 'Please enter a valid email address.');
   }
@@ -51,7 +55,7 @@ async function handler(req) {
   const { error } = await supabase.auth.resend({
     type: 'signup',
     email: email.trim(),
-    options: { emailRedirectTo: `${origin}/auth/callback` },
+    options: { emailRedirectTo: `${origin}/auth/callback`, captchaToken },
   });
 
   if (error) {
@@ -60,6 +64,10 @@ async function handler(req) {
       code === 'over_email_send_rate_limit' ||
       code === 'over_request_rate_limit' ||
       status === 429;
+
+    if (code === 'captcha_failed') {
+      return fail(400, 'captcha_failed', CAPTCHA_MESSAGE);
+    }
 
     if (code === 'unexpected_failure' || status >= 500) {
       Sentry.captureException(error);
