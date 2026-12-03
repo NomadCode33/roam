@@ -4,6 +4,8 @@ import { useEffect, useRef } from 'react';
 
 const TURNSTILE_SRC =
   'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+const WIDGET_MIN_WIDTH = 300;
+const WIDGET_HEIGHT = 65;
 
 let scriptPromise = null;
 
@@ -28,6 +30,7 @@ function loadTurnstile() {
 
 export default function Captcha({ onToken, onExpire, onError, resetKey = 0 }) {
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
+  const outerRef = useRef(null);
   const boxRef = useRef(null);
   const widgetIdRef = useRef(null);
   const handlersRef = useRef({ onToken, onExpire, onError });
@@ -77,6 +80,31 @@ export default function Captcha({ onToken, onExpire, onError, resetKey = 0 }) {
     };
   }, [siteKey]);
 
+  // Shrink the 300px-minimum widget to fit a narrower column.
+  useEffect(() => {
+    const outer = outerRef.current;
+    const box = boxRef.current;
+    if (!siteKey || !outer || !box || typeof ResizeObserver === 'undefined') {
+      return undefined;
+    }
+    const fit = () => {
+      const available = outer.clientWidth;
+      const scale =
+        available > 0 && available < WIDGET_MIN_WIDTH
+          ? available / WIDGET_MIN_WIDTH
+          : 1;
+      box.style.width = scale < 1 ? `${WIDGET_MIN_WIDTH}px` : '100%';
+      box.style.transformOrigin = 'top left';
+      box.style.transform = scale < 1 ? `scale(${scale})` : 'none';
+      outer.style.height = scale < 1 ? `${WIDGET_HEIGHT * scale}px` : '';
+      outer.style.minHeight = `${WIDGET_HEIGHT * scale}px`;
+    };
+    fit();
+    const observer = new ResizeObserver(fit);
+    observer.observe(outer);
+    return () => observer.disconnect();
+  }, [siteKey]);
+
   // A new resetKey means: get a fresh challenge (tokens are single-use).
   useEffect(() => {
     if (lastResetKeyRef.current === resetKey) return;
@@ -90,10 +118,12 @@ export default function Captcha({ onToken, onExpire, onError, resetKey = 0 }) {
 
   return (
     <div
-      ref={boxRef}
+      ref={outerRef}
       role="group"
       aria-label="Human verification"
-      style={{ minHeight: 65, margin: '12px 0' }}
-    />
+      style={{ minHeight: WIDGET_HEIGHT, margin: '12px 0', overflow: 'hidden' }}
+    >
+      <div ref={boxRef} />
+    </div>
   );
 }
