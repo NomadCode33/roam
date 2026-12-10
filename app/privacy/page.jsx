@@ -113,11 +113,12 @@ export default function Privacy() {
             <section id="mode-and-place">
               <h2>Mode and Place of Processing the Data</h2>
               <h3>Methods of processing</h3>
-              <p>The Owner takes appropriate security measures to prevent unauthorized access, disclosure, modification, or unauthorized destruction of the Data. Data processing is carried out using computers and/or IT tools, following organizational procedures strictly related to the purposes indicated. In addition to the Owner, Data may in some cases be accessible to certain types of persons in charge of the operation of this Application (administration, sales, marketing, legal, system administration) or to external parties (technical service providers, mail carriers, hosting providers, IT companies, communications agencies) appointed, where necessary, as Data Processors. An updated list of these parties may be requested from the Owner at any time.</p>
+              <p>The Owner takes appropriate security measures to prevent unauthorized access, disclosure, modification, or unauthorized destruction of the Data. Data processing is carried out using computers and/or IT tools, following organizational procedures strictly related to the purposes indicated. In addition to the Owner, Data may in some cases be accessible to external parties (technical service providers, mail carriers, hosting providers, IT companies, communications agencies) appointed, where necessary, as Data Processors. An updated list of these parties may be requested from the Owner at any time.</p>
               <h3>Place</h3>
-              <p>Data is processed at the Owner's operating offices and in any other places where the parties involved in processing are located. Depending on the User's location, data transfers may involve transferring Data to a country other than their own — see the relevant sections below for details on where transferred Data is processed.</p>
+              <p>Data is processed at the Owner's place of operation in Tacoma, WA, United States, and in any other places where the parties involved in processing are located. Depending on the User's location, data transfers may involve transferring Data to a country other than their own — see the relevant sections below for details on where transferred Data is processed.</p>
               <h3>Retention time</h3>
               <p>Unless specified otherwise, Personal Data is processed and stored for as long as required by the purpose it was collected for, and may be retained longer where required by law or based on User consent.</p>
+              <p>To limit abuse, sign-up, login, and password-reset requests are rate-limited. For this we temporarily keep a normalized form of the email address and the IP address in our rate-limiting service (Upstash) for up to two hours.</p>
             </section>
 
             <section id="purpose-of-processing">
@@ -202,12 +203,12 @@ export default function Privacy() {
 
               <details className="sub-processor">
                 <summary>
-                  <span>Resend<div className="meta-line">Resend · United States</div></span>
+                  <span>Google email delivery (Gmail SMTP)<div className="meta-line">Google LLC · United States</div></span>
                 </summary>
                 <div className="body">
-                  <p>Delivers transactional email on the Owner's behalf, such as account verification, notifications, and password reset messages.</p>
-                  <p><strong>Personal Data processed:</strong> email address, and the content of transactional messages sent to you.</p>
-                  <p><strong>Privacy Policy:</strong> <a href="https://resend.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">resend.com/legal/privacy-policy</a></p>
+                  <p>Delivers account emails, such as sign-up confirmation, password reset, and security notices, on the Owner&apos;s behalf.</p>
+                  <p><strong>Personal Data processed:</strong> email address and the content of the message.</p>
+                  <p><strong>Privacy Policy:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a></p>
                 </div>
               </details>
 
@@ -219,6 +220,39 @@ export default function Privacy() {
                   <p>Provides error tracking and crash monitoring so the Owner can identify and fix issues with the Application.</p>
                   <p><strong>Personal Data processed:</strong> device and browser information, IP address, and technical logs generated at the time of an error.</p>
                   <p><strong>Privacy Policy:</strong> <a href="https://sentry.io/privacy/" target="_blank" rel="noopener noreferrer">sentry.io/privacy</a></p>
+                </div>
+              </details>
+
+              <details className="sub-processor">
+                <summary>
+                  <span>Vercel<div className="meta-line">Vercel Inc. · United States</div></span>
+                </summary>
+                <div className="body">
+                  <p>Hosts the Application and delivers its pages and API routes.</p>
+                  <p><strong>Personal Data processed:</strong> IP address, request logs, and browser and device information.</p>
+                  <p><strong>Privacy Policy:</strong> <a href="https://vercel.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">vercel.com/legal/privacy-policy</a></p>
+                </div>
+              </details>
+
+              <details className="sub-processor">
+                <summary>
+                  <span>Cloudflare Turnstile<div className="meta-line">Cloudflare, Inc. · United States</div></span>
+                </summary>
+                <div className="body">
+                  <p>Protects the sign-up, log-in, and password-reset forms from automated abuse by checking that a visitor is a real person.</p>
+                  <p><strong>Personal Data processed:</strong> IP address, TLS fingerprint, User-Agent, and other browser and device signals collected during the check.</p>
+                  <p><strong>Privacy Policy:</strong> <a href="https://www.cloudflare.com/turnstile-privacy-policy/" target="_blank" rel="noopener noreferrer">cloudflare.com/turnstile-privacy-policy</a></p>
+                </div>
+              </details>
+
+              <details className="sub-processor">
+                <summary>
+                  <span>Upstash Redis<div className="meta-line">Upstash, Inc. · United States</div></span>
+                </summary>
+                <div className="body">
+                  <p>Stores short-lived counters used to limit repeated sign-up, log-in, and password-reset requests.</p>
+                  <p><strong>Personal Data processed:</strong> a normalized form of the email address and the IP address, kept temporarily for up to two hours.</p>
+                  <p><strong>Privacy Policy:</strong> <a href="https://upstash.com/trust/privacy.html" target="_blank" rel="noopener noreferrer">upstash.com/trust/privacy</a></p>
                 </div>
               </details>
 
