@@ -14,9 +14,9 @@ export default function Terms() {
           <h2>Agreement to Our Legal Terms</h2>
           <p>We are Roam ("<strong>Company</strong>," "<strong>we</strong>," "<strong>us</strong>," "<strong>our</strong>"), an online project operated out of Tacoma, WA, United States.</p>
           <p>We operate the website <a href="https://roam-dusky-alpha.vercel.app">https://roam-dusky-alpha.vercel.app</a> (the "<strong>Site</strong>"), the mobile application Roam (the "<strong>App</strong>"), as well as any other related products and services that refer or link to these legal terms (the "<strong>Legal Terms</strong>") (collectively, the "<strong>Services</strong>").</p>
-          <p>You can contact us by phone at 206-476-7818 or by email at <a href="mailto:nomadcode33@gmail.com">nomadcode33@gmail.com</a>.</p>
+          <p>You can contact us by email at <a href="mailto:roamsupportcenter@gmail.com">roamsupportcenter@gmail.com</a>.</p>
           <p>These Legal Terms constitute a legally binding agreement made between you, whether personally or on behalf of an entity ("<strong>you</strong>"), and Roam, concerning your access to and use of the Services. You agree that by accessing the Services, you have read, understood, and agreed to be bound by all of these Legal Terms. IF YOU DO NOT AGREE WITH ALL OF THESE LEGAL TERMS, THEN YOU ARE EXPRESSLY PROHIBITED FROM USING THE SERVICES AND YOU MUST DISCONTINUE USE IMMEDIATELY.</p>
-          <p>We will provide you with prior notice of any scheduled changes to the Services you are using. The modified Legal Terms will become effective upon posting or notifying you by <a href="mailto:nomadcode33@gmail.com">nomadcode33@gmail.com</a>, as stated in the email message. By continuing to use the Services after the effective date of any changes, you agree to be bound by the modified terms.</p>
+          <p>We will provide you with prior notice of any scheduled changes to the Services you are using. The modified Legal Terms will become effective upon posting or notifying you by email, as stated in the email message. By continuing to use the Services after the effective date of any changes, you agree to be bound by the modified terms.</p>
           <p>The Services are intended for users who are at least 13 years of age. All users who are minors in the jurisdiction in which they reside (generally under the age of 18) must have the permission of, and be directly supervised by, their parent or guardian to use the Services. If you are a minor, you must have your parent or guardian read and agree to these Legal Terms prior to you using the Services.</p>
           <p>We recommend that you print a copy of these Legal Terms for your records.</p>
         </section>
@@ -74,7 +74,7 @@ export default function Terms() {
           </ul>
           <p>solely for your personal, non-commercial use or internal business purpose.</p>
           <p>Except as set out in this section or elsewhere in our Legal Terms, no part of the Services and no Content or Marks may be copied, reproduced, aggregated, republished, uploaded, posted, publicly displayed, encoded, translated, transmitted, distributed, sold, licensed, or otherwise exploited for any commercial purpose whatsoever, without our express prior written permission.</p>
-          <p>If you wish to make any use of the Services, Content, or Marks other than as set out in this section or elsewhere in our Legal Terms, please address your request to: <a href="mailto:nomadcode33@gmail.com">nomadcode33@gmail.com</a>. If we ever grant you the permission to post, reproduce, or publicly display any part of our Services or Content, you must identify us as the owners or licensors of the Services, Content, or Marks and ensure that any copyright or proprietary notice appears or is visible on posting, reproducing, or displaying our Content.</p>
+          <p>If you wish to make any use of the Services, Content, or Marks other than as set out in this section or elsewhere in our Legal Terms, please address your request to: <a href="mailto:roamsupportcenter@gmail.com">roamsupportcenter@gmail.com</a>. If we ever grant you the permission to post, reproduce, or publicly display any part of our Services or Content, you must identify us as the owners or licensors of the Services, Content, or Marks and ensure that any copyright or proprietary notice appears or is visible on posting, reproducing, or displaying our Content.</p>
           <p>We reserve all rights not expressly granted to you in and to the Services, Content, and Marks.</p>
           <p>Any breach of these Intellectual Property Rights will constitute a material breach of our Legal Terms and your right to use our Services will terminate immediately.</p>
 
@@ -430,8 +430,7 @@ export default function Terms() {
             Roam<br />
             Tacoma, WA <br />
             United States<br />
-            Phone: 206-476-7818<br />
-            Email: <a href="mailto:nomadcode33@gmail.com">nomadcode33@gmail.com</a>
+            Email: <a href="mailto:roamsupportcenter@gmail.com">roamsupportcenter@gmail.com</a>
           </p>
         </section>
 
