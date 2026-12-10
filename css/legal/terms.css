@@ -110,7 +110,7 @@
    MAIN CONTAINER
    ============================================================ */
 
-.terms-page main {
+.terms-page > div {
   max-width: 820px;
   margin: 0 auto;
   padding: 56px 32px 120px;
@@ -385,7 +385,7 @@
     padding: 64px 20px 40px;
   }
 
-  .terms-page main {
+  .terms-page > div {
     padding: 40px 20px 80px;
   }
 
