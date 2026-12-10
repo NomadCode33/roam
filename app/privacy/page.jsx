@@ -11,7 +11,7 @@ export default function Privacy() {
           <div className="hero-meta">
             <span><strong>Last updated</strong> · July 30, 2026</span>
             <span><strong>Owner</strong> · Roam, Tacoma, WA, USA</span>
-            <span><strong>Contact</strong> · nomadcode33@gmail.com</span>
+            <span><strong>Contact</strong> · roamsupportcenter@gmail.com</span>
           </div>
         </div>
       </div>
@@ -80,7 +80,7 @@ export default function Privacy() {
             <section id="owner-and-data-controller">
               <h2>Owner and Data Controller</h2>
               <p><strong>Roam</strong><br />Tacoma, WA, USA</p>
-              <p><strong>Owner contact email:</strong> nomadcode33@gmail.com</p>
+              <p><strong>Owner contact email:</strong> roamsupportcenter@gmail.com</p>
             </section>
 
             <section id="types-of-data">
@@ -337,10 +337,10 @@ export default function Privacy() {
               </div>
 
               <div className="action-grid">
-                <a className="action-card" href="mailto:nomadcode33@gmail.com?subject=Right%20of%20access">Request access to your data →</a>
-                <a className="action-card" href="mailto:nomadcode33@gmail.com?subject=Right%20to%20rectification">Correct your data →</a>
-                <a className="action-card" href="mailto:nomadcode33@gmail.com?subject=Right%20to%20be%20forgotten">Request deletion →</a>
-                <a className="action-card" href="mailto:nomadcode33@gmail.com?subject=Right%20to%20data%20portability">Export your data →</a>
+                <a className="action-card" href="mailto:roamsupportcenter@gmail.com?subject=Right%20of%20access">Request access to your data →</a>
+                <a className="action-card" href="mailto:roamsupportcenter@gmail.com?subject=Right%20to%20rectification">Correct your data →</a>
+                <a className="action-card" href="mailto:roamsupportcenter@gmail.com?subject=Right%20to%20be%20forgotten">Request deletion →</a>
+                <a className="action-card" href="mailto:roamsupportcenter@gmail.com?subject=Right%20to%20data%20portability">Export your data →</a>
               </div>
             </section>
 
@@ -349,7 +349,7 @@ export default function Privacy() {
       </div>
 
       <footer className="doc-footer">
-        <p>Roam · Tacoma, WA, USA · <a href="mailto:nomadcode33@gmail.com">nomadcode33@gmail.com</a></p>
+        <p>Roam · Tacoma, WA, USA · <a href="mailto:roamsupportcenter@gmail.com">roamsupportcenter@gmail.com</a></p>
       </footer>
     </main>
   );
