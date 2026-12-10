@@ -21,6 +21,7 @@ export default async function CheckEmail() {
         <ul className="check-email-list">
           <li>Don&apos;t see it? Check your spam or junk folder.</li>
           <li>Add <strong>roamnoreply@gmail.com</strong> to your contacts or safe senders.</li>
+          <li>Still nothing after a few minutes? Email us at <a href="mailto:roamsupportcenter@gmail.com">roamsupportcenter@gmail.com</a>.</li>
           <li>The link works once.</li>
         </ul>
         <ResendForm />
