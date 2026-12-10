@@ -9,7 +9,7 @@ export default function Privacy() {
           <h1>Privacy Policy of Roam</h1>
           <p>This policy explains what data we collect, why we collect it, and what rights you have over it. We've tried to write it in plain language — not just legal boilerplate.</p>
           <div className="hero-meta">
-            <span><strong>Last updated</strong> · July 30, 2026</span>
+            <span><strong>Last updated</strong> · December 10, 2026</span>
             <span><strong>Owner</strong> · Roam, Tacoma, WA, USA</span>
             <span><strong>Contact</strong> · roamsupportcenter@gmail.com</span>
           </div>

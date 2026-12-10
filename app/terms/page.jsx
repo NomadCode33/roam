@@ -5,7 +5,7 @@ export default function Terms() {
     <main id="main-content" tabIndex={-1} className="terms-page">
       <header>
         <h1>Terms and Conditions</h1>
-        <p><strong>Last updated</strong> July 31, 2026</p>
+        <p><strong>Last updated</strong> December 10, 2026</p>
       </header>
 
       <div>
