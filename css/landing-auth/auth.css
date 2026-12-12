@@ -100,6 +100,19 @@ Due to tailwind we have to do this math:
   font-size: 1.125rem;            /* 18px */
 }
 
+.oauth-note {
+  margin: 0.25rem 0 0;
+  font-size: 0.75rem;             /* 12px */
+  line-height: 1.5;
+  text-align: center;
+  color: #6b7280;
+}
+
+.oauth-note a {
+  color: #5C4E9E;
+  text-decoration: underline;
+}
+
 .divider {
   display: flex;
   align-items: center;

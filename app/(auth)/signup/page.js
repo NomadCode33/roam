@@ -125,10 +125,19 @@ export default function Signup() {
         <h1 className="auth-title">Create account</h1>
         <div className="auth-sub">Drop your first pin and start sharing the places you love.</div>
 
-        <button className="oauth-btn" onClick={handleGoogleSignup}>
+        <button
+          className="oauth-btn"
+          onClick={handleGoogleSignup}
+          aria-describedby="google-terms-note"
+        >
           <IconBrandGoogle size={18} stroke={2} aria-hidden="true" />
           Sign up with Google
         </button>
+        <p id="google-terms-note" className="oauth-note">
+          By continuing with Google, you agree to Roam&apos;s{' '}
+          <Link href="/terms" target="_blank" rel="noopener noreferrer">Terms</Link> and{' '}
+          <Link href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</Link>.
+        </p>
 
         <div className="divider">
           <div className="div-line"></div>
