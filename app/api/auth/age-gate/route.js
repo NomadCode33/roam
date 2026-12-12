@@ -7,6 +7,7 @@ import { lookupCountryFromIp } from '@/lib/geo';
 import { meetsMinimumAge } from '@/lib/age';
 import { withLogging } from '@/lib/withLogging';
 import { getClientIp } from '@/lib/client-ip';
+import { AGE_LOCK_COOKIE, AGE_LOCK_MESSAGE, setAgeLock } from '@/lib/age-lock';
 
 const supabaseAdmin = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL,
@@ -29,6 +30,10 @@ async function handler(req) {
     return NextResponse.json({ error: 'Not authenticated.' }, { status: 401 });
   }
 
+  if (cookieStore.has(AGE_LOCK_COOKIE)) {
+    return NextResponse.json({ error: AGE_LOCK_MESSAGE }, { status: 403 });
+  }
+
   const { dateOfBirth, tosAccepted } = await req.json();
 
   if (!tosAccepted) {
@@ -46,11 +51,7 @@ async function handler(req) {
   const { countryCode, isEU } = await lookupCountryFromIp(ip);
 
   if (!meetsMinimumAge(dateOfBirth, isEU)) {
-    const minimumAge = isEU ? 16 : 13;
-    return NextResponse.json(
-      { error: `You must be at least ${minimumAge} to use Roam.` },
-      { status: 403 }
-    );
+    return setAgeLock(NextResponse.json({ error: AGE_LOCK_MESSAGE }, { status: 403 }));
   }
 
   const { data, error } = await supabaseAdmin

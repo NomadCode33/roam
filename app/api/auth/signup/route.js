@@ -11,6 +11,7 @@ import * as Sentry from "@sentry/nextjs";
 import { createServerClient } from '@supabase/ssr';
 import { cookies } from 'next/headers';
 import { passwordProblem } from '@/lib/password-policy';
+import { AGE_LOCK_COOKIE, AGE_LOCK_MESSAGE, setAgeLock } from '@/lib/age-lock';
 
 const supabaseAdmin = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL,
@@ -48,6 +49,11 @@ function classifySignupError(error) {
 }
 
 async function handler(req) {
+  const ageLockStore = await cookies();
+  if (ageLockStore.has(AGE_LOCK_COOKIE)) {
+    return fail(403, 'underage', AGE_LOCK_MESSAGE);
+  }
+  
   const body = await req.json();
   const { email, password, dateOfBirth, tosAccepted, captchaToken } = body;
 
@@ -78,8 +84,7 @@ async function handler(req) {
   const { countryCode, isEU } = await lookupCountryFromIp(ip);
 
   if (!meetsMinimumAge(dateOfBirth, isEU)) {
-    const minimumAge = isEU ? 16 : 13;
-    return fail(403, 'underage', `You must be at least ${minimumAge} to sign up.`);
+    return setAgeLock(fail(403, 'underage', AGE_LOCK_MESSAGE));
   }
 
   const tosAcceptedAt = new Date().toISOString();
