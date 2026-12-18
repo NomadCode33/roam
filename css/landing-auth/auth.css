@@ -25,6 +25,7 @@ Due to tailwind we have to do this math:
   color: #EDE8FF;
   font-size: 1.375rem;
   letter-spacing: .04em;
+  align-self: flex-start;
 }
 
 .auth-nav-tagline {
