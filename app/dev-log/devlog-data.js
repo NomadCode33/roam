@@ -2682,50 +2682,15 @@ const DATA = {
       body: ""
     },
     */
-    { id: 1, 
-      title: "Toast component, hash and query error reader, friendly send-failure text (ROA-008C items 1, 6, 7)",
+    /*{ id: 1, 
+      title: "",
       priority: "high",  
-      body: "Replace static red text with a toast that sets its own colors and announces through the live region. Read errors from both the URL hash and the query string, map codes (signup_disabled, access_denied, otp_expired) to friendly text, and clear them so a refresh does not repeat them. Map the Supabase 500 'Error sending recovery email' to 'We couldn't send the email. Please try again in a few minutes.' so users never see raw errors."
-    },
-    { id: 2, 
-      title: "Check-your-email page with a spam notice (ROA-008C item 2)",
-      priority: "high",  
-      body: "Today users get a temporary notice with no explanation. The page tells them to check spam or junk, add roamnoreply@gmail.com to their contacts, and that the link works once. This is the cheapest mitigation for the spam placement finding."
-    },
-    { id: 3, 
-      title: "Forgot-password flow and reset page (ROA-008C item 3)",
-      priority: "high",  
-      body: "The reset email already points users at a login-page reset that does not exist, and /login's link is still '#'. Build the route and page, pass redirectTo through /auth/callback, and add that URL to Redirect URLs. Otherwise reset links land on the home page and do nothing."
-    },
-    { id: 4, 
-      title: "Per-email limiter shared by signup and forgot-password (ROA-008C item 10)",
-      priority: "high",  
-      body: "An Upstash limiter keyed on the lowercased email (for example 3 per hour) in one helper. Review the x-forwarded-for fallback to 127.0.0.1 in proxy.js and decide on CAPTCHA (Cloudflare Turnstile through Supabase, believed free, unverified)."
-    },
-    { id: 5, 
-      title: "Support mailbox and email footers (ROA-008C item 11)",
-      priority: "high",  
-      body: "Create a separate free support address, add 'Need help? Contact …' to both templates in the Supabase dashboard, update or turn off the vacation responder, and check the Privacy page contact."
-    },
-    { id: 6, 
-      title: "Reset-link rules checked",
-      priority: "high",  
-      body: "Check the token expiry (believed default 1 hour), test whether a newer reset request kills the older link, and research email scanners burning single-use tokens."
-    },
-    { id: 7, 
-      title: "Account-change notification emails",
-      priority: "high",  
-      body: "The Password changed and Email address changed notifications are all OFF. They are where 'this wasn't you' belongs. Availability on the current plan is unverified, and each email counts toward the 30-per-hour limit and Gmail's daily cap."
-    },
-    { id: 8, 
-      title: "Verification on the real production host and Redirect URLs cleanup",
-      priority: "high",  
-      body: "Tests ran on the main alias; run a login and a signup refusal on roam-dusky-alpha.vercel.app because cookies are per host. Delete the two dead Redirect URLs entries and test a Google login on a preview."
-    },
+      body: ""
+    },*/
     { id: 9, 
       title: "Pre-launch audits before signups reopen",
       priority: "high",  
-      body: "Column-grant audit on the other 13 tables, the ROA-001 policy check, and ROA-044 paperwork. Signups stay OFF until these and the ROA-008C pieces are done."
+      body: "Column-grant audit on the other 13 tables, the ROA-001 policy check, and ROA-044 paperwork. Signups stay OFF until these are done. The ROA-008C pieces are done."
     },
     { id: 10, 
       title: "Verify `redact()` against a real sensitive payload",
@@ -2772,7 +2737,7 @@ const DATA = {
     { id: 18, 
       title: "Route guard coverage for new pages and APIs",
       priority: "medium",  
-      body: "The age-gate guard covers only /dashboard. Add each new route to the guard or give it a `getUser()` plus `confirmed_age` check, and review /api/posts, /api/comments, and /api/translate."
+      body: "proxy.js guards only /dashboard and /age-gate. Add each new route to the guard or give it a `getUser()` plus `confirmed_age` check, and review /api/posts, /api/comments, and /api/translate."
     },
     { id: 19, 
       title: "Profile columns after the lockdown",
@@ -2782,20 +2747,10 @@ const DATA = {
     { id: 20, 
       title: "Country source for the age rule",
       priority: "medium",  
-      body: "Decide between the Vercel header and the ip-api.com lookup. The lookup runs over plain HTTP (I believe the free tier has no HTTPS, unverified) and sends user IPs. The fail-safe to age 16 stays."
+      body: "Decide between the Vercel header and the ip-api.com lookup. The lookup runs over plain HTTP (I believe the free tier has no HTTPS, unverified) and sends user IPs. The fail-safe to age 16 stays. Sentry breadcrumbs also store the full visitor IP inside the http://ip-api.com/json/<ip> URL (seen 12/16)"
     },
 
     /* low */
-    { id: 21, 
-      title: "Show-password checkbox component (ROA-008C item 9)",
-      priority: "low",  
-      body: "A native checkbox with a visible label on /login and /signup, defaulting to hidden, shared so the behavior cannot drift, with password-manager autocomplete kept."
-    },
-    { id: 22, 
-      title: "Account linking and OAuth Terms/Privacy decision (ROA-008C items 4 and 5)",
-      priority: "low",  
-      body: "Decide whether to split these into their own tickets, since the ticket has grown past its 8 points."
-    },
     { id: 23, 
       title: "ROA-050: Resend on a verified domain",
       priority: "low",  
@@ -2804,7 +2759,7 @@ const DATA = {
     { id: 24, 
       title: "Check the vendor beliefs written into tickets",
       priority: "low",  
-      body: "Outlook SCL 5 meaning, the Turnstile free tier, Supabase's custom-domain add-on, Resend's SMTP details and daily cap, and Gmail's daily ceiling. Confirm each on the vendor's own page before relying on it."
+      body: "Outlook SCL 5 meaning, Supabase's custom-domain add-on, Resend's SMTP details and daily cap, and Gmail's daily ceiling. Confirm each on the vendor's own page before relying on it."
     },
     { id: 25, 
       title: "ROA-042: Logo Navigation and Scroll Reset",
@@ -2839,7 +2794,7 @@ const DATA = {
     { id: 31, 
       title: "Lint cleanup (ROA-040 and ROA-041)",
       priority: "low",  
-      body: "The baseline is 103 problems. About 99 are unescaped-entity errors (inferred), and 3 are set-state-in-effect errors in TabNav.jsx, CookieBanner.jsx, and LiveRegion.jsx."
+      body: "The last full count was 102 (12/10); not re-run since the 12/17 edits (status unconfirmed). About 99 are unescaped-entity errors (inferred), and 3 are set-state-in-effect errors in TabNav.jsx, CookieBanner.jsx, and LiveRegion.jsx."
     },
     { id: 32, 
       title: "Small ROA-044 follow-ups",
