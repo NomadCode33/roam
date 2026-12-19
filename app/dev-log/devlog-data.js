@@ -394,60 +394,361 @@ const DATA = {
   progression: [
     /*{
       id: ,
-      date: "November 05, 2026",
-      title: "",
-      body: "",
-      tag: ""
-    },
-    {
-      id: ,
-      date: "November 05, 2026",
-      title: "",
-      body: "",
-      tag: ""
-    },
-    {
-      id: ,
-      date: "November 05, 2026",
-      title: "",
-      body: "",
-      tag: ""
-    },
-    {
-      id: ,
-      date: "November 05, 2026",
-      title: "",
-      body: "",
-      tag: ""
-    },
-    {
-      id: ,
-      date: "November 05, 2026",
-      title: "",
-      body: "",
-      tag: ""
-    },
-    {
-      id: ,
-      date: "November 05, 2026",
-      title: "",
-      body: "",
-      tag: ""
-    },
-    {
-      id: ,
-      date: "November 05, 2026",
-      title: "",
-      body: "",
-      tag: ""
-    },
-    {
-      id: ,
-      date: "November 05, 2026",
+      date: "November 2, 2026",
       title: "",
       body: "",
       tag: ""
     },*/
+    {
+      id: 318,
+      date: "November 21, 2026",
+      title: "Tickets, handoff and flag list v30",
+      body: "Drafted ROA-053 (unsubscribe), ROA-055 (signed-in guards) and ROA-056 (optional authenticator MFA, with five edits). Referenced ROA-054 as context. Wrote the next-chat handoff and the merged flag list.",
+      tag: "documentation"
+    },
+    {
+      id: 317,
+      date: "November 21, 2026",
+      title: "Keep the 72-byte password cap",
+      body: "NIST's page says 15 characters minimum for single-factor passwords, 8 only inside MFA, and no truncation. A draft says to accept at least 64 characters. Gaps accepted: minimum 8 is below 15, and no NFC normalization.",
+      tag: "decision"
+    },
+    {
+      id: 316,
+      date: "November 21, 2026",
+      title: "Per-page nav subtitles",
+      body: "AuthNav.jsx now maps routes to words: Welcome back (login only), Join the map, Find your way, Almost there, A fresh start, and Before you explore for /age-gate. The /age-gate subtitle is untested.",
+      tag: "feature"
+    },
+    {
+      id: 315,
+      date: "November 1, 2026",
+      title: "Password policy: minimum 8, maximum 72 bytes (Step 30)",
+      body: "lib/password-policy.js is checked on signup (client and server, before the email limiter) and on reset. Verified: 400 weak_password for a short password, 400 'too long' for 73 a's, 403 signup_disabled control for 72 a's, and Supabase 422 for weak_password and same_password.",
+      tag: "feature"
+    },
+    {
+      id: 314,
+      date: "November 20, 2026",
+      title: "Back after login shows /login while signed in",
+      body: "Session cookies remain, the landing nav still shows Log in and Sign up, and a React use() dev overlay error appeared once. The overlay did not reproduce on a production build. Deferred to ROA-055 with ROA-037.",
+      tag: "open"
+    },
+    {
+      id: 313,
+      date: "November 20, 2026",
+      title: "Reset page: Cancel and Update password, one shared checkbox",
+      body: "Cancel is on the left and Update password on the right. One 'Show password' checkbox reveals both fields, and a blurb explains Cancel. Verified: refresh keeps the form, mismatch and short-password toasts, Cancel clears the session cookie, and the real update path works.",
+      tag: "feature"
+    },
+    {
+      id: 312,
+      date: "November 20, 2026",
+      title: "Secure password change retest passed",
+      body: "A reset on an email worked with Secure password change ON. The green 'Password updated' toast showed on /login and the Password changed email arrived at 2:15 PM. Step 27 is closed.",
+      tag: "deployment"
+    },
+    {
+      id: 311,
+      date: "November 20, 2026",
+      title: "Toasts slide in and fade out",
+      body: "Two variants were built and compared. Slide won. Exit now waits 180 ms. Page changes still clear toasts instantly. Reduced motion is respected through the existing global rule.",
+      tag: "feature"
+    },
+    {
+      id: 310,
+      date: "November 20, 2026",
+      title: "Show password checkbox (Step 29)",
+      body: "New components/auth/PasswordField.jsx with a native checkbox, used on /login and /signup. Verified: toggles, keyboard, autofill, and login still works.",
+      tag: "feature"
+    },
+    {
+      id: 309,
+      date: "November 20, 2026",
+      title: "Forgot-password toast says to use the newest email",
+      body: "Edited the SUCCESS_MESSAGE constant in app/api/auth/forgot-password/route.js. Seen live on localhost.",
+      tag: "feature"
+    },
+    {
+      id: 308,
+      date: "November 20, 2026",
+      title: "SMTP failure behavior verified (Step 28)",
+      body: "With a wrong SMTP password on roamnoreply@gmail.com, forgot-password returned 503 and the 'We couldn't send the email' toast. After restoring, a control returned 200 and the email arrived at 1:03 PM. The union query still returned 8 rows. The signup-path failure is untested while signups are OFF.",
+      tag: "documentation"
+    },
+    {
+      id: 307,
+      date: "November 19, 2026",
+      title: "Abandoned reset session: Cancel button",
+      body: "A reset link signs the user in before a password is chosen. Chosen fix: a Cancel button that signs out locally, not automatic sign-out on page leave, which would also fire on refresh.",
+      tag: "decision"
+    },
+    {
+      id: 306,
+      date: "November 19, 2026",
+      title: "Security settings and notifications (Step 27)",
+      body: "Magic links and email OTP turned OFF. Password changed and Email address changed notifications turned ON. 'Password changed' arrived by real email at 5:58 PM. Secure password change was found to be OFF during this test and turned ON the next day.",
+      tag: "deployment"
+    },
+    {
+      id: 305,
+      date: "November 19, 2026",
+      title: "Two-jar token test: newer reset request invalidates the older link",
+      body: "A first run in one Incognito session was inconclusive. The rerun, with Incognito plus a Guest window, showed the older link failing in its own window and the newer one working. OTP expiry stays at 3600 seconds.",
+      tag: "decision"
+    },
+    {
+      id: 304,
+      date: "November 19, 2026",
+      title: "Cooldown toast on cooling-down buttons (Step 22c)",
+      body: "Clicking 'Send again in Ns' now shows 'Please wait N seconds before requesting another email.' on forgot-password, /check-email and the login resend button. Verified on forgot-password and /check-email with no extra network request. The login button path is untested until a signups-ON window.",
+      tag: "feature"
+    },
+    {
+      id: 303,
+      date: "November 19, 2026",
+      title: "Scanner research on single-use links",
+      body: "Supabase's own troubleshooting page names email prefetching as the common cause of links that look expired before use. Our templates link straight to Supabase /verify. Not seen on Gmail or Outlook so far.",
+      tag: "documentation"
+    },
+    {
+      id: 302,
+      date: "November 19, 2026",
+      title: "Unsubscribe: standard option, ROA-053 drafted",
+      body: "Auth emails are transactional, so no unsubscribe link goes on them. A link or preference toggle applies only to non-transactional mail and is independent of account deletion. It must land before the first non-auth email. The law research used secondary sources only.",
+      tag: "decision"
+    },
+    {
+      id: 301,
+      date: "November 18, 2026",
+      title: "Why an older reset link fails is not separated",
+      body: "Older link failed and newer worked. Supabase-side invalidation and an overwritten PKCE verifier cookie both fit. Needs a two-window test in Step 26.",
+      tag: "open"
+    },
+    {
+      id: 300,
+      date: "November 18, 2026",
+      title: "End-to-end password reset verified on localhost",
+      body: "Verifier cookies appeared after the request, the link opened in the same window landed on `/reset-password` with a clean URL, the mismatch and short-password toasts worked, and the real update signed out and showed the notice. A reused link gave the expired toast. Password and Google login both worked afterwards.",
+      tag: "feature"
+    },
+    {
+      id: 299,
+      date: "November 18, 2026",
+      title: "Reset and resend links now use PKCE",
+      body: "The routes used a stateless client, so links carried `#access_token` and could never be exchanged by the callback. Switched both to a cookie-aware `createServerClient`. The new email link starts `token=pkce_`.",
+      tag: "fixed"
+    },
+    {
+      id: 298,
+      date: "November 18, 2026",
+      title: "Supabase Redirect URLs updated",
+      body: "Added the production and localhost `/auth/callback?next=/reset-password` entries. Later removed the two dead branch entries, leaving 6. Read `redirect_to` from the emailed link without clicking and confirmed Supabase accepted it.",
+      tag: "deployment"
+    },
+    {
+      id: 297,
+      date: "November 18, 2026",
+      title: "Reset-flow decisions",
+      body: "After a successful reset the user is signed out of every device and sent to `/login` with a notice. The reset page and toast say so. Added `lib/password-policy.js` (minimum 6) so Step 30 changes the number in one place.",
+      tag: "decision"
+    },
+    {
+      id: 296,
+      date: "November 18, 2026",
+      title: "Reset-password page, callback allowlist, notice toast (commit ac9b777)",
+      body: "A server-rendered `/reset-password` shows the form only when `getUser()` returns a user. `/auth/callback` follows `?next=` only from an exact allowlist. `AuthErrorReader` now shows `?notice=` messages. Six manual tests passed.",
+      tag: "feature"
+    },
+    {
+      id: 295,
+      date: "November 18, 2026",
+      title: "Animated purple focus highlight (commit 078d96c)",
+      body: "A 2px `#5C4E9E` ring with a soft halo fades in over 150 ms on form fields, with `prefers-reduced-motion` respected. DevTools Computed shows the ring and the `transition-property`.",
+      tag: "feature"
+    },
+    {
+      id: 294,
+      date: "November 18, 2026",
+      title: "Persistent cooldown timers (commits 88bb6da, cc0483e)",
+      body: "`lib/use-cooldown.js` stores the end time in `localStorage` (keys `forgot-password`, `resend-confirmation`) and syncs across tabs. Verified across navigation, a second tab, and expiry.",
+      tag: "feature"
+    },
+    {
+      id: 293,
+      date: "November 17, 2026",
+      title: "Forgot-password page and login link (commit 4b0511e)",
+      body: "New `/forgot-password` page with one `h1`, `noValidate` and a toast on bad input. The `/login` link no longer points to `#`.",
+      tag: "feature"
+    },
+    {
+      id: 292,
+      date: "November 17, 2026",
+      title: "Forgot-password route and shared refusal helper (commit c4b24cd)",
+      body: "Added `/api/auth/forgot-password` and extracted `lib/email-limit-response.js` (the third copy of the 429 block). Test: resend ×2 and forgot ×2 on one inbox gave the 4th request a 429, which proves one shared bucket.",
+      tag: "feature"
+    },
+    {
+      id: 291,
+      date: "November 17, 2026",
+      title: "Resend confirmation email (commits e7a76e6, 397eb34)",
+      body: "Added `/api/auth/resend`, a `ResendForm` on `/check-email` and a 'Resend confirmation email' button on `/login`. The route gives the same answer whether or not the address exists. Test: 200 ×3, then 429, and a control stayed 200. The login button is untested until a signups-ON window.",
+      tag: "feature"
+    },
+    {
+      id: 290,
+      date: "November 17, 2026",
+      title: "Canonical limiter key (commit 0e27d07)",
+      body: "`limiterKey()` strips `+tags` for every domain and dots for Gmail (`googlemail.com` folded to `gmail.com`), for counting only. Account emails are untouched. Test: three spellings passed, the fourth hit 429, and a different inbox stayed 403.",
+      tag: "feature"
+    },
+    {
+      id: 289,
+      date: "November 17, 2026",
+      title: "Limiter and scope decisions",
+      body: "`FAIL_OPEN = true` (chosen 11/14), shared-IP limit of 5 per 60 s accepted as reviewed, CAPTCHA to be built inside ROA-008C (not split), plus-tag gap to be closed, and Enter-to-submit left at browser default.",
+      tag: "decision"
+    },
+    {
+      id: 288,
+      date: "November 17, 2026",
+      title: "Per-email rate limiter on signup (commit 977104c)",
+      body: "`lib/email-ratelimit.js` (3 per hour, sliding window, Upstash) runs before the geo lookup and `signUp`. Added server-side email validation. Real run: 403 ×3, then 429 with `Retry-After` and `email_rate_limited`, and a control email stayed 403.",
+      tag: "feature"
+    },
+    {
+      id: 287,
+      date: "November 14, 2026",
+      title: "Shared `getClientIp` helper",
+      body: "'who is this client' for `proxy.js`, the signup route and the age-gate route. Localhost test: five 400s, a sixth request with the same first IP got 429, and a different IP got 400, so the key is unified.",
+      tag: "feature"
+    },
+    {
+      id: 286,
+      date: "November 14, 2026",
+      title: "x-forwarded-for verified on a Vercel preview",
+      body: "A throwaway branch (`tmp/xff-check`) logged the headers. `x-forwarded-for`, `x-real-ip` and `x-vercel-forwarded-for` all equalled my real IP, and a forged `1.2.3.4` was overwritten. Chose first-IP keying with an `'unknown'` fallback, then deleted the branch so no debug code reached the ticket.",
+      tag: "decision"
+    },
+    {
+      id: 285,
+      date: "November 13, 2026",
+      title: "Real Google consent-cancel redirect verified",
+      body: "Closed the 'never seen' flag. A real cancel hit `/auth/callback?error=access_denied&error_description=` (empty, no `error_code`), returned 307 to `/login?error=access_denied`, and showed the 'Sign-in was cancelled' toast through the reader's fallback path.",
+      tag: "fixed"
+    },
+    {
+      id: 284,
+      date: "November 12, 2026",
+      title: "Real Google-cancel redirect never observed",
+      body: "Accounts that already approved Roam skip Google's consent screen, so the cancel path was tested only with a synthetic ?error=access_denied. An unmapped error_code would fall back to the generic toast.",
+      tag: "open"
+    },
+    {
+      id: 283,
+      date: "November 12, 2026",
+      title: "Signed-in users can still open /login and /signup",
+      body: "The session cookie persists across Back and Forward by design, but proxy.js guards only /dashboard and /age-gate and no logout exists yet, so signed-in users can still see the auth pages.",
+      tag: "open"
+    },
+    {
+      id: 282,
+      date: "November 12, 2026",
+      title: "/age-gate still shows browser bubbles and has no h1",
+      body: "The birthday and Terms errors on /age-gate still use the native validation bubble instead of a toast. Planned with the accessibility pass (Step 31).",
+      tag: "closed"
+    },
+    {
+      id: 281,
+      date: "November 12, 2026",
+      title: "Step 15 verification pass",
+      body: "A real expired signup link landed on /login with the toast. A real reset link clicked twice showed the toast on /. The control query returned 8 rows before and after a refused signup. Lint matched the baseline (103 problems, empty diff), the build was clean, and the reader lints clean.",
+      tag: "documentation"
+    },
+    {
+      id: 280,
+      date: "November 12, 2026",
+      title: "/check-email guard cookie",
+      body: "The signup route sets roam_check_email (httpOnly, 3600 s, path /), the page redirects to /signup without it, and the callback deletes it on a successful exchange. Verified both ways: a fresh visit redirects, and a hand-made cookie shows the page.",
+      tag: "feature"
+    },
+    {
+      id: 279,
+      date: "November 12, 2026",
+      title: "noValidate plus client checks",
+      body: "Both forms use noValidate with explicit checks for empty fields, email format, date of birth, and Terms, so toasts appear instead of the browser's bubbles. The required attributes stay for screen readers. All four messages were verified.",
+      tag: "refactor"
+    },
+    {
+      id: 278,
+      date: "November 12, 2026",
+      title: "Toasts clear on page change",
+      body: "ToastProvider resets its list during render when the pathname changes. Verified: a wrong-password toast on /login is gone on /signup and after Back, and the reader's toast still survives a first load.",
+      tag: "feature"
+    },
+    {
+      id: 277,
+      date: "November 12, 2026",
+      title: "Check-your-email page",
+      body: "New /check-email with one h1, a spam-folder notice, the roamnoreply address in bold, and a 'Sign up again' link. The h1 count checked out at 1, lint is clean, and the build lists the route as dynamic.",
+      tag: "feature"
+    },
+    {
+      id: 276,
+      date: "November 12, 2026",
+      title: "Signup route returns controlled messages",
+      body: "Added fail() and classifySignupError(). The route no longer returns raw Supabase text, sends unexpected errors to Sentry, and maps 500 and unexpected_failure to a 503 email_send_failed message. The signup_disabled path was verified live (403); the send-failure path is untested.",
+      tag: "feature"
+    },
+    {
+      id: 275,
+      date: "November 12, 2026",
+      title: "Signup and login pages use toasts",
+      body: "Removed the inline error and notice paragraphs, added try/catch/finally with a loading state, mapped login error codes to our own wording (invalid_credentials confirmed live), and added autoComplete attributes and disabled={loading} on the login button.",
+      tag: "feature"
+    },
+    {
+      id: 274,
+      date: "November 12, 2026",
+      title: "Auth error reader and callback forwarding",
+      body: "AuthErrorReader.jsx turns hash and query errors into friendly toasts and clears the address bar. The callback route now forwards provider errors to /login and handles a failed code exchange. Six URL tests passed, including a clean-URL control that shows nothing.",
+      tag: "feature"
+    },
+    {
+      id: 273,
+      date: "November 12, 2026",
+      title: "Toast provider mounted in the root layout",
+      body: "app/layout.js now wraps the page in ToastProvider. On /, /login, and /privacy the toast region had 2 children and position: fixed, and the skip link was still the first Tab stop, so every route group is covered.",
+      tag: "feature"
+    },
+    {
+      id: 272,
+      date: "November 12, 2026",
+      title: "Toast system",
+      body: "Added components/toast/ToastProvider.jsx and css/toast.css: a provider, a useToast hook, persistent role='alert' and role='status' regions, pause on hover and focus, a maximum of three visible, and duplicate suppression. Errors stay until dismissed; success and info last 8 seconds. ESLint printed nothing for the new file.",
+      tag: "feature"
+    },
+    {
+      id: 271,
+      date: "November 12, 2026",
+      title: "Resend confirmation email approved",
+      body: "A small form on /check-email, a server route using auth.resend, and the shared per-email limiter. It moved to Step 20a so it can reuse the limiter helper, and it adds about one point to ROA-008C.",
+      tag: "decision"
+    },
+    {
+      id: 270,
+      date: "November 12, 2026",
+      title: "Cookie banner Decline stays minimal; the gaps move to ROA-018",
+      body: "Decline only stores the choice and starts nothing, which is correct. The real gaps are a missing reopen link, banner copy that doesn't say what each button does, Accept (solid white) versus Decline (outline) parity, the banner being mounted only in the (main) layout, and an audit of other senders (Sentry, Mapbox, Vercel Analytics).",
+      tag: "decision"
+    },
+    {
+      id: 269,
+      date: "November 12, 2026",
+      title: "Supabase and Vercel dashboard audit",
+      body: "Email OTP expiry is 3600 s, minimum password length 6, CAPTCHA toggle present but off, leaked-password protection disabled, Password changed and Email address changed toggles exist, 6 Redirect URLs (2 dead), Vercel Standard Protection on, and the only domain is roam-dusky-alpha.vercel.app.",
+      tag: "documentation"
+    },
     {
       id: 268,
       date: "November 05, 2026",
