@@ -392,13 +392,419 @@ const DATA = {
   // ── progression: flat list, rendered by ProgressionPane ──────────────────
   // Fields per entry: id, date, title, body (string/array), tag/tags (optional)
   progression: [
-    /*{
-      id: ,
-      date: "November 2, 2026",
-      title: "",
-      body: "",
-      tag: ""
-    },*/
+    {
+      id: 376,
+      date: "December 17, 2026",
+      title: "Window decisions recorded",
+      body: "Keep 'That email is already registered.' (attempt 3 returned `email_exists`, attempt 4 was refused with 429). Verify the confirmation email on the preview only. D3 stays A after the redo. Keep the forgot-password widget for now.",
+      tag: "decision"
+    },
+    {
+      id: 375,
+      date: "December 17, 2026",
+      title: "Google account chooser on `/login` and `/signup` (commit cb03710)",
+      body: "Both Google buttons now pass `queryParams: { prompt: 'select_account' }`, confirmed in the Google URL in normal and Incognito windows.",
+      tag: "feature"
+    },
+    {
+      id: 374,
+      date: "December 17, 2026",
+      title: "Auth nav logo link no longer spans the whole row (commit fafcdcb)",
+      body: "Added `align-self: flex-start` to `.auth-nav-logo` in `css/landing-auth/auth.css`. The focus ring now hugs 'Roam' on `/login`, `/signup` and `/`, including at 375 px.",
+      tag: "fixed"
+    },
+    {
+      id: 373,
+      date: "December 17, 2026",
+      title: "Dev accounts reset on production",
+      body: "Emails were reset via `/forgot-password` and logged in with no age gate.",
+      tag: "deployment"
+    },
+    {
+      id: 372,
+      date: "December 17, 2026",
+      title: "Google console Branding completed",
+      body: "Added the home page, privacy and terms links in project `roam-auth` and removed the stale preview domain. The logo is not added and the support email is unchanged. Verification and Publish were not clicked.",
+      tag: "documentation"
+    },
+    {
+      id: 371,
+      date: "December 17, 2026",
+      title: "CAPTCHA toggle ON and verified",
+      body: "Both no-token Supabase calls (`/token`, `/recover`) returned 400 `captcha_failed`. A browser login passed, the Google login passed, the widget refreshed after about 6 minutes, and the rollback returned `invalid_credentials`. After re-enabling, login passed and the Siteverify warning cleared.",
+      tag: "deployment"
+    },
+    {
+      id: 370,
+      date: "December 17, 2026",
+      title: "Support address now bold on `/check-email` (commit c4651ca)",
+      body: "Wrapped the `roamsupportcenter@gmail.com` link in `<strong>` in `app/(auth)/check-email/page.js` to match the `roamnoreply@gmail.com` line.",
+      tag: "fixed"
+    },
+    {
+      id: 369,
+      date: "December 17, 2026",
+      title: "Clean redo of the confirm and resend flow",
+      body: "Fresh signup emails arrived 12:55 and 12:57 PM. The older link (12:58) expired and the newer link (12:59) confirmed and landed on the home page.",
+      tag: "deployment"
+    },
+    {
+      id: 368,
+      date: "December 16, 2026",
+      title: "One resend link failed with 'We could not complete that sign-in'",
+      body: "The newer link for `che+roa8c1` showed that message though the account confirmed at 4:46 PM; a cross-device click showed the same. The 12/17 redo passed. Likely stale per-flow code-verifier cookies (inference). Sentry shows no matching event.",
+      tag: "open"
+    },
+    {
+      id: 367,
+      date: "December 16, 2026",
+      title: "Signup SMTP-failure path verified",
+      body: "A wrong SMTP password returned 503 `email_send_failed`, left no orphan `auth.users` row, and logged `AuthRetryableFetchError` in Sentry (ROAM-8, release 43a945b). After the password was restored, signup returned 200.",
+      tag: "deployment"
+    },
+    {
+      id: 366,
+      date: "December 16, 2026",
+      title: "Google signup, `/age-gate` and the age lock verified",
+      body: "The spare Google account reached `/age-gate`. axe showed 0 in three states with exactly one `h1`, and the keyboard and Chrome VoiceOver passes worked. The lock cookie showed HttpOnly and Secure, and after it was deleted the gate completed with `confirmed_age` true.",
+      tag: "deployment"
+    },
+    {
+      id: 365,
+      date: "December 16, 2026",
+      title: "Signups-ON window: email signup, resend and link behavior (closed 18:26)",
+      body: "On the branch preview, signup landed on `/check-email` with the support line, and axe showed 0 issues. The resend produced a second `pkce_` token, and the login Resend button showed its cooldown toast with `captchaToken` in the payload. The older link expired once a newer one existed.",
+      tag: "deployment"
+    },
+    {
+      id: 364,
+      date: "December 11, 2026",
+      title: "ROA-059 testing ticket reviewed; six edits drafted",
+      body: "Edits settle Docker for Phases B and C, mark Python frameworks and Copilot out of scope, add optional Playwright test agents, a 'tests grow with every ROA' rule, a settled open-questions line and a matching Done-When line. Paste status unconfirmed.",
+      tag: "documentation"
+    },
+    {
+      id: 363,
+      date: "December 11, 2026",
+      title: "Age lock verified on the branch preview",
+      body: "In Incognito with signups OFF, an under-minimum submit and a valid-year retry both showed the neutral message. After the lock cookie was deleted, a valid submit reached the 'Sign-ups are closed' toast, which served as the control.",
+      tag: "deployment"
+    },
+    {
+      id: 362,
+      date: "December 11, 2026",
+      title: "Terms/Privacy notice under the Google sign-up button (commit 43a945b)",
+      body: "Added a centered line with Terms and Privacy links under 'Sign up with Google' in `app/(auth)/signup/page.js`, wired to the button with `aria-describedby`, plus `.oauth-note` styles in `css/landing-auth/auth.css`.",
+      tag: "feature"
+    },
+    {
+      id: 361,
+      date: "December 11, 2026",
+      title: "Age lock for under-minimum signups (commit 874a30f)",
+      body: "Added `lib/age-lock.js`. The signup and age-gate routes now refuse an under-minimum date of birth once, set `roam_age_blocked` (24 h, httpOnly), and refuse every later attempt from that browser with a neutral message. The check runs before the email limiter.",
+      tag: "feature"
+    },
+    {
+      id: 360,
+      date: "December 11, 2026",
+      title: "Step 41/41b: disclosure, age-retry and scanner-risk choices",
+      body: "Researched Google's consent-screen rules and the FTC 'neutral age screen' guidance. Chose a Terms/Privacy line under the Google button plus the `/age-gate` checkbox (D1), a cookie lock now with an account flag later (D2), and accepting the mail-scanner risk (D3 = A).",
+      tag: "decision"
+    },
+    {
+      id: 359,
+      date: "December 10, 2026",
+      title: "Account-settings gaps",
+      body: "Automatic Google linking sends no email, and no ticket builds a settings page. ROA-006, ROA-053, ROA-054 and ROA-056 all need one.",
+      tag: "open"
+    },
+    {
+      id: 358,
+      date: "December 10, 2026",
+      title: "Step 41b: option A chosen, still open to debate",
+      body: "The risk that mail scanners burn single-use links is accepted for launch. Option B is a click-to-confirm `/auth/confirm` page.",
+      tag: "decision"
+    },
+    {
+      id: 357,
+      date: "December 10, 2026",
+      title: "Ticket edits applied",
+      body: "ROA-053 was rewritten to be sender-agnostic, ROA-050 got the Privacy sub-processor swap, and ROA-008C got Edits A to C. ROA-054 was left untouched by design.",
+      tag: "documentation"
+    },
+    {
+      id: 356,
+      date: "December 10, 2026",
+      title: "Steps 42a to 42e: pre-flight passed and branch pushed",
+      body: "The sync check printed nothing. Lint is 102 problems (101 errors, 1 warning), one fewer than the old 103. The build compiled cleanly with the new routes, and static pages went from 18 to 23. Redirect URLs total 7 and Turnstile hosts total 5. Tip `2466971` was pushed, and `/login`, `/terms` and `/privacy` passed on the preview.",
+      tag: "deployment"
+    },
+    {
+      id: 355,
+      date: "December 10, 2026",
+      title: "Privacy accuracy pass",
+      body: "Resend was replaced by 'Google email delivery (Gmail SMTP)', and Vercel, Cloudflare Turnstile and Upstash Redis entries were added. A retention sentence says rate-limit email and IP data is kept up to two hours. 'Operating offices' became 'place of operation in Tacoma, WA', and the 'persons in charge' phrase was removed (commit `2466971`).",
+      tag: "documentation"
+    },
+    {
+      id: 354,
+      date: "December 09, 2026",
+      title: "ROA-059 testing ticket generated",
+      body: "Plan: Vitest for unit tests, Supabase CLI plus pgTAP for RLS, Playwright plus `@axe-core/playwright` for end-to-end tests, local Mailpit for auth emails, Turnstile dummy keys, and GitHub Actions. It is separate from ROA-008C and provisional, because ROA-058 is held.",
+      tag: "documentation"
+    },
+    {
+      id: 353,
+      date: "December 09, 2026",
+      title: "Address roles and sender",
+      body: "Support is where people write, noreply only sends, and the personal address is no longer public. The sender stays Gmail SMTP because Outlook.com personal accounts can't be the Supabase sender. There is one support mailbox until a domain exists.",
+      tag: "decision"
+    },
+    {
+      id: 352,
+      date: "December 09, 2026",
+      title: "Limiter retention confirmed at about two hours",
+      body: "A fresh Upstash key read 7123 seconds, and the older keys read 4891 and 5384. All five limiters in `lib/ratelimit.js` use 60-second windows keyed by IP, and the email limiter is 3 per hour. The Privacy wording uses 'up to two hours.'",
+      tag: "decision"
+    },
+    {
+      id: 351,
+      date: "December 09, 2026",
+      title: "`/check-email` shows the support address",
+      body: "A new list item in `app/(auth)/check-email/page.js` reads 'Still nothing after a few minutes? Email us at roamsupportcenter@gmail.com.' Lint is clean (commit `9324585`). It can't be seen in a browser until a real signup sets the `roam_check_email` cookie.",
+      tag: "feature"
+    },
+    {
+      id: 350,
+      date: "December 09, 2026",
+      title: "`/terms` text no longer runs edge to edge",
+      body: "The container rule `.terms-page main` in `css/legal/terms.css` (lines 113 and 388) became `.terms-page > div` (commit `552fb55`). The page renders as a centered column on localhost and on the branch preview.",
+      tag: "fixed"
+    },
+    {
+      id: 349,
+      date: "December 09, 2026",
+      title: "Steps 40a and 40c: account-linking test and plan",
+      body: "Signed in with Google (confirmed 10/14/26, email identity only) added a Google identity to the same user, taking `auth.identities` from 6 to 7 rows. No 'linked' email arrived, so the notification probably covers only manual link and unlink calls. The plan and result were written into ROA-008C item 4 as an UPDATE paragraph.",
+      tag: "documentation"
+    },
+    {
+      id: 348,
+      date: "December 09, 2026",
+      title: "Step 40b: 'Sign-in method linked' and 'removed' notifications ON",
+      body: "Both toggles were turned on in Supabase Security notifications and confirmed after a reload. The MFA notifications stay OFF until ROA-056.",
+      tag: "deployment"
+    },
+    {
+      id: 347,
+      date: "December 09, 2026",
+      title: "Step 37: support line added to the email templates",
+      body: "'Need help? Contact roamsupportcenter@gmail.com' was added to Reset password, Confirm signup, Change email address, Password changed, Email address changed, Sign-in method linked and Sign-in method removed. The Password changed email arrived with the line after a real reset on localhost. Invite, Magic link and Reauthentication were left alone because they're unused.",
+      tag: "feature"
+    },
+    {
+      id: 346,
+      date: "December 09, 2026",
+      title: "Step 36: support mailbox created",
+      body: "`roamsupportcenter@gmail.com` now exists and received a test email. It is separate from `roamnoreply@gmail.com` and from the personal address.",
+      tag: "deployment"
+    },
+    {
+      id: 345,
+      date: "December 09, 2026",
+      title: "Step 35: Google login verified on the branch preview, with a control",
+      body: "An existing account signed in with Google and stayed on the preview host with `token.0` and `.1` cookies. A never-signed-up Google account got 'Sign-ups are closed right now. Please check back soon.' The union query still returned 8 rows.",
+      tag: "deployment"
+    },
+    {
+      id: 344,
+      date: "December 09, 2026",
+      title: "Step 34: stale Google redirect URI removed",
+      body: "The Google Cloud client's Authorized redirect URIs went from two entries to one. Only the database callback link remains. The old ROA-008 preview URI is gone.",
+      tag: "deployment"
+    },
+    {
+      id: 343,
+      date: "December 02, 2026",
+      title: "Turnstile widget scaled to the form column",
+      body: "The flexible widget has a 300 px minimum but the column is 224 px at 320 and 279 px at 375. The compact size was a roughly 130 px square, so rejected. `Captcha.jsx` now scales the flexible widget with CSS `transform: scale()`.",
+      tag: "refactor"
+    },
+    {
+      id: 342,
+      date: "December 02, 2026",
+      title: "Preview scanned: axe, keyboard, Escape",
+      body: "Nine axe scans (Best Practices ON, WCAG 2.1 AA; three pages, default, light and dark) found 0 issues. Tab order on `/login` was recorded, and Escape still dismisses toasts on all three pages.",
+      tag: "feature"
+    },
+    {
+      id: 341,
+      date: "December 02, 2026",
+      title: "Preview recovered by redeploying without the build cache",
+      body: "The first build of `fc9c382` failed with Turbopack `next/font/google` errors. Redeploying `0dfeda6` and `fc9c382` with 'Use existing Build Cache' unticked both built (Ready in about 1 minute), so the cause was a stale cache, not our code.",
+      tag: "deployment"
+    },
+    {
+      id: 340,
+      date: "December 02, 2026",
+      title: "One shared widget on `/login`; no CAPTCHA before Google; `/age-gate` stays",
+      body: "One widget serves sign-in and the Resend button, since they never run at once. Google sign-in is not a CAPTCHA path, so there's no widget before it. `/age-gate` stays because Google signups skip the signup form and keep `confirmed_age = false`.",
+      tag: "decision"
+    },
+    {
+      id: 339,
+      date: "December 02, 2026",
+      title: "Token delivery verified with Cloudflare test keys",
+      body: "The always-pass key put `XXXX.DUMMY.TOKEN.XXXX` in the Payload tab on `/signup`, `/forgot-password` and `/login` (`gotrue_meta_security.captcha_token`). The block key showed 'Verification failed', our toast, and an empty `gotrue_meta_security`. The forced-interactive key required a checkbox click. The real key was restored.",
+      tag: "feature"
+    },
+    {
+      id: 338,
+      date: "December 01, 2026",
+      title: "Widget added to signup, forgot-password, ResendForm and login",
+      body: "Each form holds `captchaToken` and a reset counter, sends the token, and resets the widget after every request. The two helper libs (`lib/resend-confirmation.js`, `lib/request-password-reset.js`) pass the token through. Login sends it to `signInWithPassword` and maps `captcha_failed` in `loginMessage`.",
+      tag: "feature"
+    },
+    {
+      id: 337,
+      date: "December 01, 2026",
+      title: "Server routes accept and forward the CAPTCHA token",
+      body: "`signup`, `resend` and `forgot-password` read `captchaToken` from the JSON body and pass it to Supabase as `options.captchaToken`. Check order stays: password policy, per-email limiter, Supabase. Resend and forgot-password each got an explicit `captcha_failed` branch, because those routes otherwise reply 'success' to almost every error.",
+      tag: "feature"
+    },
+    {
+      id: 336,
+      date: "December 01, 2026",
+      title: "`components/auth/Captcha.jsx` shared widget component",
+      body: "Loads Cloudflare's script once, renders explicitly, exposes `onToken`, `onExpire`, `onError` and a `resetKey`, and renders nothing if the site key is missing. Lint was clean.",
+      tag: "feature"
+    },
+    {
+      id: 335,
+      date: "December 01, 2026",
+      title: "CAPTCHA secret saved, toggle proven OFF",
+      body: "The provider and secret fields only appear while the toggle is ON, so it was enabled to enter them, then turned OFF. A no-token password login returned `invalid_credentials` (not `captcha_failed`), proving enforcement is off. The saved values persisted while OFF (inference).",
+      tag: "decision"
+    },
+    {
+      id: 334,
+      date: "December 01, 2026",
+      title: "Site key wired into `.env.local` and Vercel",
+      body: "Turnstile key was added to `.env.local` (confirmed git-ignored) and to Vercel for Production and Preview. The secret key went only into Supabase. Production hasn't been redeployed yet.",
+      tag: "feature"
+    },
+    {
+      id: 334,
+      date: "December 01, 2026",
+      title: "Cloudflare Turnstile widget 'Roam' created",
+      body: "Put down five hostnames. Pre-clearance stays OFF because Roam isn't proxied through Cloudflare.",
+      tag: "feature"
+    },
+    {
+      id: 333,
+      date: "November 25, 2026",
+      title: "Turnstile research (C1) and defaults accepted",
+      body: "Searched Cloudflare and Supabase docs: no wildcard hostnames, 10 hostnames per widget, tokens last 300 s and are single-use, and the CSP domain is `challenges.cloudflare.com`. Chose one widget in Managed mode with five hosts, localhost included. Findings were labelled read or belief.",
+      tag: "decision"
+    },
+    {
+      id: 332,
+      date: "November 23, 2026",
+      title: "ROA-057 generated",
+      body: "Date-of-birth input ticket, epic Auth & Profiles, 2 points (estimate), depends on ROA-008C. Phase A builds typed fields in a shared DateOfBirthField component; Phase B adds datalist suggestions after browser testing. The flag entry that pencilled ROA-057 for the unconfirmed-signup cleanup must be renumbered.",
+      tag: "documentation"
+    },
+    {
+      id: 331,
+      date: "November 23, 2026",
+      title: "Date of birth: typed fields first, datalist suggestions later",
+      body: "Compared four options: three numeric text fields, native type='date', text fields plus datalist, and a custom combobox. Chose to build option 1 first and add option 3 as a separate, tested step. Option 1 has no clickable arrow, and Up/Down stepping is optional. Datalist shows a browser arrow on some desktop browsers only. Open concern: EU users may expect DD/MM.",
+      tag: "decision"
+    },
+    {
+      id: 330,
+      date: "November 23, 2026",
+      title: "Keep client-side navigation; add a focus reset to ROA-042",
+      body: "A console test showed the console output surviving a link click and clearing on refresh, so navigation is client-side by design. Decision: fix the symptoms (focus restart, scroll to top, loading states, stable layout) instead of forcing reloads. Drafted ROA-042 edits (title, points 1 to 2, user story, new item 4, three Done-When bullets) and ROA-052 edits (a client-side note, item 6, two Done-When bullets).",
+      tag: "decision"
+    },
+    {
+      id: 329,
+      date: "November 23, 2026",
+      title: "Step 39 corrected",
+      body: "The regenerated step list named app/(main)/privacy/page.jsx, but the flag list says app/privacy/page.jsx. Step 39 must also change the contact line on the Terms page (it lists a phone and an email). Use git ls-files | grep -iE 'terms|privacy' for the real paths.",
+      tag: "documentation"
+    },
+    {
+      id: 328,
+      date: "November 23, 2026",
+      title: "/terms lost its container styling",
+      body: "After the Terms file was deleted and re-pasted, the body text runs edge to edge with no side padding. The title and table of contents still lay out correctly. The likely cause is a missing wrapper class or stylesheet import (inference). Find it with git log for the file and diff the last good commit; check /privacy too. Deferred.",
+      tag: "closed"
+    },
+    {
+      id: 327,
+      date: "November 23, 2026",
+      title: "Keyboard focus does not restart after a link click",
+      body: "After following a link the first Tab goes to the nav, while a refresh shows the skip link first. Likely cause (inference): Next.js swaps pages without reloading the document, so the browser's Tab starting point stays where the old page left it. It is not in the v30 flag list. Edits for ROA-042 and ROA-052 are drafted; paste status unconfirmed.",
+      tag: "open"
+    },
+    {
+      id: 326,
+      date: "November 23, 2026",
+      title: "Contrast values and autofill halo checked (Step 32c)",
+      body: "Cancel measured 6.91:1. Show-password text could not be measured in the DevTools picker (no background); it computes to about 4.83:1 and axe reported no contrast issue. With :focus forced, the focus ring is visible on autofilled Email and Password fields, so no CSS change was needed.",
+      tag: "documentation"
+    },
+    {
+      id: 325,
+      date: "November 23, 2026",
+      title: "Keyboard and VoiceOver pass (Step 32b)",
+      body: "Tab order matched on /login, /signup, /forgot-password and /reset-password. Space toggles Show password, Enter on an empty form moves focus to Email with a toast, and Escape closes the toast with focus staying put. Forgot password, reset and login worked end to end. VoiceOver announces the toast as an alert and the focused field says 'invalid data' after a failed submit.",
+      tag: "documentation"
+    },
+    {
+      id: 324,
+      date: "November 23, 2026",
+      title: "Axe audit: 0 issues on four auth pages (Step 32a)",
+      body: "/login, /signup, /forgot-password and /reset-password were scanned on the branch preview with an error toast visible, in light and dark where the screenshots show it. The first pass had Best Practices OFF and the second had it ON, and both found 0. Scans ran in the normal browser because axe DevTools is not enabled in Incognito or Guest.",
+      tag: "documentation"
+    },
+    {
+      id: 323,
+      date: "November 23, 2026",
+      title: "aria-required replaces required on form fields (Step 31e)",
+      body: "VoiceOver announced 'invalid data' on a fresh load. A scripted replacement swapped required for aria-required in the age-gate (4), login (1) and signup (5) files, and PasswordField now maps its required prop to aria-required. VoiceOver now reads 'Month, required menu pop up collapsed, button, Date of birth, group', and 'invalid data' only after a failed submit.",
+      tag: "fixed"
+    },
+    {
+      id: 322,
+      date: "November 23, 2026",
+      title: "Accessible error pattern on /login and /signup (Step 31c)",
+      body: "A single problem state now drives aria-invalid, an aria-describedby link to a hidden sr-only hint, and focus on the first bad field. The flag clears when that field is edited. DevTools confirmed each case: empty submit, short password, empty date, unchecked Terms. The server messages 'You must be at least 16 to sign up.' and 'Sign-ups are closed right now.' also displayed.",
+      tag: "feature"
+    },
+    {
+      id: 321,
+      date: "November 23, 2026",
+      title: "Escape dismisses the newest toast (Step 31d)",
+      body: "ToastItem now gets an isNewest prop and a document keydown listener. Escape reuses beginDismiss, so the 180 ms slide-out still runs. A temporary Test A/B/C stack showed Escape closing C, then B, then A, one per press, with focus staying on Sign in. The temporary line was removed (grep TEMP printed nothing).",
+      tag: "feature"
+    },
+    {
+      id: 320,
+      date: "November 23, 2026",
+      title: "h1 on /login and /signup (Step 31b)",
+      body: "Changed div.auth-title to h1.auth-title on both pages. The console reported exactly one h1 on each page and the titles looked identical, because Tailwind's reset removes default heading styles.",
+      tag: "refactor"
+    },
+    {
+      id: 319,
+      date: "November 23, 2026",
+      title: "/age-gate rewritten with toasts, an h1 and field focus (Step 31a)",
+      body: "Replaced the browser's native validation bubbles with noValidate plus client checks that raise toasts. The title became an h1, invalid fields get aria-invalid with a hidden hint, and focus jumps to the first bad field. Lint shows only the known apostrophe error. The page has not been seen in a browser yet because it needs an unfinished account.",
+      tag: "feature"
+    },
     {
       id: 318,
       date: "November 21, 2026",
@@ -2687,64 +3093,114 @@ const DATA = {
       priority: "high",  
       body: ""
     },*/
-    { id: 9, 
+    { id: 1, 
+      title: "Account-level age flag and review path",
+      priority: "high",  
+      body: "The cookie lock only covers one browser, and a half-created Google account stays stuck at `/age-gate`. Add a column with GRANT and migration (own ticket), and decide how a mistyped birth year gets reviewed. Needed before launch."
+    },
+    { id: 2, 
+      title: "Replace the `ip-api.com` lookup with `x-vercel-ip-country`",
+      priority: "high",  
+      body: "Today every signup and age-gate call sends the visitor's IP to a third party over plain HTTP, and Sentry stores it. Use Vercel's header, keep the null-country fallback, and update Privacy if any recipient remains."
+    },
+    { id: 3, 
+      title: "ROA-049: Next.js 16.4.6 (16.5.3) upgrade and npm audit",
+      priority: "high",  
+      body: "Seven advisories were fixed after 16.4.1, and `proxy.js` (Edge, cookies) was outside the first read. Upgrade with `eslint-config-next` pinned and repeat the Sentry check before signups reopen."
+    },
+    { id: 4, 
+      title: "ROA-059: automated tests",
+      priority: "high",  
+      body: "Vitest for `lib/`, Supabase CLI with pgTAP for RLS, Playwright with axe for end-to-end and GitHub Actions as the gate. It turns the hand-run evidence from this session into repeatable checks."
+    },
+    { id: 5, 
+      title: "Callback logging and a Sentry path for `/auth/callback`",
+      priority: "high",  
+      body: "A failed confirm link currently leaves no durable trace. Vercel logs last about an hour, and the callback logs nothing at info level. Log the error code and flow outcome without tokens."
+    },
+    { id: 6, 
       title: "Pre-launch audits before signups reopen",
       priority: "high",  
       body: "Column-grant audit on the other 13 tables, the ROA-001 policy check, and ROA-044 paperwork. Signups stay OFF until these are done. The ROA-008C pieces are done."
     },
-    { id: 10, 
+    { id: 7, 
       title: "Verify `redact()` against a real sensitive payload",
       priority: "high",  
       body: "The redaction logic in `lib/logger.js` was explained and understood via code walkthrough but never exercised with a live call passing a real `password`/`token`-shaped key through `logRequest`. Needed before trusting the 'no sensitive data leaks' Done-When item in a real production scenario rather than on code-reading alone."
     },
-    { id: 11, 
+    { id: 8, 
       title: "Column-grant audit of every other table",
       priority: "high",  
       body: "The same default grants probably exist on posts, comments, and the rest (inferred). RLS does not hide columns, so the grant queries need running per table before signups reopen."
     },
-    { id: 12, 
+    { id: 9, 
       title: "ROA-018 — Install and Initialize PostHog",
       priority: "high",  
       body: "Now fully unblocked (`deps: ['ROA-002','ROA-007'], both closed`). The consent gate point already exists inside `CookieBanner.jsx`'s `handleAccept`. This ticket just needs to install `posthog-js`, wire the init call into that exact gate, and add the seven listed manual tracking events (post created, upvoted, map pin clicked, place viewed, user followed, translate clicked, profile viewed)."
     },
     
     /* medium */
+    { id: 10, 
+      title: "Quieter forgot-password widget",
+      priority: "medium",  
+      body: "The widget must stay because of the project-wide toggle. Read `components/auth/Captcha.jsx` and consider a less visible Turnstile mode for that page only."
+    },
+    { id: 11, 
+      title: "Terms/Privacy change notice and accepted-version tracking",
+      priority: "medium",  
+      body: "Only `tos_accepted_at` is stored. Add a version column and a mailing path (Gmail SMTP is weak for bulk). Not tied to ROA-050."
+    },
+    { id: 12, 
+      title: "Finish the Google consent screen",
+      priority: "medium",  
+      body: "Status is Testing with no test users yet unlisted accounts signed in. Add the logo, change the support email, and learn whether a vercel.app domain can be verified."
+    },
     { id: 13, 
+      title: "Common-password check",
+      priority: "medium",  
+      body: "`12345678` was accepted because `lib/password-policy.js` checks length only. Reopen the rules under ROA-056's Edit 5."
+    },
+    { id: 14, 
+      title: "ROA-057: typed date-of-birth fields",
+      priority: "medium",  
+      body: "Build a shared `DateOfBirthField.jsx` and keep the `roam_age_blocked` lock working. Decide DD/MM order for EU users."
+    },
+    { id: 15, 
       title: "ROA-041: Fix setState Inside Effects",
       priority: "medium",  
       body: "Locations are TabNav.jsx line 193 and CookieBanner.jsx line 20, plus a third effect that calls setAnnounced(message ?? '') whose file wasn't shown (probably the LiveRegion component, unverified). Derive values during render where possible and keep the cookie banner focus handlers working."
     },
-    { id: 14, 
+    { id: 16, 
       title: "ROA-040: Escape Unescaped JSX Entities",
       priority: "medium",  
       body: "The old ~95 count is stale. The 10/31 baseline is 104 problems (102 errors, 2 warnings) in total, which includes the ROA-041 errors, so recount by rule before editing."
     },
-    { id: 15, 
+    { id: 17, 
       title: "ROA-049: Clear the Remaining Non-Breaking Audit Findings",
       priority: "medium",  
       body: "Run `npm audit fix --dry-run` first, apply the six non-breaking fixes in their own commit, repeat the Sentry test error if @sentry/nextjs, the bundler plugin, or next changes, and decide on shadcn, zod, and moving shadcn to devDependencies. Keeps the audit clean enough that a new critical or high finding stands out. Any time after ROA-044."
     },
-    { id: 16, 
+    { id: 18, 
       title: "Sentry Coverage: global-error.jsx and Sentry.setUser()",
       priority: "medium",  
       body: "ROA-017's cleanup removed app/global-error.jsx, the file Sentry generates to report root-level React render errors (inference). Decide whether to add it back, and extend Sentry.setUser() beyond auth/signup/route.js."
     },
-    { id: 17, 
+    { id: 19, 
       title: "Decide on revoking TRUNCATE and TRIGGER",
       priority: "medium",  
       body: "anon and authenticated hold both on public.users, likely on other tables too. The API probably doesn't expose TRUNCATE (inferred, untested), but the grants should be a conscious choice."
     },
-    { id: 18, 
+    { id: 20, 
       title: "Route guard coverage for new pages and APIs",
       priority: "medium",  
       body: "proxy.js guards only /dashboard and /age-gate. Add each new route to the guard or give it a `getUser()` plus `confirmed_age` check, and review /api/posts, /api/comments, and /api/translate."
     },
-    { id: 19, 
+    { id: 21, 
       title: "Profile columns after the lockdown",
       priority: "medium",  
       body: "location_preference is readable and editable by every signed-in user. Each new column needs an explicit GRANT, and a logged-out profile page needs a view or an API route."
     },
-    { id: 20, 
+    { id: 22, 
       title: "Country source for the age rule",
       priority: "medium",  
       body: "Decide between the Vercel header and the ip-api.com lookup. The lookup runs over plain HTTP (I believe the free tier has no HTTPS, unverified) and sends user IPs. The fail-safe to age 16 stays. Sentry breadcrumbs also store the full visitor IP inside the http://ip-api.com/json/<ip> URL (seen 12/16)"
@@ -2752,51 +3208,61 @@ const DATA = {
 
     /* low */
     { id: 23, 
+      title: "Safari VoiceOver pass",
+      priority: "low",  
+      body: "`/age-gate` and `/signup` are untested in Safari, and the Turnstile widget names aren't recorded. Chrome read the Terms label as 'Roam'sTerms' (unconfirmed)."
+    },
+    { id: 24, 
+      title: "ROA-050: sending domain and Resend (optional)",
+      priority: "low",  
+      body: "Only when you decide to buy a domain. It would fix spam placement, allow support@/privacy@ aliases and let the Privacy stand-in entry be swapped."
+    },
+    { id: 25, 
       title: "ROA-050: Resend on a verified domain",
       priority: "low",  
       body: "Blocked until a domain exists. Swaps the sender, publishes SPF, DKIM, and DMARC, retests inbox placement on fresh Gmail and Outlook accounts, and retires the Gmail app password. It becomes high priority before real traffic if placement is still mixed."
     },
-    { id: 24, 
+    { id: 26, 
       title: "Check the vendor beliefs written into tickets",
       priority: "low",  
       body: "Outlook SCL 5 meaning, Supabase's custom-domain add-on, Resend's SMTP details and daily cap, and Gmail's daily ceiling. Confirm each on the vendor's own page before relying on it."
     },
-    { id: 25, 
+    { id: 27, 
       title: "ROA-042: Logo Navigation and Scroll Reset",
       priority: "low",  
       body: "The Roam logo doesn't navigate home when already on `/`, and page navigation doesn't reliably scroll to top. Wrap the logo in a real <Link href="/"> with forced scroll reset."
     },
-    { id: 26, 
+    { id: 28, 
       title: "ROA-046: Dev-Log Tabs Keep the Previous Scroll Position",
       priority: "low",  
       body: "Three decisions are open: dock save and restore behavior, back and forward behavior, and direct ?tab= loads."
     },
-    { id: 27, 
+    { id: 29, 
       title: "ROA-047: Build the About Page",
       priority: "low",  
       body: "The footer About link points to # on every page. Needs owner copy before build, one h1, and the shared page shell."
     },
-    { id: 28, 
+    { id: 30, 
       title: "ROA-048: Dev-Log Input Delay (Conditional)",
       priority: "low",  
       body: "Open only if slowness is reported on a real device or field INP on /dev-log exceeds 200ms. Start with a Chrome Performance trace."
     },
-    { id: 29, 
+    { id: 31, 
       title: "Windows NVDA Skip Link Retest",
       priority: "low",  
       body: "The skip link was not announced on a fresh load on Windows. Retest in a fresh Guest window with no click before claiming Windows screen reader support."
     },
-    { id: 30, 
+    { id: 32, 
       title: "Verify Map Popup and Dialog Accessibility",
       priority: "low",  
       body: "Neither exists yet. Run docs/a11y-checklist.md when the map tickets and the first real modal are built, including focus return on close."
     },
-    { id: 31, 
+    { id: 33, 
       title: "Lint cleanup (ROA-040 and ROA-041)",
       priority: "low",  
       body: "The last full count was 102 (12/10); not re-run since the 12/17 edits (status unconfirmed). About 99 are unescaped-entity errors (inferred), and 3 are set-state-in-effect errors in TabNav.jsx, CookieBanner.jsx, and LiveRegion.jsx."
     },
-    { id: 32, 
+    { id: 34, 
       title: "Small ROA-044 follow-ups",
       priority: "low",  
       body: "The route's 409 also covers 'no public.users row'. The ROA-044 dev-log entry (devlog-data.js line 1610) still reads as pending work."
