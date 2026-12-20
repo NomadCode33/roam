@@ -3338,8 +3338,8 @@ const DATA = {
    /*
     {
       id: 2,
-      month: "July 2026",
-      date: "July 26, 2026",
+      month: "December 2026",
+      date: "December 02, 2026",
       title: "",
       body: "",
       bullets: [
@@ -3352,6 +3352,405 @@ const DATA = {
     }, 
     */
 optimize: [
+    {
+      id: 93,
+      month: "December 2026",
+      date: "December 17, 2026",
+      title: "Google buttons: account chooser option",
+      body: "I realized one-click sign-in could silently use whichever Google session a browser had, which is risky for a form that locks the birth date.",
+      bullets: [
+        "`signInWithOAuth` options now carry `queryParams: { prompt: 'select_account' }` on both `/signup` and `/login`.",
+        "No other change to the redirect or the callback route."
+      ],
+      tags: "refactor"
+    }, 
+    {
+      id: 92,
+      month: "December 2026",
+      date: "December 17, 2026",
+      title: "Auth nav: logo link width",
+      body: "I noticed the focus ring around 'Roam' ran across the entire nav row, so the click and focus target was much bigger than the word. The nav is a column flex container, which stretches children by default.",
+      bullets: [
+        "`.auth-nav-logo` now has `align-self: flex-start`, so only the link shrinks to its text.",
+        "The tagline `div` is untouched because it is plain text.",
+        "The main-site `.site-nav-logo` was checked and already hugs the text."
+      ],
+      tags: "refactor"
+    }, 
+    {
+      id: 91,
+      month: "December 2026",
+      date: "December 11, 2026",
+      title: "Age refusal: one shared helper for two routes",
+      body: "The same under-minimum refusal logic would otherwise live in two routes. I wanted one place to change the cookie name, lifetime and message.",
+      bullets: [
+        "`lib/age-lock.js` exports `AGE_LOCK_COOKIE`, `AGE_LOCK_SECONDS`, `AGE_LOCK_MESSAGE` and `setAgeLock(response)`.",
+        "The lock check runs before body parsing and before the Upstash limiter, so a locked retry costs no Redis call.",
+        "The refusal message no longer states the minimum age."
+      ],
+      tags: "refactor"
+    }, 
+    {
+      id: 90,
+      month: "December 2026",
+      date: "December 10, 2026",
+      title: "Privacy sub-processor list: what is actually live",
+      body: "I realized a privacy page should name services that handle data today, not just planned ones.",
+      bullets: [
+        "Swapped the Resend entry for 'Google email delivery (Gmail SMTP)'.",
+        "Added Vercel, Cloudflare Turnstile and Upstash Redis in the existing `details.sub-processor` format.",
+        "Used `&apos;` in new text so lint didn't gain an error (Privacy 15 to 14)."
+      ],
+      tags: "refactor"
+    }, 
+    {
+      id: 89,
+      month: "December 2026",
+      date: "December 09, 2026",
+      title: "Manual checks to repeatable tests",
+      body: "I realized the same hand-run evidence repeats every ticket and takes too long.",
+      bullets: [
+        "ROA-059 phases: Vitest with a CI job, pgTAP for RLS, Playwright with Mailpit and Turnstile dummy keys, then a required PR check.",
+        "Kept it out of ROA-008C so the lint and build baselines aren't disturbed mid-ticket."
+      ],
+      tags: "refactor"
+    }, 
+    {
+      id: 88,
+      month: "December 2026",
+      date: "December 09, 2026",
+      title: "One support address for every contact point",
+      body: "I realized public contact lines pointing at the account-login mailbox mixed security email with user requests.",
+      bullets: [
+        "Terms, Privacy, `/check-email` and seven template footers now use `roamsupportcenter@gmail.com`.",
+        "The personal address stays off public pages.",
+        "Aliases are deferred until a domain exists."
+      ],
+      tags: "refactor"
+    }, 
+    {
+      id: 87,
+      month: "December 2026",
+      date: "December 09, 2026",
+      title: "Terms page: container selector",
+      body: "I realized the page wrapper had become the `<main>` in ROA-016, so a rule written for an inner `main` matched nothing. The header looked fine, which is why it took a diff of how the CSS connects to the markup to see it.",
+      bullets: [
+        "Changed `.terms-page main` to `.terms-page > div` (lines 113 and 388 of `css/legal/terms.css`).",
+        "Kept one `<main>` for the landmark fix instead of putting a nested one back.",
+        "Verified on localhost and the branch preview."
+      ],
+      tags: "refactor"
+    },  
+    {
+      id: 86,
+      month: "December 2026",
+      date: "December 02, 2026",
+      title: "`Captcha.jsx`: scale the 300px-minimum widget to the column",
+      body: "I first assumed switching to `size: 'compact'` on narrow screens would fix the overflow. It turned out to be a roughly 130 px square, which looked wrong next to the textboxes. The fix scales the flexible widget instead.",
+      bullets: [
+        "`outerRef` wraps the form column; `boxRef` holds Cloudflare's iframe",
+        "`fit()` computes `scale = available width ÷ 300` (never above 1) and applies `transform: scale()`",
+        "sets the outer height to `65 × scale`, because a transform changes the look but not the space the box reserves",
+        "`ResizeObserver` re-runs the fit if the column changes",
+        "desktop is unchanged (100% width, no transform)"
+      ],
+      tags: "refactor"
+    }, 
+        {
+      id: 85,
+      month: "December 2026",
+      date: "December 01, 2026",
+      title: "Resend and forgot-password routes: explicit `captcha_failed` branch",
+      body: "I noticed both routes reply 'success' to almost every non-5xx error to avoid revealing which emails exist, so a failed CAPTCHA would have looked like 'email sent'. Each route now returns HTTP 400 with a friendly message for `captcha_failed`.",
+      bullets: [
+        "the branch sits before the generic error handling",
+        "the message never exposes raw provider text",
+        "signup and login map the same code to their own toasts"
+      ],
+      tags: "refactor"
+    }, 
+    {
+      id: 84,
+      month: "December 2026",
+      date: "December 01, 2026",
+      title: "`Captcha.jsx`: explicit render, callbacks in a ref, reset by key",
+      body: "I chose explicit rendering over the one-line auto-render so the widget can be reset after every attempt, since tokens are single-use. The parent controls the reset with a counter.",
+      bullets: [
+        "script loaded once through a module-level promise",
+        "`handlersRef` stores the latest callbacks so the widget isn't rebuilt when the parent re-renders",
+        "expiry calls `turnstile.reset()` itself, because Cloudflare doesn't reset an expired widget",
+        "`resetKey` increments trigger a fresh challenge",
+        "no site key means the component renders nothing, so `/login` can't break"
+      ],
+      tags: "refactor"
+    },
+    {
+      id: 83,
+      month: "November 2026",
+      date: "November 23, 2026",
+      title: "Form fields: required to aria-required",
+      body: "I realized noValidate does not stop the browser's native invalid state, and VoiceOver read it before the user had done anything.",
+      bullets: [
+        "perl -0pi with an anchored multi-line pattern, so only form fields changed",
+        "the PasswordField prop stays required and maps to aria-required internally",
+        "verified by counts (4, 1, 5, 1) and by checking that only the two PasswordField props still read required"
+      ],
+      tags: "refactor"
+    },
+    {
+      id: 82,
+      month: "November 2026",
+      date: "November 23, 2026",
+      title: "/login and /signup: one problem state instead of scattered toast calls",
+      body: "A toast says something failed but not where. Routing every client check through one helper keeps the toast, the ARIA state and the focus in sync.",
+      bullets: [
+        "problem state of { field, message }, and reportProblem(field, message, focusId)",
+        "clearProblem(field) runs from each onChange",
+        "hidden sr-only hint spans for email, password, date of birth and Terms",
+        "date selects flag only the empty ones (dobInvalid computed on render, not stored)"
+      ],
+      tags: "refactor"
+    },
+    {
+      id: 81,
+      month: "November 2026",
+      date: "November 23, 2026",
+      title: "ToastProvider: Escape handling for the newest toast",
+      body: "I realized a persistent error that only a far-away Dismiss button could close is a keyboard trap in spirit, since the toast region sits after the footer.",
+      bullets: [
+        "isNewest prop passed from the provider (id of the last toast)",
+        "a document keydown listener active only on the newest toast",
+        "reuses beginDismiss so the 180 ms exit animation is unchanged",
+        "ignores Escape when e.defaultPrevented is already true"
+      ],
+      tags: "refactor"
+    },
+    {
+      id: 80,
+      month: "November 2026",
+      date: "November 23, 2026",
+      title: "/login and /signup: titles as h1",
+      body: "Axe flags pages with no h1, and screen-reader users navigate by headings. Using the existing title element was the lowest-risk fix.",
+      bullets: [
+        "div.auth-title became h1.auth-title with no CSS change",
+        "Tailwind's reset zeroes default heading styles, so the look is identical",
+        "confirmed with document.querySelectorAll('h1').length printing 1"
+      ],
+      tags: "refactor"
+    },
+    {
+      id: 79,
+      month: "November 2026",
+      date: "November 23, 2026",
+      title: "/age-gate: native validation replaced by toast feedback",
+      body: "I realized the browser's required bubbles hide our toasts and speak differently, so the page had two competing feedback channels. The other auth pages already used one.",
+      bullets: [
+        "noValidate on the form and the checks moved into handleSubmit",
+        "an invalid flags object (month, day, year, tos) drives aria-invalid",
+        "hidden sr-only hint spans linked by aria-describedby",
+        "document.getElementById(...)?.focus() on the first bad field"
+      ],
+      tags: "refactor"
+    },
+    {
+      id: 78,
+      month: "November 2026",
+      date: "November 21, 2026",
+      title: "AuthNav: lookup table instead of a ternary",
+      body: "I wanted 'Welcome back' on the login page only.",
+      bullets: [
+        "A TAGLINES object maps each route to its words.",
+        "Object.hasOwn stops inherited keys like constructor from matching.",
+        "Unlisted routes render no subtitle, and the subtitle div is skipped."
+      ],
+      tags: "refactor"
+    }, 
+    {
+      id: 77,
+      month: "November 2026",
+      date: "November 21, 2026",
+      title: "Password rules in one function",
+      body: "I wanted the same rule in the browser, on the server and in the reset form, with no drift.",
+      bullets: [
+        "passwordProblem() is imported by signup page, signup route and ResetPasswordForm.",
+        "The server check runs before the email limiter so typos don't spend attempts.",
+        "Bytes are counted with TextEncoder against MAX_PASSWORD_BYTES = 72."
+      ],
+      tags: "refactor"
+    }, 
+    {
+      id: 76,
+      month: "November 2026",
+      date: "November 20, 2026",
+      title: "ResetPasswordForm: Google-style layout",
+      body: "I wanted it like Google: one checkbox for both fields, with Cancel on the left and Update password on the right.",
+      bullets: [
+        "Two PasswordField components share a showPasswords state.",
+        ".auth-actions is a flex row. column-reverse stacks it at 22rem and below, with Update on top.",
+        "Cancel is type='button' so Enter always means Update.",
+        "It adds the reauthentication_needed message, which can't be triggered yet."
+      ],
+      tags: "refactor"
+    }, 
+    {
+      id: 75,
+      month: "November 2026",
+      date: "November 20, 2026",
+      title: "Cooling buttons: lighter background and softer text",
+      body: "I noticed the button text still looked normal while the background faded, but it still had to stay readable.",
+      bullets: [
+        ".submit-btn.is-cooling uses background #efe0a3 and text #6b5a14, with no opacity.",
+        ".oauth-btn.is-cooling uses text #6b7280.",
+        "DevTools measured about 5.13:1 contrast on the primary button."
+      ],
+      tags: "refactor"
+    }, 
+    {
+      id: 74,
+      month: "November 2026",
+      date: "November 20, 2026",
+      title: "ToastProvider: two-phase dismiss with an exit animation",
+      body: "I wanted the toasts to fade cleanly like an official website, without changing how they work.",
+      bullets: [
+        "ToastItem gets a leaving state. × or the timer flips it, then onDismiss runs after EXIT_MS (180 ms).",
+        "Page changes and clear() still remove toasts instantly.",
+        "toast.css has toast-in and toast-out keyframes with fill-mode both.",
+        "The two-variant switch (TOAST_ANIMATION) was removed once slide was chosen."
+      ],
+      tags: "refactor"
+    }, 
+    {
+      id: 73,
+      month: "November 2026",
+      date: "November 20, 2026",
+      title: "PasswordField: one shared password input",
+      body: "I wanted login, signup and reset to behave the same instead of carrying separate password blocks.",
+      bullets: [
+        "New components/auth/PasswordField.jsx keeps your field-wrap and field-label markup and the existing id.",
+        "Optional visible and onVisibleChange props let a parent control visibility.",
+        "A data-password-field marker means the purple box CSS survives the type switch.",
+        "autoComplete is passed per page (current-password on login, new-password on signup)."
+      ],
+      tags: "refactor"
+    }, 
+    {
+      id: 72,
+      month: "November 2026",
+      date: "November 18, 2026",
+      title: "Notice toast: router navigation instead of full reload",
+      body: "Lint flagged `window.location.assign` for an internal page, and I realized the reader only ran once per page load.",
+      bullets: [
+        "`ResetPasswordForm` now uses `router.replace`, which also keeps the form out of Back history.",
+        "`AuthErrorReader` depends on `usePathname()`, so it re-runs on client-side path changes.",
+        "The lint baseline returned to 103 problems."
+      ],
+      tags: "refactor"
+    }, 
+    {
+      id: 71,
+      month: "November 2026",
+      date: "November 18, 2026",
+      title: "Auth fields: animated focus without layout cost",
+      body: "I realized showing the active field clearly mattered for accessibility, and an outline cannot fade in from `none`.",
+      bullets: [
+        "Every field gets a transparent 2px outline in its base state.",
+        "Only `outline-color`, `border-color` and `box-shadow` transition, over 150 ms.",
+        "A `prefers-reduced-motion` block removes the transition."
+      ],
+      tags: "refactor"
+    }, 
+    {
+      id: 70,
+      month: "November 2026",
+      date: "November 18, 2026",
+      title: "Cooldown timers: three copies became one hook",
+      body: "I realized the timer logic would have to change in three places when CAPTCHA arrives.",
+      bullets: [
+        "`useCooldown(name, seconds)` stores an absolute end time, so any page load can compute what is left.",
+        "`useSyncExternalStore` reads storage without calling `setState` in an effect, which this repo's lint rules flag.",
+        "A `storage` listener and a custom event keep tabs in sync."
+      ],
+      tags: "refactor"
+    }, 
+    {
+      id: 69,
+      month: "November 2026",
+      date: "November 17, 2026",
+      title: "Limiter refusal: one shared helper",
+      body: "The same 429 block appeared in signup and resend, and a third copy was coming with forgot-password.",
+      bullets: [
+        "Extracted `emailLimitRefusal(limit)` into `lib/email-limit-response.js`.",
+        "One place now owns the wording and the `Retry-After` header.",
+        "Signup, resend and forgot-password all call it."
+      ],
+      tags: "refactor"
+    }, 
+    {
+      id: 68,
+      month: "November 2026",
+      date: "November 17, 2026",
+      title: "Signup route: limiter placed before the geo lookup",
+      body: "I realized a refused request should cost as little as possible, and the country lookup is an outside web call.",
+      bullets: [
+        "Cheap checks (terms, birthday, email format) run first.",
+        "The email limiter runs next, before `lookupCountryFromIp` and before `supabase.auth.signUp`.",
+        "A refused request costs one Redis call and sends no email and creates no row."
+      ],
+      tags: "performance"
+    }, 
+    {
+      id: 67,
+      month: "November 2026",
+      date: "November 12, 2026",
+      title: "Auth callback: forward errors instead of dropping them",
+      body: "I realized the old callback redirected everything to / and silently lost provider errors and failed exchanges.",
+      bullets: [
+        "Early branch forwards error and error_code to /login.",
+        "A failed exchange redirects with exchange_failed.",
+        "Forwarded values are used only as lookup keys, never rendered."
+      ],
+      tags: "refactor"
+    },
+    {
+      id: 66,
+      month: "November 2026",
+      date: "November 12, 2026",
+      title: "Signup route: raw provider text to classified messages",
+      body: "I realized returning error.message tells users things they can't act on and can leak internals.",
+      bullets: [
+        "fail(status, code, message) builds every response.",
+        "classifySignupError maps Supabase codes and statuses to our own wording.",
+        "Real errors for unclassified cases go to Sentry.captureException."
+      ],
+      tags: "refactor"
+    },
+    {
+      id: 65,
+      month: "November 2026",
+      date: "November 12, 2026",
+      title: "ToastProvider: clear on navigation during render, not in an effect",
+      body: "I realized a parent effect would wipe the reader's toast on a fresh load, because child effects run before parent effects.",
+      bullets: [
+        "Stored the last pathname in state and reset the list when it changes.",
+        "Avoids adding a new react-hooks set-state-in-effect lint error.",
+        "Initial mount does not reset, so the first-load toast survives."
+      ],
+      tags: "refactor"
+    },
+    {
+      id: 64,
+      month: "November 2026",
+      date: "November 12, 2026",
+      title: "Signup and login pages: scattered error state to one toast API",
+      body: "I realized that every page keeping its own error paragraph meant duplicated state, layout shifts, and no way to speak on pages with no form.",
+      bullets: [
+        "Removed the error and notice state and the inline paragraphs from both pages.",
+        "One try/catch/finally per submit, with setLoading(false) in finally so the button can never stay disabled.",
+        "toast.clear() at the start of each submit replaces setError('').",
+        "Failure stays on the page; only success navigates."
+      ],
+      tags: "refactor"
+    },
     {
       id: 63,
       month: "November 2026",
