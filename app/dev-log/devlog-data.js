@@ -4813,7 +4813,7 @@ optimize: [
     { id: 241, topic: "Resend needs a verified domain to send to other people", body: "Without one, it only delivers to your own account address from its test sender." },
     { id: 242, topic: "PKCE links depend on the requesting browser's cookies", body: "The code-verifier cookie lives in the browser that signed up. Cross-device clicks show the generic 'could not complete' message, and the app now keeps per-flow verifier cookies (`…-flow-<hash>-code-verifier`)." },
     { id: 243, topic: "An age screen should be neutral and not retryable", body: "The FTC documents say a neutral screen avoids encouraging falsified ages and uses technical means like a cookie to stop Back-button retries. Telling a user 'you must be 13' invites a retry with a different year. The cookie is one browser only, so an account flag is stronger." },
-    /**/{ id: 244, /**/topic: "The email limiter counts every attempt", body: " Attempts count even when no email is sent, because our limiter runs before Supabase checks the address. Plus-tag aliases are separate Supabase users but share one limiter bucket." },
+    /*plus emaills*/{ id: 244, /*plus emails*/topic: "The email limiter counts every attempt", body: " Attempts count even when no email is sent, because our limiter runs before Supabase checks the address. Plus-tag aliases are separate Supabase users but share one limiter bucket." },
     { id: 245, topic: "A control makes a refusal meaningful", body: "Each refusal test had a passing sibling: the valid-year request with no cookie, a browser login beside the no-token curls, attempt 3 beside attempt 4. Without one, 'no rows' or 'refused' proves nothing." },
     //{ id: 20, topic: "", body: "" },
     //{ id: 20, topic: "", body: "" },
@@ -4848,6 +4848,299 @@ optimize: [
     },
   */
   bugs: [
+    { 
+      id: 128, 
+      title: "Roam logo link stretched across the nav row", 
+      status: "fixed", 
+      date: "December 17, 2026", 
+      body: [
+        "**Symptom:** Tab focus drew a ring around the entire nav row on the auth pages.",
+        "**Cause:** the nav is a column flex container and the link stretched.",
+        "**Fix:** `align-self: flex-start` on `.auth-nav-logo`, verified on `/login`, `/signup` and `/` including 375 px."
+      ] 
+    },
+    { 
+      id: 127, 
+      title: "No Terms/Privacy notice before Google creates an account", 
+      status: "fixed", 
+      date: "December 11, 2026", 
+      body: [
+        "**Symptom:** Terms links appeared only in the email form's checkbox.",
+        "**Cause:** `/signup` had nothing near the Google button.",
+        "**Fix:** the `.oauth-note` line with Terms and Privacy links, linked by `aria-describedby`."
+      ] 
+    },
+    { 
+      id: 126, 
+      title: "The refusal message told users the minimum age", 
+      status: "fixed", 
+      date: "December 11, 2026", 
+      body: [
+        "**Symptom:** 'You must be at least 13/16' gave users the number to beat.",
+        "**Cause:** the message interpolated `minimumAge`.",
+        "**Fix:** one neutral constant, 'We cannot create an account with that date of birth.', used by both routes."
+      ] 
+    },
+    { 
+      id: 125, 
+      title: "Under-minimum users could retry with another birth year", 
+      status: "fixed", 
+      date: "December 11, 2026", 
+      body: [
+        "**Symptom:** the age-gate and signup routes refused a birth year but remembered nothing, so a user could submit again with a different year.",
+        "**Cause: no state between requests.",
+        "**Fix:** `roam_age_blocked` cookie set on the first refusal and checked first in both routes."
+      ] 
+    },
+    { 
+      id: 124, 
+      title: "Unquoted path with parentheses", 
+      status: "fixed", 
+      date: "December 09, 2026", 
+      body: "`grep ... app/(auth)/check-email/page.js` failed with a bash syntax error near `(`. The fix was quoting the path: `'app/(auth)/check-email/page.js'`."
+    },
+    { 
+      id: 123, 
+      title: "Placeholder paths typed literally", 
+      status: "fixed", 
+      date: "December 09, 2026", 
+      body: "`git log` and `npx eslint` returned 'No such file' and 'No files matching the pattern' because `<terms page path>` was used as the path. The fix was the real paths from `git ls-files`: `app/terms/page.jsx` and `css/legal/terms.css`."
+    },
+    { 
+      id: 122, 
+      title: "Upstash console looked empty", 
+      status: "fixed", 
+      date: "December 09, 2026", 
+      body: "The Redis page showed 0 commands, 0 B and no database, which suggested the limiter's database was gone. The cause was a different login. Finding the right account showed the `roam:email-limit` keys."
+    },
+    { 
+      id: 121, 
+      title: "`/terms` text ran edge to edge", 
+      status: "fixed", 
+      date: "December 09, 2026", 
+      body: "The header was styled but the body had no width or padding. The container rule targeted `.terms-page main`, and ROA-016 had turned the wrapper into the `<main>`. It was fixed by changing the selector to `.terms-page > div` in `css/legal/terms.css`."
+    },
+    { 
+      id: 120, 
+      title: "Turnstile widget wider than the form column at 320 and 375 px", 
+      status: "fixed", 
+      date: "December 02, 2026", 
+      body: "The widget overshot the textboxes by about 60 px at 320 and 20 px at 375. The flexible size can't go below 300 px; compact was a square and was dropped. The fix scales the widget to the column (`Captcha.jsx`, `6b89e96`), confirmed by measurement (224 = 224 and 279 = 279)."
+    },
+    { 
+      id: 119, 
+      title: "Preview build failed on `next/font/google`", 
+      status: "fixed", 
+      date: "December 02, 2026", 
+      body: "The first build of `fc9c382` failed with 20 Turbopack errors ('Can't resolve `@vercel/turbopack-next/internal/font/google/font`') from `app/layout.js`, though none of our files touched fonts. Vercel CLI had moved from 66.6.0 to 68.0.0 and restored an older cache. Redeploying both `0dfeda6` and `fc9c382` with 'Use existing Build Cache' unticked built cleanly (cause is inference)."
+    },
+    { 
+      id: 118, 
+      title: "'No captchaToken found' in DevTools", 
+      status: "fixed", 
+      date: "December 01, 2026", 
+      body: "Filtering for `captchaToken` in the Network filter returned nothing even though tokens were sent. The filter box doesn't search request bodies, and Network Search doesn't either. The Payload tab showed the token on every form."
+    },
+    { 
+      id: 117, 
+      title: "`npx eslint` timed out from the wrong folder", 
+      status: "fixed", 
+      date: "December 01, 2026", 
+      body: "Running lint from `~/Desktop` made `npx` try to download ESLint and time out (`ETIMEDOUT`). It had nothing to do with the code. Running it from the repo root (`~/Desktop/roam`) printed no errors."
+    },
+    { 
+      id: 116, 
+      title: "VoiceOver said 'invalid data' before any input", 
+      status: "fixed", 
+      date: "November 23, 2026", 
+      body: "The empty required selects were exposed as invalid. Swapped required for aria-required on the form fields and in PasswordField. The re-recording shows 'required' only, and 'invalid data' appears after a failed submit."
+    },
+    { 
+      id: 115, 
+      title: "Login and signup errors did not say which field failed", 
+      status: "fixed", 
+      date: "November 23, 2026", 
+      body: "Toasts announced the failure but nothing marked the field or moved focus. Added the problem state, aria-invalid, aria-describedby hints and focus on the first bad field. DevTools showed the attributes appearing and clearing as expected."
+    },
+    { 
+      id: 114, 
+      title: "Toast had no keyboard dismiss", 
+      status: "fixed", 
+      date: "November 23, 2026", 
+      body: "The toast region sits after the footer, so keyboard users reached Dismiss last and errors stayed until closed. Added an Escape listener on the newest toast. Verified with a three-toast stack closing one per press, focus unchanged."
+    },
+    { 
+      id: 113, 
+      title: "Missing h1 on /login and /signup", 
+      status: "fixed", 
+      date: "November 23, 2026", 
+      body: "Axe's best-practice rule flagged both pages because the title was a div. Changed div.auth-title to h1.auth-title. The console reports one h1 per page and the title looks the same."
+    },
+    { 
+      id: 112, 
+      title: "/age-gate showed native bubbles and had no field focus", 
+      status: "fixed", 
+      date: "November 23, 2026", 
+      body: "The page used required attributes without noValidate, so the browser's own bubbles appeared instead of toasts, and nothing set aria-invalid or focus. Rewrote the page with noValidate, client checks that raise toasts, an h1, aria-invalid, hidden hints and focus on the first bad field. Lint clean apart from the known apostrophe error."
+    },
+    { 
+      id: 111, 
+      title: "'Welcome back' appeared on every auth page", 
+      status: "fixed", 
+      date: "November 21, 2026", 
+      body: "AuthNav.jsx showed it everywhere except /signup. Replaced the ternary with a per-route TAGLINES table. Verified on /login, /signup, /forgot-password, /check-email and /reset-password; the nav height stays stable."
+    },
+    { 
+      id: 110, 
+      title: "Show password and Forgot password clicked across the whole row", 
+      status: "fixed", 
+      date: "November 20, 2026", 
+      body: "Both were block-level boxes filling the row. Added width: fit-content to .show-password. Gave .forgot display: block, width: fit-content and margin-left: auto. Confirmed in DevTools: the highlight now hugs the words."
+    },
+    { 
+      id: 109, 
+      title: "Cooling button text looked unfaded", 
+      status: "fixed", 
+      date: "November 20, 2026", 
+      body: "Only the background had changed, and opacity would have lowered contrast. Gave .submit-btn.is-cooling a softer text color (#6b5a14) and .oauth-btn.is-cooling #6b7280. Measured 5.13:1."
+    },
+    { 
+      id: 108, 
+      title: "Visible password lost its purple box", 
+      status: "fixed", 
+      date: "November 20, 2026", 
+      body: "Ticking Show password turned the field into plain text. auth.css styled input[type='email'] and input[type='password'] only. Added input[data-password-field] to each of the four selector lists and the marker to PasswordField's input."
+    },
+    { 
+      id: 107, 
+      title: "Clicking a cooling-down button did nothing", 
+      status: "fixed", 
+      date: "November 19, 2026", 
+      body: "The button was disabled during the countdown, so no click fired and the user got no explanation. Fixed with aria-disabled and an is-cooling class on forgot-password, ResendForm and the login resend button, plus a cooldownMessage toast checked first in each handler."
+    },
+    { 
+      id: 106, 
+      title: "Cooldown not shared across tabs", 
+      status: "fixed", 
+      date: "November 18, 2026", 
+      body: [
+        "**Symptom:** a new tab showed a normal button while a countdown was running.",
+        "**Root cause:** `sessionStorage` is per tab.",
+        "**Fix:** moved to `localStorage` with a `storage` event listener."
+      ] 
+    },
+    { 
+      id: 105, 
+      title: "Focus ring invisible on login and signup fields", 
+      status: "fixed", 
+      date: "November 18, 2026", 
+      body: [
+        "**Symptom:** clicking a field showed no highlight.",
+        "**Root cause:** base rules at `auth.css` lines 154 and 172 set `outline: none`.",
+        "**Fix:** a higher-priority field rule with a purple outline, halo and animated transition."
+      ] 
+    },
+    { 
+      id: 104, 
+      title: "Lint warning on the reset form", 
+      status: "fixed", 
+      date: "November 18, 2026", 
+      body: [
+        "**Symptom:** `@next/next/no-location-assign-relative-destination` raised the count to 104 problems.",
+        "**Root cause:** `window.location.assign` for an internal page.",
+        "**Fix:** `router.replace`, plus `usePathname()` in the reader's dependencies so the notice still shows. Baseline back to 103."
+      ] 
+    },
+    { 
+      id: 103, 
+      title: "Reset and resend links could not be redeemed", 
+      status: "fixed", 
+      date: "November 18, 2026", 
+      body: [
+        "**Symptom:** the emailed link carried a bare hex token and `#access_token`, which the callback (reading `?code=`) never saw.",
+        "**Root cause:** the forgot-password and resend routes used a stateless client, so no PKCE verifier cookie was set.",
+        "**Fix:** switched both routes to a cookie-aware `createServerClient`; the new link starts `token=pkce_`."
+      ] 
+    },
+    { 
+      id: 102, 
+      title: "Signup route never validated the email server-side", 
+      status: "fixed", 
+      date: "November 17, 2026", 
+      body: [
+        "**Symptom:** a missing `email` reached the limiter and Supabase.",
+        "**Root cause:** only the page checked the format.",
+        "**Fix:** the route now rejects invalid input with `invalid_email` before the limiter runs."
+      ] 
+    },
+    { 
+      id: 101, 
+      title: "Plus-tag and Gmail-dot variants evaded the per-email limit", 
+      status: "fixed", 
+      date: "November 17, 2026", 
+      body: [
+        "**Symptom:** `name+1@gmail.com` and `name@gmail.com` got separate buckets but reach one inbox.",
+        "**Root cause:** the key was the typed address.",
+        "**Fix:** canonical `limiterKey()`; four spellings now share one bucket."
+      ] 
+    },
+    { 
+      id: 100, 
+      title: "Resend and reset countdown disappeared on navigation", 
+      status: "fixed", 
+      date: "November 17, 2026", 
+      body: [
+        "**Symptom:** leaving and returning reset the timer.",
+        "**Root cause:** the countdown lived in component state, which unmounts.",
+        "**Fix:** `useCooldown` stores the end time in storage."
+      ] 
+    },
+    { 
+      id: 99, 
+      title: "Client-IP key mismatch in the limiter", 
+      status: "fixed", 
+      date: "November 14, 2026", 
+      body: [
+        "**Symptom:** `proxy.js` keyed on the whole header string with a shared `127.0.0.1` fallback, while routes used the first IP.",
+        "**Root cause:** three places defined 'the client' differently.",
+        "**Fix:** `getClientIp` everywhere with an `'unknown'` fallback."
+      ] 
+    },
+    { 
+      id: 98, 
+      title: "Signup route could expose raw Supabase text", 
+      status: "fixed", 
+      date: "November 12, 2026", 
+      body: "Every failure returned error.message with a 400, including a mail-send failure. Fixed with classifySignupError and a stable code per outcome; the closed-signups path was verified live, and the send-failure path remains to be tested."
+    },
+    { 
+      id: 97, 
+      title: "Callback silently dropped provider errors", 
+      status: "fixed", 
+      date: "November 12, 2026", 
+      body: "A cancelled or failed OAuth redirect landed on / with no message, because the callback ignored error parameters and a failed code exchange. Fixed by forwarding errors to /login and handling exchange failures; a real expired signup link now lands on /login with the toast."
+    },
+    { 
+      id: 96, 
+      title: "Validation toasts never appeared on signup", 
+      status: "fixed", 
+      date: "November 12, 2026",  
+      body: "Submitting without a date of birth showed the browser's 'Please select an item in the list' bubble instead of our toast, because required fields blocked the submit handler. Fixed with noValidate and explicit client checks; all four messages verified."
+    },
+    { 
+      id: 95, 
+      title: "Unknown error code showed 'Sign-in was cancelled'", 
+      status: "fixed", 
+      date: "November 12, 2026", 
+      body: "A URL with error=access_denied and an unrecognized error_code showed the cancelled message instead of the generic one. messageFor fell back to the broad error key. Fixed so a specific code always decides the message, and the broad key is used only when no code exists."
+    },
+    { 
+      id: 94, 
+      title: "Toast followed the user from /login to /signup", 
+      status: "fixed", 
+      date: "November 12, 2026",  
+      body: "A wrong-password toast stayed visible after clicking 'Sign up'. The provider lives in the root layout, so it survives client-side navigation. Fixed by resetting the toast list during render when usePathname changes; verified login to signup and back." 
+    },
     { 
       id: 93, 
       title: "Signup emails throttled at 2 per hour", 
@@ -5850,7 +6143,7 @@ optimize: [
     { id: 22, name: "Radix UI", icon: "🦴🎨", version: "^1.6.7", role: "Headless primitives underlying shadcn's Dialog (focus trap, ARIA roles)" },
     { id: 23, name: "Gmail SMTP", icon: "📧", version: "SMTP (://gmail.com)", role: "Interim sender for Supabase auth emails through a dedicated account and app password." },
     { id: 24, name: "Resend", icon: "📨", version: "Planned", role: "Planned sender once a domain exists (ROA-050); not configured." },
-    //{ id: 6, name: "MongoDB", icon: "🍃", version: "Atlas", role: "NoSQL database" },
+    { id: 25, name: "Cloudflare Turnstile and hCaptcha", icon: "🤖🛡️", version: "Managed Service", role: "Bot protection & CAPTCHA verification" },
     //{ id: 6, name: "MongoDB", icon: "🍃", version: "Atlas", role: "NoSQL database" },
     //{ id: 6, name: "MongoDB", icon: "🍃", version: "Atlas", role: "NoSQL database" },
     //{ id: 6, name: "MongoDB", icon: "🍃", version: "Atlas", role: "NoSQL database" },
@@ -5917,14 +6210,14 @@ optimize: [
       body: "Place inside `proxy.js` (formerly `middleware.js`). Determines which rate limiter applies to a given request path; falls through to `generalLimiter` for any `/api/*` path not explicitly matched, rather than silently skipping rate limiting.",
       code: `function pickLimiter(pathname) {\n  if (pathname === "/api/posts") return postLimiter;\n  if (pathname.startsWith("/api/auth")) return authLimiter;\n  if (pathname.startsWith("/api/comments")) return commentLimiter;\n  if (pathname.startsWith("/api/translate")) return translateLimiter;\n  if (pathname.startsWith("/api/")) return generalLimiter;\n  return null;\n}`,
     },
-    /*{
-      id: 2,
-      title: "Express Static Serve (Vite build)",
-      lang: "js",
-      body: "Serve the Vite dist folder from Express. Must come after all API routes.",
-      code: `import path from 'path';\nimport { fileURLToPath } from 'url';\n\nconst __dirname = path.dirname(fileURLToPath(import.meta.url));\n\napp.use(express.static(path.join(__dirname, 'react-frontend/dist')));\n\napp.get('*', (req, res) => {\n  res.sendFile(path.join(__dirname, 'react-frontend/dist/index.html'));\n});`,
-    },
     {
+      id: 9,
+      title: "Raise and clear a toast",
+      lang: "js",
+      body: "Call useToast inside any client component; clear at the start of a submit.",
+      code: `const toast = useToast();\ntoast.clear();\ntoast.error("We couldn't send the email. Please try again in a few minutes.");`,
+    },
+    /*{
       id: 2,
       title: "Express Static Serve (Vite build)",
       lang: "js",
@@ -5985,15 +6278,23 @@ optimize: [
     { id: 24, title: "Max emails per day over Gmail SMTP (systutorials)", url: "https://www.systutorials.com/qa/1593/max-number-of-emails-allowed-to-sent-from-gmail-smtp-per-day", category: "email limits", note: "Q&A on daily SMTP limits and a sustained hourly rate of about 20 that stays under the daily cap." },
     { id: 25, title: "Gmail SMTP settings (Nylas)", url: "https://cli.nylas.com/guides/gmail-smtp-settings", category: "email setup", note: "Gmail SMTP host and port settings, app password requirements, and the temporary sending suspension when limits are exceeded." },
     { id: 26, title: "Free Gmail account limits (unanswered.io)", url: "https://unanswered.io/guide/gmail-email-sending-limits", category: "email limits", note: "Source of the conflicting claim that SMTP on a free account is limited to 100 emails a day. Most other sources disagree, so it's unconfirmed." },
+    { id: 27, title: "Supabase: CAPTCHA protection", url: "https://supabase.com/docs/guides/auth/auth-captcha", category: "auth security", note: "Providers (hCaptcha, Turnstile), which flows are covered, and passing captchaToken. Primary source." },
+    { id: 28, title: "Supabase: Identity linking", url: "https://supabase.com/docs/guides/auth/auth-identity-linking", category: "auth", note: "Automatic linking by verified email, obfuscated duplicate signups, and manual linking (beta). Primary source." },
+    { id: 29, title: "Supabase: Password security", url: "https://supabase.com/docs/guides/auth/password-security", category: "password security", note: "Minimum length guidance and leaked-password protection (Pro plan and above). Primary source." },
+    { id: 30, title: "NIST SP 800-63B-4: Authenticators", url: "https://pages.nist.gov/800-63-4/sp800-63b/authenticators", category: "password standards", note: "Password length rules (15 for single-factor, 8 inside MFA), 64-character acceptance, and no composition rules. Primary source." },
+    { id: 31, title: "Cloudflare Turnstile: Plans", url: "https://developers.cloudflare.com/turnstile/plans", category: "captcha limits", note: "Free plan limits (up to 20 widgets). Request-volume sources conflict; read this page directly before relying on a cap." },
     //{ id: 4, title: "Tailwind CSS v4 Docs", url: "https://tailwindcss.com/docs", category: "styling", note: "v4 uses @theme in CSS instead of tailwind.config.js." },
     //{ id: 4, title: "Tailwind CSS v4 Docs", url: "https://tailwindcss.com/docs", category: "styling", note: "v4 uses @theme in CSS instead of tailwind.config.js." },
     //{ id: 4, title: "Tailwind CSS v4 Docs", url: "https://tailwindcss.com/docs", category: "styling", note: "v4 uses @theme in CSS instead of tailwind.config.js." },
     //{ id: 4, title: "Tailwind CSS v4 Docs", url: "https://tailwindcss.com/docs", category: "styling", note: "v4 uses @theme in CSS instead of tailwind.config.js." },
     //{ id: 4, title: "Tailwind CSS v4 Docs", url: "https://tailwindcss.com/docs", category: "styling", note: "v4 uses @theme in CSS instead of tailwind.config.js." },
     //{ id: 4, title: "Tailwind CSS v4 Docs", url: "https://tailwindcss.com/docs", category: "styling", note: "v4 uses @theme in CSS instead of tailwind.config.js." },
+    //{ id: 4, title: "Tailwind CSS v4 Docs", url: "https://tailwindcss.com/docs", category: "styling", note: "v4 uses @theme in CSS instead of tailwind.config.js." },
+    //{ id: 4, title: "Tailwind CSS v4 Docs", url: "https://tailwindcss.com/docs", category: "styling", note: "v4 uses @theme in CSS instead of tailwind.config.js." },
+    //{ id: 4, title: "Tailwind CSS v4 Docs", url: "https://tailwindcss.com/docs", category: "styling", note: "v4 uses @theme in CSS instead of tailwind.config.js." },
+    //{ id: 4, title: "Tailwind CSS v4 Docs", url: "https://tailwindcss.com/docs", category: "styling", note: "v4 uses @theme in CSS instead of tailwind.config.js." },
+    
 
-    
-    
     //{ id: 4, title: "Tailwind CSS v4 Docs", url: "https://tailwindcss.com/docs", category: "styling", note: "v4 uses @theme in CSS instead of tailwind.config.js." },
   ],
 };
