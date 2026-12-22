@@ -161,7 +161,7 @@ const ScrollDock = ({ scrollRef, activeTab }) => {
 //
 //   activeTabId:  which tab is active, resolved server-side from the URL
 //   activePane:   the already-rendered JSX for that tab's content
-const TabNav = ({ activeTabId, activePane }) => {
+const TabNav = ({ activeTabId, activePane, topbarDate }) => {
   // BEFORE: const [darkMode, setDarkMode] = useState(false);
   // AFTER: reads from localStorage on mount, same pattern as VerseHubLayout
   /*const [darkMode, setDarkMode] = useState(() => {
@@ -217,10 +217,6 @@ const TabNav = ({ activeTabId, activePane }) => {
   // actually rendered in the pane.
   const getCount = (id) => { const d = DATA[id]; return Array.isArray(d) ? d.length : 0; };
 
-  const formattedDate = new Date().toLocaleDateString("en-US", {
-    weekday: "short", year: "numeric", month: "short", day: "numeric",
-  });
-
   return (
     <div className="dn-page">
       {/* Sidebar lives outside <header> so its fixed overlay escapes the
@@ -233,7 +229,7 @@ const TabNav = ({ activeTabId, activePane }) => {
         </div>
         <div className="dn-topbar-right">
           <span className="dn-live-badge">● live</span>
-          <span className="dn-topbar-date">{formattedDate}</span>
+          <span className="dn-topbar-date">{topbarDate}</span>
         </div>
       </header>
 

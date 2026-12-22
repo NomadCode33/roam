@@ -393,301 +393,301 @@ const DATA = {
   // Fields per entry: id, date, title, body (string/array), tag/tags (optional)
   progression: [
     {
-      id: 376,
+      id: 377,
       date: "December 17, 2026",
       title: "Window decisions recorded",
       body: "Keep 'That email is already registered.' (attempt 3 returned `email_exists`, attempt 4 was refused with 429). Verify the confirmation email on the preview only. D3 stays A after the redo. Keep the forgot-password widget for now.",
       tag: "decision"
     },
     {
-      id: 375,
+      id: 376,
       date: "December 17, 2026",
       title: "Google account chooser on `/login` and `/signup` (commit cb03710)",
       body: "Both Google buttons now pass `queryParams: { prompt: 'select_account' }`, confirmed in the Google URL in normal and Incognito windows.",
       tag: "feature"
     },
     {
-      id: 374,
+      id: 375,
       date: "December 17, 2026",
       title: "Auth nav logo link no longer spans the whole row (commit fafcdcb)",
       body: "Added `align-self: flex-start` to `.auth-nav-logo` in `css/landing-auth/auth.css`. The focus ring now hugs 'Roam' on `/login`, `/signup` and `/`, including at 375 px.",
       tag: "fixed"
     },
     {
-      id: 373,
+      id: 374,
       date: "December 17, 2026",
       title: "Dev accounts reset on production",
       body: "Emails were reset via `/forgot-password` and logged in with no age gate.",
       tag: "deployment"
     },
     {
-      id: 372,
+      id: 373,
       date: "December 17, 2026",
       title: "Google console Branding completed",
       body: "Added the home page, privacy and terms links in project `roam-auth` and removed the stale preview domain. The logo is not added and the support email is unchanged. Verification and Publish were not clicked.",
       tag: "documentation"
     },
     {
-      id: 371,
+      id: 372,
       date: "December 17, 2026",
       title: "CAPTCHA toggle ON and verified",
       body: "Both no-token Supabase calls (`/token`, `/recover`) returned 400 `captcha_failed`. A browser login passed, the Google login passed, the widget refreshed after about 6 minutes, and the rollback returned `invalid_credentials`. After re-enabling, login passed and the Siteverify warning cleared.",
       tag: "deployment"
     },
     {
-      id: 370,
+      id: 371,
       date: "December 17, 2026",
       title: "Support address now bold on `/check-email` (commit c4651ca)",
       body: "Wrapped the `roamsupportcenter@gmail.com` link in `<strong>` in `app/(auth)/check-email/page.js` to match the `roamnoreply@gmail.com` line.",
       tag: "fixed"
     },
     {
-      id: 369,
+      id: 370,
       date: "December 17, 2026",
       title: "Clean redo of the confirm and resend flow",
       body: "Fresh signup emails arrived 12:55 and 12:57 PM. The older link (12:58) expired and the newer link (12:59) confirmed and landed on the home page.",
       tag: "deployment"
     },
     {
-      id: 368,
+      id: 369,
       date: "December 16, 2026",
       title: "One resend link failed with 'We could not complete that sign-in'",
       body: "The newer link for `che+roa8c1` showed that message though the account confirmed at 4:46 PM; a cross-device click showed the same. The 12/17 redo passed. Likely stale per-flow code-verifier cookies (inference). Sentry shows no matching event.",
       tag: "open"
     },
     {
-      id: 367,
+      id: 368,
       date: "December 16, 2026",
       title: "Signup SMTP-failure path verified",
       body: "A wrong SMTP password returned 503 `email_send_failed`, left no orphan `auth.users` row, and logged `AuthRetryableFetchError` in Sentry (ROAM-8, release 43a945b). After the password was restored, signup returned 200.",
       tag: "deployment"
     },
     {
-      id: 366,
+      id: 367,
       date: "December 16, 2026",
       title: "Google signup, `/age-gate` and the age lock verified",
       body: "The spare Google account reached `/age-gate`. axe showed 0 in three states with exactly one `h1`, and the keyboard and Chrome VoiceOver passes worked. The lock cookie showed HttpOnly and Secure, and after it was deleted the gate completed with `confirmed_age` true.",
       tag: "deployment"
     },
     {
-      id: 365,
+      id: 366,
       date: "December 16, 2026",
       title: "Signups-ON window: email signup, resend and link behavior (closed 18:26)",
       body: "On the branch preview, signup landed on `/check-email` with the support line, and axe showed 0 issues. The resend produced a second `pkce_` token, and the login Resend button showed its cooldown toast with `captchaToken` in the payload. The older link expired once a newer one existed.",
       tag: "deployment"
     },
     {
-      id: 364,
+      id: 365,
       date: "December 11, 2026",
       title: "ROA-059 testing ticket reviewed; six edits drafted",
       body: "Edits settle Docker for Phases B and C, mark Python frameworks and Copilot out of scope, add optional Playwright test agents, a 'tests grow with every ROA' rule, a settled open-questions line and a matching Done-When line. Paste status unconfirmed.",
       tag: "documentation"
     },
     {
-      id: 363,
+      id: 364,
       date: "December 11, 2026",
       title: "Age lock verified on the branch preview",
       body: "In Incognito with signups OFF, an under-minimum submit and a valid-year retry both showed the neutral message. After the lock cookie was deleted, a valid submit reached the 'Sign-ups are closed' toast, which served as the control.",
       tag: "deployment"
     },
     {
-      id: 362,
+      id: 363,
       date: "December 11, 2026",
       title: "Terms/Privacy notice under the Google sign-up button (commit 43a945b)",
       body: "Added a centered line with Terms and Privacy links under 'Sign up with Google' in `app/(auth)/signup/page.js`, wired to the button with `aria-describedby`, plus `.oauth-note` styles in `css/landing-auth/auth.css`.",
       tag: "feature"
     },
     {
-      id: 361,
+      id: 362,
       date: "December 11, 2026",
       title: "Age lock for under-minimum signups (commit 874a30f)",
       body: "Added `lib/age-lock.js`. The signup and age-gate routes now refuse an under-minimum date of birth once, set `roam_age_blocked` (24 h, httpOnly), and refuse every later attempt from that browser with a neutral message. The check runs before the email limiter.",
       tag: "feature"
     },
     {
-      id: 360,
+      id: 361,
       date: "December 11, 2026",
       title: "Step 41/41b: disclosure, age-retry and scanner-risk choices",
       body: "Researched Google's consent-screen rules and the FTC 'neutral age screen' guidance. Chose a Terms/Privacy line under the Google button plus the `/age-gate` checkbox (D1), a cookie lock now with an account flag later (D2), and accepting the mail-scanner risk (D3 = A).",
       tag: "decision"
     },
     {
-      id: 359,
+      id: 360,
       date: "December 10, 2026",
       title: "Account-settings gaps",
       body: "Automatic Google linking sends no email, and no ticket builds a settings page. ROA-006, ROA-053, ROA-054 and ROA-056 all need one.",
       tag: "open"
     },
     {
-      id: 358,
+      id: 359,
       date: "December 10, 2026",
       title: "Step 41b: option A chosen, still open to debate",
       body: "The risk that mail scanners burn single-use links is accepted for launch. Option B is a click-to-confirm `/auth/confirm` page.",
       tag: "decision"
     },
     {
-      id: 357,
+      id: 358,
       date: "December 10, 2026",
       title: "Ticket edits applied",
       body: "ROA-053 was rewritten to be sender-agnostic, ROA-050 got the Privacy sub-processor swap, and ROA-008C got Edits A to C. ROA-054 was left untouched by design.",
       tag: "documentation"
     },
     {
-      id: 356,
+      id: 357,
       date: "December 10, 2026",
       title: "Steps 42a to 42e: pre-flight passed and branch pushed",
       body: "The sync check printed nothing. Lint is 102 problems (101 errors, 1 warning), one fewer than the old 103. The build compiled cleanly with the new routes, and static pages went from 18 to 23. Redirect URLs total 7 and Turnstile hosts total 5. Tip `2466971` was pushed, and `/login`, `/terms` and `/privacy` passed on the preview.",
       tag: "deployment"
     },
     {
-      id: 355,
+      id: 356,
       date: "December 10, 2026",
       title: "Privacy accuracy pass",
       body: "Resend was replaced by 'Google email delivery (Gmail SMTP)', and Vercel, Cloudflare Turnstile and Upstash Redis entries were added. A retention sentence says rate-limit email and IP data is kept up to two hours. 'Operating offices' became 'place of operation in Tacoma, WA', and the 'persons in charge' phrase was removed (commit `2466971`).",
       tag: "documentation"
     },
     {
-      id: 354,
+      id: 355,
       date: "December 09, 2026",
       title: "ROA-059 testing ticket generated",
       body: "Plan: Vitest for unit tests, Supabase CLI plus pgTAP for RLS, Playwright plus `@axe-core/playwright` for end-to-end tests, local Mailpit for auth emails, Turnstile dummy keys, and GitHub Actions. It is separate from ROA-008C and provisional, because ROA-058 is held.",
       tag: "documentation"
     },
     {
-      id: 353,
+      id: 354,
       date: "December 09, 2026",
       title: "Address roles and sender",
       body: "Support is where people write, noreply only sends, and the personal address is no longer public. The sender stays Gmail SMTP because Outlook.com personal accounts can't be the Supabase sender. There is one support mailbox until a domain exists.",
       tag: "decision"
     },
     {
-      id: 352,
+      id: 353,
       date: "December 09, 2026",
       title: "Limiter retention confirmed at about two hours",
       body: "A fresh Upstash key read 7123 seconds, and the older keys read 4891 and 5384. All five limiters in `lib/ratelimit.js` use 60-second windows keyed by IP, and the email limiter is 3 per hour. The Privacy wording uses 'up to two hours.'",
       tag: "decision"
     },
     {
-      id: 351,
+      id: 352,
       date: "December 09, 2026",
       title: "`/check-email` shows the support address",
       body: "A new list item in `app/(auth)/check-email/page.js` reads 'Still nothing after a few minutes? Email us at roamsupportcenter@gmail.com.' Lint is clean (commit `9324585`). It can't be seen in a browser until a real signup sets the `roam_check_email` cookie.",
       tag: "feature"
     },
     {
-      id: 350,
+      id: 351,
       date: "December 09, 2026",
       title: "`/terms` text no longer runs edge to edge",
       body: "The container rule `.terms-page main` in `css/legal/terms.css` (lines 113 and 388) became `.terms-page > div` (commit `552fb55`). The page renders as a centered column on localhost and on the branch preview.",
       tag: "fixed"
     },
     {
-      id: 349,
+      id: 350,
       date: "December 09, 2026",
       title: "Steps 40a and 40c: account-linking test and plan",
       body: "Signed in with Google (confirmed 10/14/26, email identity only) added a Google identity to the same user, taking `auth.identities` from 6 to 7 rows. No 'linked' email arrived, so the notification probably covers only manual link and unlink calls. The plan and result were written into ROA-008C item 4 as an UPDATE paragraph.",
       tag: "documentation"
     },
     {
-      id: 348,
+      id: 349,
       date: "December 09, 2026",
       title: "Step 40b: 'Sign-in method linked' and 'removed' notifications ON",
       body: "Both toggles were turned on in Supabase Security notifications and confirmed after a reload. The MFA notifications stay OFF until ROA-056.",
       tag: "deployment"
     },
     {
-      id: 347,
+      id: 348,
       date: "December 09, 2026",
       title: "Step 37: support line added to the email templates",
       body: "'Need help? Contact roamsupportcenter@gmail.com' was added to Reset password, Confirm signup, Change email address, Password changed, Email address changed, Sign-in method linked and Sign-in method removed. The Password changed email arrived with the line after a real reset on localhost. Invite, Magic link and Reauthentication were left alone because they're unused.",
       tag: "feature"
     },
     {
-      id: 346,
+      id: 347,
       date: "December 09, 2026",
       title: "Step 36: support mailbox created",
       body: "`roamsupportcenter@gmail.com` now exists and received a test email. It is separate from `roamnoreply@gmail.com` and from the personal address.",
       tag: "deployment"
     },
     {
-      id: 345,
+      id: 346,
       date: "December 09, 2026",
       title: "Step 35: Google login verified on the branch preview, with a control",
       body: "An existing account signed in with Google and stayed on the preview host with `token.0` and `.1` cookies. A never-signed-up Google account got 'Sign-ups are closed right now. Please check back soon.' The union query still returned 8 rows.",
       tag: "deployment"
     },
     {
-      id: 344,
+      id: 345,
       date: "December 09, 2026",
       title: "Step 34: stale Google redirect URI removed",
       body: "The Google Cloud client's Authorized redirect URIs went from two entries to one. Only the database callback link remains. The old ROA-008 preview URI is gone.",
       tag: "deployment"
     },
     {
-      id: 343,
+      id: 344,
       date: "December 02, 2026",
       title: "Turnstile widget scaled to the form column",
       body: "The flexible widget has a 300 px minimum but the column is 224 px at 320 and 279 px at 375. The compact size was a roughly 130 px square, so rejected. `Captcha.jsx` now scales the flexible widget with CSS `transform: scale()`.",
       tag: "refactor"
     },
     {
-      id: 342,
+      id: 343,
       date: "December 02, 2026",
       title: "Preview scanned: axe, keyboard, Escape",
       body: "Nine axe scans (Best Practices ON, WCAG 2.1 AA; three pages, default, light and dark) found 0 issues. Tab order on `/login` was recorded, and Escape still dismisses toasts on all three pages.",
       tag: "feature"
     },
     {
-      id: 341,
+      id: 342,
       date: "December 02, 2026",
       title: "Preview recovered by redeploying without the build cache",
       body: "The first build of `fc9c382` failed with Turbopack `next/font/google` errors. Redeploying `0dfeda6` and `fc9c382` with 'Use existing Build Cache' unticked both built (Ready in about 1 minute), so the cause was a stale cache, not our code.",
       tag: "deployment"
     },
     {
-      id: 340,
+      id: 341,
       date: "December 02, 2026",
       title: "One shared widget on `/login`; no CAPTCHA before Google; `/age-gate` stays",
       body: "One widget serves sign-in and the Resend button, since they never run at once. Google sign-in is not a CAPTCHA path, so there's no widget before it. `/age-gate` stays because Google signups skip the signup form and keep `confirmed_age = false`.",
       tag: "decision"
     },
     {
-      id: 339,
+      id: 340,
       date: "December 02, 2026",
       title: "Token delivery verified with Cloudflare test keys",
       body: "The always-pass key put `XXXX.DUMMY.TOKEN.XXXX` in the Payload tab on `/signup`, `/forgot-password` and `/login` (`gotrue_meta_security.captcha_token`). The block key showed 'Verification failed', our toast, and an empty `gotrue_meta_security`. The forced-interactive key required a checkbox click. The real key was restored.",
       tag: "feature"
     },
     {
-      id: 338,
+      id: 339,
       date: "December 01, 2026",
       title: "Widget added to signup, forgot-password, ResendForm and login",
       body: "Each form holds `captchaToken` and a reset counter, sends the token, and resets the widget after every request. The two helper libs (`lib/resend-confirmation.js`, `lib/request-password-reset.js`) pass the token through. Login sends it to `signInWithPassword` and maps `captcha_failed` in `loginMessage`.",
       tag: "feature"
     },
     {
-      id: 337,
+      id: 338,
       date: "December 01, 2026",
       title: "Server routes accept and forward the CAPTCHA token",
       body: "`signup`, `resend` and `forgot-password` read `captchaToken` from the JSON body and pass it to Supabase as `options.captchaToken`. Check order stays: password policy, per-email limiter, Supabase. Resend and forgot-password each got an explicit `captcha_failed` branch, because those routes otherwise reply 'success' to almost every error.",
       tag: "feature"
     },
     {
-      id: 336,
+      id: 337,
       date: "December 01, 2026",
       title: "`components/auth/Captcha.jsx` shared widget component",
       body: "Loads Cloudflare's script once, renders explicitly, exposes `onToken`, `onExpire`, `onError` and a `resetKey`, and renders nothing if the site key is missing. Lint was clean.",
       tag: "feature"
     },
     {
-      id: 335,
+      id: 336,
       date: "December 01, 2026",
       title: "CAPTCHA secret saved, toggle proven OFF",
       body: "The provider and secret fields only appear while the toggle is ON, so it was enabled to enter them, then turned OFF. A no-token password login returned `invalid_credentials` (not `captcha_failed`), proving enforcement is off. The saved values persisted while OFF (inference).",
       tag: "decision"
     },
     {
-      id: 334,
+      id: 335,
       date: "December 01, 2026",
       title: "Site key wired into `.env.local` and Vercel",
       body: "Turnstile key was added to `.env.local` (confirmed git-ignored) and to Vercel for Production and Preview. The secret key went only into Supabase. Production hasn't been redeployed yet.",
@@ -7178,6 +7178,17 @@ const PANES = {
 // sync automatically as tabs are added to or removed from TABS above.
 const VALID_TAB_IDS = new Set(TABS.map((t) => t.id));
 const DEFAULT_TAB = "progression";
+
+// Guard: every id must be unique inside its own list.
+for (const [listName, items] of Object.entries(DATA)) {
+  const seen = new Set();
+  for (const { id } of items) {
+    if (seen.has(id)) {
+      throw new Error(`Dev log: duplicate id ${id} in DATA.${listName}`);
+    }
+    seen.add(id);
+  }
+}
 
 // ─── Exports for TabNav.jsx (client) and page.jsx (server) ──────────────────
 export { TABS, PINNED, DATA, PANES, formatCount, VALID_TAB_IDS, DEFAULT_TAB };

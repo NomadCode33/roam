@@ -37,7 +37,21 @@ const DevLogPage = async ({ searchParams }) => {
   // body rather than something assembled client-side after the fact.
   const activePane = PANES[activeTabId];
 
-  return <TabNav activeTabId={activeTabId} activePane={activePane} />;
+  const topbarDate = new Date().toLocaleDateString("en-US", {
+    timeZone: "America/Los_Angeles",
+    weekday: "short",
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
+
+  return (
+    <TabNav
+      activeTabId={activeTabId}
+      activePane={activePane}
+      topbarDate={topbarDate}
+    />
+  );
 };
 
 export default DevLogPage;
