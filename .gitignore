@@ -48,3 +48,6 @@ next-env.d.ts
 .env.sentry-build-plugin
 a11y-baseline.txt
 audit-report.json
+
+/test-results/
+/playwright-report/

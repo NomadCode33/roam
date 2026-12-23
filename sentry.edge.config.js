@@ -7,7 +7,7 @@ import * as Sentry from "@sentry/nextjs";
 
 Sentry.init({
   dsn: "https://11603711fc337ab707927e530314d38b@o4512132307812352.ingest.us.sentry.io/4512132338417664",
-  enabled: process.env.NODE_ENV === "production",
+  enabled: process.env.NODE_ENV === "production" && process.env.NEXT_PUBLIC_SENTRY_DISABLED !== "1",
 
   dataCollection: {
     // To disable sending user data and HTTP bodies, uncomment the lines below. For more info visit:
