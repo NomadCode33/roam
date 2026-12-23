@@ -38,3 +38,22 @@ describe('POST /api/auth/signup', () => {
     expect(m.signUp).not.toHaveBeenCalled();
   });
 });
+
+describe('signup uses the real lib rules', () => {
+  const post = (changes) => POST(new Request('http://localhost/api/auth/signup', {
+    method: 'POST',
+    body: JSON.stringify({
+      email: 'a@example.com', password: 'long-enough-1',
+      dateOfBirth: '1990-01-01', tosAccepted: true, ...changes,
+    }),
+  }));
+
+  it.each([
+    [{ password: 'short' }, 400, 'weak_password'],
+    [{ dateOfBirth: `${new Date().getFullYear() - 5}-01-01` }, 403, 'underage'],
+  ])('%o -> %i', async (changes, status, code) => {
+    const res = await post(changes);
+    expect([res.status, (await res.json()).code]).toEqual([status, code]);
+    expect(m.signUp).not.toHaveBeenCalled();
+  });
+});
