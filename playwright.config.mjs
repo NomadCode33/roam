@@ -19,5 +19,6 @@ export default defineConfig({
     url: 'http://localhost:3000/login',
     reuseExistingServer: false,
     timeout: 180_000,
+    stdout: 'pipe',
   },
 });
