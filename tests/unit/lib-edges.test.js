@@ -25,3 +25,10 @@ it.each([['FR', true], ['US', false]])('geo: %s -> isEU %s', async (countryCode,
   }));
   await expect(lookupCountryFromIp('1.2.3.4')).resolves.toEqual({ countryCode, isEU });
 });
+
+it('geo lookup carries a time limit', async () => {
+  const fetchMock = vi.fn().mockResolvedValue({ json: async () => ({ status: 'fail' }) });
+  vi.stubGlobal('fetch', fetchMock);
+  await lookupCountryFromIp('1.2.3.4');
+  expect(fetchMock.mock.calls[0][1].signal).toBeInstanceOf(AbortSignal);
+});
