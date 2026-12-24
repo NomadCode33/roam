@@ -392,6 +392,230 @@ const DATA = {
   // ── progression: flat list, rendered by ProgressionPane ──────────────────
   // Fields per entry: id, date, title, body (string/array), tag/tags (optional)
   progression: [
+    /*{
+      id: 1,
+      date: "December, 2026",
+      title: "",
+      body: "",
+      tag: ""
+    },
+    {
+      id: 1,
+      date: "December, 2026",
+      title: "",
+      body: "",
+      tag: ""
+    },
+    {
+      id: 1,
+      date: "December, 2026",
+      title: "",
+      body: "",
+      tag: ""
+    },
+    {
+      id: 1,
+      date: "December, 2026",
+      title: "",
+      body: "",
+      tag: ""
+    },
+    {
+      id: 1,
+      date: "December, 2026",
+      title: "",
+      body: "",
+      tag: ""
+    },
+    {
+      id: 1,
+      date: "December, 2026",
+      title: "",
+      body: "",
+      tag: ""
+    },
+    {
+      id: 1,
+      date: "December, 2026",
+      title: "",
+      body: "",
+      tag: ""
+    },
+    {
+      id: 1,
+      date: "December, 2026",
+      title: "",
+      body: "",
+      tag: ""
+    },
+    {
+      id: 1,
+      date: "December, 2026",
+      title: "",
+      body: "",
+      tag: ""
+    },
+    {
+      id: 1,
+      date: "December, 2026",
+      title: "",
+      body: "",
+      tag: ""
+    },
+    {
+      id: 1,
+      date: "December, 2026",
+      title: "",
+      body: "",
+      tag: ""
+    },
+    {
+      id: 1,
+      date: "December, 2026",
+      title: "",
+      body: "",
+      tag: ""
+    },
+    {
+      id: 1,
+      date: "December, 2026",
+      title: "",
+      body: "",
+      tag: ""
+    },
+    {
+      id: 1,
+      date: "December, 2026",
+      title: "",
+      body: "",
+      tag: ""
+    },
+    {
+      id: 1,
+      date: "December, 2026",
+      title: "",
+      body: "",
+      tag: ""
+    },
+    {
+      id: 1,
+      date: "December, 2026",
+      title: "",
+      body: "",
+      tag: ""
+    },
+    {
+      id: 1,
+      date: "December, 2026",
+      title: "",
+      body: "",
+      tag: ""
+    },
+    {
+      id: 1,
+      date: "December, 2026",
+      title: "",
+      body: "",
+      tag: ""
+    },
+    {
+      id: 1,
+      date: "December, 2026",
+      title: "",
+      body: "",
+      tag: ""
+    },
+    {
+      id: 1,
+      date: "December, 2026",
+      title: "",
+      body: "",
+      tag: ""
+    },
+    {
+      id: 1,
+      date: "December, 2026",
+      title: "",
+      body: "",
+      tag: ""
+    },
+    {
+      id: 388,
+      date: "December , 2026",
+      title: "",
+      body: "",
+      tag: ""
+    },*/
+    {
+      id: 387,
+      date: "December 22, 2026",
+      title: "Tickets ROA-065, ROA-066 and ROA-067 generated, ROA-056 edits listed",
+      body: "ROA-065 is the account settings shell, ROA-066 is the conditional email limiter redesign and ROA-067 is the dev log fixes. The two ROA-056 edits point password rules to ROA-063.",
+      tag: "documentation"
+    },
+    {
+      id: 386,
+      date: "December 22, 2026",
+      title: "Tickets ROA-062, ROA-063 and ROA-064 generated",
+      body: "ROA-062 is the Sentry coverage pass, ROA-063 is password rules phase 2 (common password check and reuse blocking) and ROA-064 is the signup crash on the captcha not ready path. Reversing the earlier decision against password history is recorded in ROA-063.",
+      tag: "documentation"
+    },
+    {
+      id: 385,
+      date: "December 21, 2026",
+      title: "Signup page crashes when an error object is rendered (Sentry ROAM-7)",
+      body: "The message is 'Objects are not valid as a React child (found: object with keys {message, code})'. It followed a POST returning 401 while the Turnstile widget still showed Verifying. The issue is about two months old, so it predates the upgrade. ROA-064 covers the fix.",
+      tag: "open"
+    },
+    {
+      id: 384,
+      date: "December 21, 2026",
+      title: "shadcn and zod need no override, nothing moved, second audit pass skipped",
+      body: "shadcn 4.24.1 updated its own dependencies, so no override or acceptance was needed. shadcn stays in dependencies because the production only audit equals the full audit. The second pass would change Sentry and `dotenv` but neither `glob` nor `minimatch`.",
+      tag: "decision"
+    },
+    {
+      id: 383,
+      date: "December 21, 2026",
+      title: "Sentry verified for browser and server on a throwaway branch",
+      body: "The server event arrived with mechanism `on_request_error` and the browser event with `onerror`. The browser stack resolved to the original source lines, which proves the source maps work. The branch was deleted after the check.",
+      tag: "documentation"
+    },
+    {
+      id: 382,
+      date: "December 21, 2026",
+      title: "npm audit fix cleared the critical and high findings",
+      body: "The audit went from 26 findings (1 critical, 8 high) to 6 moderate, with no `--force`. The `cross-spawn` critical, shadcn and zod findings and the Express stack under shadcn's MCP package were all cleared.",
+      tag: "fixed"
+    },
+    {
+      id: 381,
+      date: "December 21, 2026",
+      title: "Next.js and eslint-config-next upgraded to 16.5.3",
+      body: "Both packages are pinned exactly. The build exited 0 and lint stayed at 102. The dev banner no longer shows the security warning or upgrade prompt, and the guarded routes still returned 307 to `/login`, including with duplicate query parameters.",
+      tag: "deployment"
+    },
+    {
+      id: 380,
+      date: "December 21, 2026",
+      title: "ROA-061 ticket generated and ROA-055 edits listed",
+      body: "ROA-061 covers replacing the ip-api.com lookup with the `x-vercel-ip-country` header. The ROA-055 edits cover the deps line, the guard matcher, the runtime note, a new plan item and a done when line.",
+      tag: "documentation"
+    },
+    {
+      id: 379,
+      date: "December 18, 2026",
+      title: "Advisory record drafted against Roam",
+      body: "The eight December advisories were checked with repo searches and a read of `proxy.js`. Most came out as not affected, the image items as low or unknown, and the Turbopack font fetch as in use but low exposure. The seven November 03 advisories and the primary GitHub pages are still unread.",
+      tag: "documentation"
+    },
+    {
+      id: 378,
+      date: "December 18, 2026",
+      title: "ROA-049 retargeted from 16.4.6 to 16.5.3",
+      body: "The ticket named 16.4.6, but research showed the December 15 2026 Next.js security release is patched in 16.5.2 and that 16.4.6 does not carry those fixes. The terminal also offered 16.5.3, so the target became 16.5.3 with 16.5.2 as the floor. Most sources were secondary, apart from the Next.js advance notice.",
+      tag: "decision"
+    },
     {
       id: 377,
       date: "December 17, 2026",
@@ -3352,6 +3576,62 @@ const DATA = {
     }, 
     */
 optimize: [
+    /*{
+      id: 2,
+      month: "December 2026",
+      date: "December 02, 2026",
+      title: "",
+      body: "",
+      bullets: [
+        "",
+        "",
+        "",
+        ""
+      ],
+      tags: "refactor"
+    },
+    {
+      id: 96,
+      month: "December 2026",
+      date: "December 2, 2026",
+      title: "",
+      body: "",
+      bullets: [
+        "",
+        "",
+        "",
+        ""
+      ],
+      tags: "refactor"
+    },*/
+    {
+      id: 95,
+      month: "December 2026",
+      date: "December 21, 2026",
+      title: "Sentry test page: from silent button to on screen feedback",
+      body: "My first test page looked like plain text because Tailwind's reset strips button styling, and it gave no feedback. The saved replacement:",
+      bullets: [
+        "Shows whether the Sentry client loaded, plus the environment and release.",
+        "Has separate buttons for a captured error, an unhandled throw and a server error.",
+        "Writes a log line with the event ID or HTTP status after each click.",
+        "Lives on a throwaway branch and is deleted after use."
+      ],
+      tags: "refactor"
+    },
+    {
+      id: 94,
+      month: "December 2026",
+      date: "December 21, 2026",
+      title: "Dependency tree: Next upgrade plus audit fix",
+      body: "I started by treating the upgrade and the audit fix as one change, then realized separate commits would let me revert either alone. The result:",
+      bullets: [
+        "`fec6064` holds only the Next.js bump and `8d6c0c7` holds only the lockfile fix.",
+        "69 packages dropped out of the tree, including the Express stack under shadcn.",
+        "Twelve optional `@next/safe-image-optimization` packages arrived, each installing only for its platform.",
+        "Build and lint were compared against the saved baselines after each commit."
+      ],
+      tags: "refactor"
+    },
     {
       id: 93,
       month: "December 2026",
@@ -4815,7 +5095,11 @@ optimize: [
     { id: 243, topic: "An age screen should be neutral and not retryable", body: "The FTC documents say a neutral screen avoids encouraging falsified ages and uses technical means like a cookie to stop Back-button retries. Telling a user 'you must be 13' invites a retry with a different year. The cookie is one browser only, so an account flag is stronger." },
     /*plus emaills*/{ id: 244, /*plus emails*/topic: "The email limiter counts every attempt", body: " Attempts count even when no email is sent, because our limiter runs before Supabase checks the address. Plus-tag aliases are separate Supabase users but share one limiter bucket." },
     { id: 245, topic: "A control makes a refusal meaningful", body: "Each refusal test had a passing sibling: the valid-year request with no cookie, a browser login beside the no-token curls, attempt 3 beside attempt 4. Without one, 'no rows' or 'refused' proves nothing." },
-    //{ id: 20, topic: "", body: "" },
+    { id: 246, topic: "A direct dependency can fix its own children", body: "shadcn 4.24.1 updated its dependencies, so the normal audit fix cleared findings that once needed `--force`. The earlier 'decline and recheck later' plan paid off." },
+    { id: 247, topic: "Sentry proves its work through details", body: "A server mechanism of `on_request_error`, a browser mechanism of `onerror` and a stack showing original source lines prove the error hooks and source maps work." },
+    { id: 248, topic: "Sentry stores visitor IPs by default", body: "Both test events showed the visitor IP with no ip-api call involved. Privacy has to name Sentry unless the IP is scrubbed." },
+    { id: 249, topic: "A production control decides regressions", body: "The `/dev-log` error #418 appeared on production's 16.4.1 build too, so it was not caused by the upgrade. Without that control I could not tell." },
+    { id: 250, topic: "Server side rules are advisory when the client can bypass them", body: "The reset form calls Supabase directly, so a reuse check on our server can be skipped by a determined user. Native Supabase settings are the only unbypassable rules." },
     //{ id: 20, topic: "", body: "" },
     //{ id: 20, topic: "", body: "" },
     //{ id: 20, topic: "", body: "" },
@@ -4839,8 +5123,9 @@ optimize: [
       id: 2, 
       title: "", 
       status: "fixed", 
-      date: "Mar 25, 2026", 
+      date: "December , 2026", 
       body: [
+        "",
         "",
         "",
         ""
@@ -4848,6 +5133,42 @@ optimize: [
     },
   */
   bugs: [
+    /*{ 
+      id: 2, 
+      title: "", 
+      status: "fixed", 
+      date: "December , 2026", 
+      body: [
+        "",
+        "",
+        "",
+        ""
+      ] 
+    },
+    { 
+      id: 2, 
+      title: "", 
+      status: "fixed", 
+      date: "December , 2026", 
+      body: [
+        "",
+        "",
+        "",
+        ""
+      ] 
+    },*/
+    { 
+      id: 129, 
+      title: "Audit critical and high findings after the Next upgrade", 
+      status: "fixed", 
+      date: "December 21, 2026", 
+      body: [
+        "**Symptom:** the audit showed 26 findings with 1 critical and 8 high.",
+        "**Cause:** `cross-spawn` and the shadcn dependency tree had known advisories.",
+        "**Fix:** ran `npm audit fix` with no `--force` and committed the lockfile as 8d6c0c7.",
+        "**Verified:** the audit shows 6 moderate, 0 high and 0 critical, the build exits 0, lint is still 102 and the shadcn stylesheet differs only by a reduced motion block."
+      ] 
+    },
     { 
       id: 128, 
       title: "Roam logo link stretched across the nav row", 
@@ -6119,37 +6440,67 @@ optimize: [
   // ── stack: tile grid in StackPane, not card-based (no body/bullets/media) ─
   // Fields per entry: id, name, icon, version (optional), role (optional)
   stack: [
-    { id: 1, name: "React 19", icon: "⚛️", version: "^19.2.4", role: "Frontend UI library" },
-    { id: 2, name: "Next.js", icon: "🔼", version: "^16.2.12", role: "Full-stack React framework" },
-    { id: 3, name: "Tailwind v4", icon: "🎨", version: "^4.2.4", role: "Utility-first styling" },
-    { id: 4, name: "Mapbox GL JS", icon: "📍", version: "^3.28.1", role: "Interactive client-side maps" },
-    { id: 5, name: "react-map-gl", icon: "🗺️", version: "^8.1.1", role: "React wrapper for Mapbox GL" },
-    { id: 6, name: "Turf.js", icon: "📐", version: "^7.3.5", role: "Client-side geospatial analysis" },
-    { id: 7, name: "shadcn/ui", icon: "🧩", version: "4.16.x", role: "Accessible unstyled components" },
-    { id: 8, name: "TanStack Query", icon: "🔄", version: "^5.100.6", role: "Client-side state & caching" },
-    { id: 9, name: "@upstash/ratelimit", icon: "🛑", version: "^2.0.x", role: "Sliding-window rate limiting framework" },
-    { id: 10, name: "@upstash/redis", icon: "🔴", version: "^1.34.x", role: "HTTP-based serverless state & session storage" },
+    // Core Framework & Runtime
+    { id: 1, name: "Next.js", icon: "🔼", version: "^16.5.3", role: "Full-stack React framework" },
+    { id: 2, name: "React 19", icon: "⚛️", version: "^19.2.4", role: "Frontend UI library" },
+    { id: 3, name: "Node.js", icon: "🟢", version: "^24.4.1", role: "JavaScript runtime environment" },
+
+    // Frontend UI & Styling
+    { id: 4, name: "Tailwind v4", icon: "🎨", version: "^4.2.4", role: "Utility-first CSS framework" },
+    { id: 5, name: "shadcn/ui", icon: "🧩", version: "4.24.1", role: "Accessible UI component library" },
+    { id: 6, name: "Radix UI", icon: "🦴", version: "^1.6.7", role: "Headless accessible UI primitives" },
+    { id: 7, name: "TanStack Query", icon: "🔄", version: "^5.100.6", role: "Client-side state & caching" },
+
+    // Mapping & Geospatial
+    { id: 8, name: "Mapbox GL JS", icon: "📍", version: "^3.28.1", role: "Interactive client-side maps" },
+    { id: 9, name: "react-map-gl", icon: "🗺️", version: "^8.1.1", role: "React wrapper for Mapbox GL" },
+    { id: 10, name: "Turf.js", icon: "📐", version: "^7.3.5", role: "Client-side geospatial analysis" },
+
+    // Backend, Database & Caching
     { id: 11, name: "Supabase", icon: "⚡", version: "^2.112.2", role: "Backend-as-a-Service (BaaS)" },
     { id: 12, name: "PostgreSQL", icon: "🐘", version: "^18.4.0", role: "Relational database engine" },
-    { id: 13, name: "PostGIS", icon: "🗺️", version: "^3.3.7", role: "Spatial database extension" },
-    { id: 14, name: "Cloudflare R2", icon: "📦", version: "S3 API Compatible", role: "S3-compatible object storage for database backups" },
-    { id: 15, name: "AWS CLI", icon: "💻", version: "^2 (Pre-installed)", role: "S3 client used for backup orchestration" },
-    { id: 16, name: "Vercel", icon: "☁️", version: "Hosting", role: "Deployment platform" },
-    { id: 17, name: "Uptime Robot", icon: "🤖", version: "v3 API", role: "External synthetics & monitoring" },
-    { id: 18, name: "Google Cloud Console / Google Auth Platform", icon: "☁️🛡️", version: "Google OAuth 2.0 API", role: "External / OAuth provider" },
-    { id: 19, name: "@sentry/nextjs", icon: "🚨🔍", version: "^11.10.0", role: "Error monitoring & performance tracking" },
-    { id: 20, name: "eslint-plugin-jsx-a11y", icon: "👓🛠️", version: "^6.10.2", role: "Static JSX accessibility linting" },
-    { id: 21, name: "@axe-core/react", icon: "🪓⚛️", version: "^4.13.0", role: "Runtime DOM accessibility auditing (dev-only)" },
-    { id: 22, name: "Radix UI", icon: "🦴🎨", version: "^1.6.7", role: "Headless primitives underlying shadcn's Dialog (focus trap, ARIA roles)" },
-    { id: 23, name: "axe DevTools", icon: "♿🔍", version: "4.141.0 (axe-core 4.13.0)", role: "Browser extension for automated WCAG & Best Practices accessibility auditing" },
-    { id: 24, name: "Gmail SMTP", icon: "📧", version: "SMTP (://gmail.com)", role: "Interim sender for Supabase auth emails through a dedicated account and app password." },
-    { id: 25, name: "Resend", icon: "📨", version: "Planned", role: "Planned sender once a domain exists (ROA-050); not configured." },
-    { id: 26, name: "Cloudflare Turnstile and hCaptcha", icon: "🤖🛡️", version: "Managed Service", role: "Bot protection & CAPTCHA verification" },
+    { id: 13, name: "PostGIS", icon: "🌐", version: "^3.3.7", role: "Spatial database extension" },
+    { id: 14, name: "@upstash/redis", icon: "🔴", version: "^1.34.x", role: "Serverless Redis state store" },
+    // { id: 0, name: "Redis (Docker)", icon: "🐳", version: "7-alpine", role: "Local E2E rate limit store" },
+    // { id: 0, name: "serverless-redis-http", icon: "🔌", version: "Digest pin", role: "Local Upstash-compatible REST proxy" },
+    { id: 15, name: "@upstash/ratelimit", icon: "🛑", version: "^2.0.x", role: "Sliding-window rate limiting" },
+
+    // Auth, Security & Communications
+    { id: 16, name: "Google OAuth 2.0", icon: "🛡️", version: "Google Auth API", role: "Social OAuth authentication" },
+    { id: 17, name: "Cloudflare Turnstile", icon: "🤖", version: "Managed Service", role: "Bot & CAPTCHA verification" }, // Also supports hCaptcha
+    { id: 18, name: "Gmail SMTP", icon: "📧", version: "SMTP", role: "Transactional auth email sender" },
+    // { id: 0, name: "Mailpit", icon: "📬", version: "Local service", role: "Local Supabase test email inbox" },
+    // { id: 0, name: "Resend", icon: "📨", version: "Planned", role: "Transactional email API (ROA-050)" },
+
+    // Cloud, Hosting & Backups
+    { id: 19, name: "Vercel", icon: "☁️", version: "Hosting", role: "Frontend & edge deployment" },
+    { id: 20, name: "Cloudflare R2", icon: "📦", version: "S3-Compatible", role: "Off-site database backup storage" },
+    { id: 21, name: "AWS CLI", icon: "💻", version: "^2", role: "S3 backup orchestration CLI" },
+
+    // Observability, CI/CD & Local Tooling
+    { id: 22, name: "Sentry (@sentry/nextjs)", icon: "🚨", version: "^10.75.2", role: "Error & performance monitoring" },
+    { id: 23, name: "Uptime Robot", icon: "📡", version: "v3 API", role: "External uptime monitoring" },
+    { id: 24, name: "GitHub Actions", icon: "⚙️", version: "CI/CD Workflows", role: "Automated CI checks & backups" },
+    { id: 25, name: "Supabase CLI", icon: "🛠️", version: "^3.8.0", role: "Local database & migration CLI" },
+    { id: 26, name: "Docker Desktop", icon: "🐳", version: "4.48.0", role: "Local container runtime" },
+
+    // Testing, Linting & Accessibility
+    { id: 27, name: "Vitest", icon: "🧪", version: "5.1.2", role: "Unit & route test runner" },
+    { id: 28, name: "Playwright", icon: "🎭", version: "Exact pin", role: "End-to-end browser test runner" },
+    { id: 29, name: "pgTAP", icon: "✅", version: "Postgres extension", role: "Database & RLS unit assertions" },
+    { id: 30, name: "ESLint", icon: "🧹", version: "^9", role: "Static code & style linting" },
+    { id: 31, name: "eslint-plugin-jsx-a11y", icon: "👓", version: "^6.10.2", role: "Static JSX accessibility linting" },
+    { id: 32, name: "@axe-core/playwright", icon: "♿", version: "^4.14.1", role: "E2E accessibility testing" },
+    { id: 33, name: "axe DevTools", icon: "🔍", version: "4.141.0", role: "Browser WCAG auditing extension" },
+    // { id: 0, name: "@axe-core/react", icon: "🪓", version: "^4.13.0 (removed)", role: "Runtime DOM accessibility auditing" },
+
     //{ id: 6, name: "MongoDB", icon: "🍃", version: "Atlas", role: "NoSQL database" },
     //{ id: 6, name: "MongoDB", icon: "🍃", version: "Atlas", role: "NoSQL database" },
 
     //{ id: 6, name: "MongoDB", icon: "🍃", version: "Atlas", role: "NoSQL database" },
   ],
+
+
 
   // ── snippets: flat list, lang shown once as a meta badge (see SnippetsPane) ─
   // Fields per entry: id, title, lang, body (string/array, optional), code
@@ -6158,94 +6509,515 @@ optimize: [
       id: 1,
       title: "Vercel Build Command",
       lang: "bash",
-      body: "Zero-config build — Vercel natively detects the root Next.js project framework configuration.",
-      code: "next build",
+      body: "Zero-config build: Vercel natively detects the root Next.js project.",
+      code: `next build`,
     },
     {
       id: 2,
       title: "Enable PostGIS Extension",
       lang: "sql",
-      body: " Run once per Supabase project before creating any geometry columns. Safe to re-run — `IF NOT EXISTS` prevents errors if already installed.",
-      code: `CREATE EXTENSION IF NOT EXISTS postgis;\nSELECT extname, extversion\nFROM pg_extension\nWHERE extname = 'postgis';`,
+      body: "Run once per database before creating geometry columns. `IF NOT EXISTS` makes it safe to re-run.",
+      code: `CREATE EXTENSION IF NOT EXISTS postgis;\n\nSELECT extname, extversion\nFROM pg_extension\nWHERE extname = 'postgis';`,
     },
     {
       id: 3,
       title: "Verify all tables exist",
       lang: "sql",
-      body: "Run after completing schema creation to confirm all 14 tables are present in the public schema.",
+      body: "Run after schema creation to confirm every expected table is in the public schema.",
       code: `SELECT table_name\nFROM information_schema.tables\nWHERE table_schema = 'public'\nORDER BY table_name;`,
     },
     {
       id: 4,
       title: "Verify all columns across all tables",
       lang: "sql",
-      body: "Spot-check: `places.coordinates` should show `USER-DEFINED`, array columns should show `ARRAY`, `posts.deleted_at` should show `is_nullable = YES`.",
+      body: "Spot-check data types, nullability, and defaults after schema changes.",
       code: `SELECT table_name, column_name, data_type, is_nullable, column_default\nFROM information_schema.columns\nWHERE table_schema = 'public'\nORDER BY table_name, ordinal_position;`,
     },
     {
       id: 5,
-      title: "Health check route (`app/api/health/route.js`)",
-      lang: "js",
-      body: "Place directly in the App Router under `app/api/health/`. Must export a `GET` function and return a 2xx status with no external calls, so Uptime Robot's checks reflect server availability only.",
-      code: `export async function GET() {\n  return Response.json({ status: 'ok' }, { status: 200 });\n}`,
+      title: "Verify all constraints",
+      lang: "sql",
+      body: "Confirms CHECK, UNIQUE, foreign key, and primary key constraints exist.",
+      code: `SELECT tc.table_name, tc.constraint_name, tc.constraint_type\nFROM information_schema.table_constraints tc\nWHERE tc.table_schema = 'public'\nORDER BY tc.table_name, tc.constraint_type;`,
     },
     {
       id: 6,
-      title: "Scoping a legal/document page's stylesheet to prevent client-nav bleed",
-      lang: "css",
-      body: "Apply this pattern to any page-specific stylesheet written as if it were a standalone document. Move `:root` variables onto a page class, prefix every bare-tag selector.",
-      code: `.terms-page {\n  --roam-deep-base: #0D0A1A;\n  /* ...all other custom properties... */\n}\n.terms-page header { /* ... */ }\n.terms-page a { /* ... */ }`,
+      title: "List CHECK constraints on a table",
+      lang: "sql",
+      body: "Catches duplicate or stale constraints, which are all enforced at once.",
+      code: `SELECT conname, pg_get_constraintdef(oid)\nFROM pg_constraint\nWHERE conrelid = 'table_name'::regclass AND contype = 'c';`,
     },
     {
       id: 7,
-      title: "Width-capped inner form column inside a full-bleed panel",
-      lang: "css",
-      body: "Use when a container needs to stretch full-height/full-width for background purposes, but its actual content should stay narrower and centered.",
-      code: `.auth-panel-body {\n  flex: 1;\n  width: 100%;\n  background: #fff;\n  padding: 2.5rem 3rem;\n  display: flex;\n  flex-direction: column;\n  justify-content: center;\n}\n\n.auth-form-inner {\n  width: 100%;\n  max-width: 32rem;\n  margin: 0 auto;\n}`,
+      title: "CHECK constraint migration pattern",
+      lang: "sql",
+      body: "Postgres can't add a value to an existing CHECK constraint: drop and recreate it in one transaction.",
+      code: `BEGIN;\nALTER TABLE table_name DROP CONSTRAINT constraint_name;\nALTER TABLE table_name ADD CONSTRAINT constraint_name\n  CHECK (column_name IN ('existing_value', 'new_value'));\nCOMMIT;`,
     },
     {
       id: 8,
-      title: "Corrected `pickLimiter` routing logic",
-      lang: "js",
-      body: "Place inside `proxy.js` (formerly `middleware.js`). Determines which rate limiter applies to a given request path; falls through to `generalLimiter` for any `/api/*` path not explicitly matched, rather than silently skipping rate limiting.",
-      code: `function pickLimiter(pathname) {\n  if (pathname === "/api/posts") return postLimiter;\n  if (pathname.startsWith("/api/auth")) return authLimiter;\n  if (pathname.startsWith("/api/comments")) return commentLimiter;\n  if (pathname.startsWith("/api/translate")) return translateLimiter;\n  if (pathname.startsWith("/api/")) return generalLimiter;\n  return null;\n}`,
+      title: "Composite UNIQUE constraint after table creation",
+      lang: "sql",
+      body: "Stops two child rows from taking the same slot under one parent.",
+      code: `ALTER TABLE child_table\nADD CONSTRAINT child_table_unique_order\nUNIQUE (parent_id, order_index);`,
     },
     {
       id: 9,
-      title: "Raise and clear a toast",
-      lang: "js",
-      body: "Call useToast inside any client component; clear at the start of a submit.",
-      code: `const toast = useToast();\ntoast.clear();\ntoast.error("We couldn't send the email. Please try again in a few minutes.");`,
-    },
-    /*{
-      id: 2,
-      title: "Express Static Serve (Vite build)",
-      lang: "js",
-      body: "Serve the Vite dist folder from Express. Must come after all API routes.",
-      code: `import path from 'path';\nimport { fileURLToPath } from 'url';\n\nconst __dirname = path.dirname(fileURLToPath(import.meta.url));\n\napp.use(express.static(path.join(__dirname, 'react-frontend/dist')));\n\napp.get('*', (req, res) => {\n  res.sendFile(path.join(__dirname, 'react-frontend/dist/index.html'));\n});`,
+      title: "Soft delete feed filter",
+      lang: "sql",
+      body: "Apply to every read of soft-deletable rows.",
+      code: `WHERE deleted_at IS NULL`,
     },
     {
-      id: 2,
-      title: "Express Static Serve (Vite build)",
-      lang: "js",
-      body: "Serve the Vite dist folder from Express. Must come after all API routes.",
-      code: `import path from 'path';\nimport { fileURLToPath } from 'url';\n\nconst __dirname = path.dirname(fileURLToPath(import.meta.url));\n\napp.use(express.static(path.join(__dirname, 'react-frontend/dist')));\n\napp.get('*', (req, res) => {\n  res.sendFile(path.join(__dirname, 'react-frontend/dist/index.html'));\n});`,
+      id: 10,
+      title: "Confirm a write actually happened",
+      lang: "sql",
+      body: "A success message can mean zero rows matched.",
+      code: `DELETE FROM table_name WHERE id = 'ROW-UUID';\n\n-- expect 0 rows before treating the write as done\nSELECT * FROM table_name WHERE id = 'ROW-UUID';`,
     },
     {
-      id: 2,
-      title: "Express Static Serve (Vite build)",
-      lang: "js",
-      body: "Serve the Vite dist folder from Express. Must come after all API routes.",
-      code: `import path from 'path';\nimport { fileURLToPath } from 'url';\n\nconst __dirname = path.dirname(fileURLToPath(import.meta.url));\n\napp.use(express.static(path.join(__dirname, 'react-frontend/dist')));\n\napp.get('*', (req, res) => {\n  res.sendFile(path.join(__dirname, 'react-frontend/dist/index.html'));\n});`,
+      id: 11,
+      title: "Function body verification",
+      lang: "sql",
+      body: "Run after `CREATE OR REPLACE FUNCTION` to confirm the stored body is the one you meant.",
+      code: `SELECT prosrc FROM pg_proc WHERE proname = 'your_function_name';`,
     },
     {
-      id: 2,
-      title: "Express Static Serve (Vite build)",
+      id: 12,
+      title: "Health check route (`app/api/health/route.js`)",
       lang: "js",
-      body: "Serve the Vite dist folder from Express. Must come after all API routes.",
-      code: `import path from 'path';\nimport { fileURLToPath } from 'url';\n\nconst __dirname = path.dirname(fileURLToPath(import.meta.url));\n\napp.use(express.static(path.join(__dirname, 'react-frontend/dist')));\n\napp.get('*', (req, res) => {\n  res.sendFile(path.join(__dirname, 'react-frontend/dist/index.html'));\n});`,
-    },*/
+      body: "A `GET` handler with no external calls, so uptime checks reflect server availability only.",
+      code: `export async function GET() {\n  return Response.json({ status: 'ok' }, { status: 200 });\n}`,
+    },
+    {
+      id: 13,
+      title: "Render a static legal page from an HTML file",
+      lang: "js",
+      body: "For trusted, developer-controlled HTML only. Never use this for user-submitted content.",
+      code: `// app/privacy/page.jsx\nimport fs from 'fs';\nimport path from 'path';\n\nexport default function PrivacyPolicy() {\n  const filePath = path.join(process.cwd(), 'content', 'privacy-policy.html');\n  const html = fs.readFileSync(filePath, 'utf8');\n\n  return (\n    <div dangerouslySetInnerHTML={{ __html: html }} />\n  );\n}`,
+    },
+    {
+      id: 14,
+      title: "Find stray TypeScript files in a JSX-only project",
+      lang: "bash",
+      body: "Confirms no `.ts` or `.tsx` files have slipped in.",
+      code: `find .  -name "*.tsx" -o -name "*.ts"  -not -path "*/node_modules/*"`,
+    },
+    {
+      id: 15,
+      title: "Safe branch rename with a hash check",
+      lang: "bash",
+      body: "Record the hash, push the new name, confirm it matches on the remote, then delete the old name.",
+      code: `git rev-parse --short old-name\ngit branch -m old-name new-name\ngit push -u origin new-name\ngit ls-remote --heads origin new-name\ngit push origin --delete old-name`,
+    },
+    {
+      id: 16,
+      title: "Audit fix dry run saved to a file",
+      lang: "bash",
+      body: "Use before any `npm audit fix` and confirm changes stay inside existing version ranges.",
+      code: `npm audit fix --dry-run > /tmp/audit-dryrun.txt 2>&1\nwc -l /tmp/audit-dryrun.txt\ngrep -E '^(add|change)' /tmp/audit-dryrun.txt\ntail -15 /tmp/audit-dryrun.txt`,
+    },
+    {
+      id: 17,
+      title: "List new lockfile entries by package name",
+      lang: "bash",
+      body: "Run before committing a lockfile change.",
+      code: `git diff -U0 package-lock.json | grep -E '^\\+\\s+"node_modules/' | sed -E 's/.*node_modules\\/([^"]+)".*/\\1/' | sort -u`,
+    },
+    {
+      id: 18,
+      title: "Root font-size override for a standalone route",
+      lang: "css",
+      body: "Affects every rem on the page. Next.js can keep stylesheets across client navigation, so confirm no other route can inherit it.",
+      code: "html {\n  font-size: 70%;\n}",
+    },
+    {
+      id: 19,
+      title: "JSX inline style syntax",
+      lang: "js",
+      body: "`style` takes an object with camelCase keys, not a CSS string.",
+      code: "<h3 style={{ marginTop: 0 }}>Section title</h3>",
+    },
+    {
+      id: 20,
+      title: "Install Tabler React icons",
+      lang: "bash",
+      body: "Components replace the webfont, so a missing icon fails at build time.",
+      code: "npm install @tabler/icons-react",
+    },
+    {
+      id: 21,
+      title: "Tabler icon usage",
+      lang: "js",
+      body: "Pass `color` as a prop instead of fighting CSS specificity.",
+      code: "import { IconMapPin } from \"@tabler/icons-react\";\n\n<IconMapPin size={20} stroke={2} color=\"currentColor\" />",
+    },
+    {
+      id: 22,
+      title: "Line-text-line divider",
+      lang: "css",
+      body: "Self-balancing lines on both sides of an \"or\" label.",
+      code: ".divider { display: flex; align-items: center; gap: 0.75rem; margin: 1.25rem 0; }\n.div-line { flex: 1; height: 0.5px; background: rgba(0, 0, 0, 0.15); }\n.div-text { font-size: 0.6875rem; color: #9ca3af; }",
+    },
+    {
+      id: 23,
+      title: "Rename a tracked file",
+      lang: "bash",
+      body: "`git mv` stages the rename in one step.",
+      code: "git mv middleware.js proxy.js\ngit diff --stat HEAD",
+    },
+    {
+      id: 24,
+      title: "Create a ticket branch",
+      lang: "bash",
+      body: "Branch from an up-to-date <base-branch>, not the production branch.",
+      code: "git checkout <base-branch>\ngit pull --ff-only\ngit checkout -b feature/TICKET-ID\ngit push -u origin feature/TICKET-ID",
+    },
+    {
+      id: 25,
+      title: "Set upstream tracking",
+      lang: "bash",
+      body: "For a branch pushed without `-u`.",
+      code: "git branch --set-upstream-to=origin/<branch-name> <branch-name>",
+    },
+    {
+      id: 26,
+      title: "Run the Sentry setup wizard",
+      lang: "bash",
+      body: "Run once from the project root.",
+      code: "npx @sentry/wizard@latest -i nextjs",
+    },
+    {
+      id: 27,
+      title: "Production-only Sentry gate",
+      lang: "js",
+      body: "Keeps local errors out of the quota. Apply to every Sentry config file.",
+      code: "Sentry.init({\n  dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,\n  enabled: process.env.NODE_ENV === \"production\",\n});",
+    },
+    {
+      id: 28,
+      title: "Reset build cache after a branch switch",
+      lang: "bash",
+      body: "Run after every `git checkout` to a different branch.",
+      code: "rm -rf .next\nnpm run dev",
+    },
+    {
+      id: 29,
+      title: "Stage by name, then commit",
+      lang: "bash",
+      body: "Use after reading `git status`. Quote any path containing parentheses.",
+      code: "git status\ngit diff --stat\ngit add path/to/file \"app/(group)/page.js\"\ngit status\ngit commit -m \"message\"\ngit push",
+    },
+    {
+      id: 30,
+      title: "Preview, then run a merge",
+      lang: "bash",
+      body: "Run the three-dot diff first, so you see exactly what will arrive before it lands.",
+      code: "git diff --stat <current-branch>...<base-branch>\ngit merge <base-branch>\ngit status",
+    },
+    {
+      id: 31,
+      title: "What a branch changed since it left its base",
+      lang: "bash",
+      body: "The three-dot form shows only that branch's changes.",
+      code: "git diff --stat <base-branch>...<branch-name> -- path/to/folder",
+    },
+    {
+      id: 32,
+      title: "Discard uncommitted test edits in one file",
+      lang: "bash",
+      body: "Only when the file holds nothing else you want to keep.",
+      code: "git restore path/to/file\ngit status",
+    },
+    {
+      id: 33,
+      title: "Inspect a divergence without changing anything",
+      lang: "bash",
+      body: "Shows what each branch has that the other lacks, which files the production branch's extra commits touched, and the last shared commit.",
+      code: "git log --oneline <base-branch>..<release-branch>\ngit log --oneline <release-branch>..<base-branch>\ngit log --stat --oneline <base-branch>..<release-branch>\ngit merge-base <release-branch> <base-branch>",
+    },
+    {
+      id: 34,
+      title: "Prune Merged Branches and Recover One",
+      lang: "bash",
+      body: "Print the old hash before deleting, and keep backup branches.",
+      code: "git fetch --prune\ngit branch --merged <release-branch>\ngit push origin --delete <branch-name>\ngit branch -d <branch-name>\ngit branch <branch-name> <old-hash>",
+    },
+    {
+      id: 35,
+      title: "Delete an unused local branch safely",
+      lang: "bash",
+      body: "Use -d (not -D) so git refuses if unmerged work would be lost. Leave the branch first, because you cannot delete the one you are on.",
+      code: "git status\ngit checkout <base-branch>\ngit branch -d <branch-name>\ngit branch --list '<branch-name>'\ngit ls-remote --heads origin <branch-name>",
+    },
+    {
+      id: 36,
+      title: "Restore deleted files on a throwaway branch",
+      lang: "bash",
+      body: "Brings back files a commit deleted without touching the ticket branch. Delete the branch afterward.",
+      code: "git checkout -b tmp/throwaway-test\ngit checkout <commit-hash>^ -- path/to/deleted-file",
+    },
+    {
+      id: 37,
+      title: "Delete the throwaway branch locally and on GitHub",
+      lang: "bash",
+      body: "The local delete prints the old tip. Keep it as the recovery hash.",
+      code: "git branch -D tmp/throwaway-test\ngit push origin --delete tmp/throwaway-test",
+    },
+    {
+      id: 38,
+      title: "grep patterns with `!` need single quotes",
+      lang: "bash",
+      body: "Use single quotes so the shell doesn't expand `!`.",
+      code: "grep -rnE 'table_name(\\(|!)' app lib components --include=\"*.js\" --include=\"*.jsx\"\ngrep -rn '\\.select(' app lib components --include=\"*.js\" --include=\"*.jsx\"",
+    },
+    {
+      id: 39,
+      title: "List Env Var Names Without Values",
+      lang: "bash",
+      body: "Compare against Vercel's Production environment before a first deploy.",
+      code: "sed 's/=.*//' .env.local | grep -v '^#' | grep .",
+    },
+    {
+      id: 40,
+      title: "Capture audit state before upgrading",
+      lang: "bash",
+      body: "Run on the dedicated branch before upgrading anything.",
+      code: "git checkout -b fix/<ticket-id>\nnpm audit\nnpm audit --json > ~/audit-before.json\nnpm ls <package-a> <package-b>",
+    },
+    {
+      id: 41,
+      title: "Summarize the high and critical audit findings",
+      lang: "bash",
+      body: "Reads a saved audit file and prints the counts plus one line per high or critical finding.",
+      code: "node -e \"const r=require(process.env.HOME+'/audit-before.json');console.log(r.metadata.vulnerabilities);Object.values(r.vulnerabilities).filter(v=>v.severity==='high'||v.severity==='critical').forEach(v=>console.log(v.severity, v.name, 'direct:'+v.isDirect, 'range:'+v.range, 'fix:'+JSON.stringify(v.fixAvailable)))\"",
+    },
+    {
+      id: 42,
+      title: "Show only the production dependency chain",
+      lang: "bash",
+      body: "Use instead of `npm explain` when a package has many dev-tool parents.",
+      code: "npm ls --omit=dev <package-a> <package-b>",
+    },
+    {
+      id: 43,
+      title: "Refresh named packages within existing ranges",
+      lang: "bash",
+      body: "Changes only package-lock.json. Build and lint before committing.",
+      code: "npm update <package-name> --dry-run\nnpm update <package-name>",
+    },
+    {
+      id: 44,
+      title: "Sentry config import path",
+      lang: "js",
+      body: "Replaces the deprecated root import in `next.config.mjs`.",
+      code: "import { withSentryConfig } from '@sentry/nextjs/config';",
+    },
+    {
+      id: 45,
+      title: "List ESLint warnings without a formatter package",
+      lang: "bash",
+      body: "Writes JSON, then prints warnings (severity 1) with file, line, rule, and message.",
+      code: "npx eslint app/ components/ -f json -o ~/eslint-report.json\nnode -e \"const path=require('path');const r=require(process.env.HOME+'/eslint-report.json');r.forEach(f=>f.messages.filter(m=>m.severity===1).forEach(m=>console.log(path.relative(process.cwd(),f.filePath)+':'+m.line, m.ruleId, '-', m.message)))\"",
+    },
+    {
+      id: 46,
+      title: "Prove a Lint Error Is Pre-Existing",
+      lang: "bash",
+      body: "Lints the committed version of a file.",
+      code: "git show HEAD:components/ExampleComponent.jsx | npx eslint --stdin --stdin-filename components/ExampleComponent.jsx",
+    },
+    {
+      id: 47,
+      title: "Full accessibility lint count",
+      lang: "bash",
+      body: "Expect no output once the baseline is clear.",
+      code: "npx eslint app/ components/ 2>&1 | grep \"jsx-a11y\"",
+    },
+    {
+      id: 48,
+      title: "Lint baseline comparison",
+      lang: "bash",
+      body: "Compare a saved baseline with both lint targets. Flat config does not accept `--ext`.",
+      code: "grep -c \"jsx-a11y\" a11y-baseline.txt\nnpx eslint app/ components/ 2>&1 | grep -c \"jsx-a11y\"\nnpx eslint . 2>&1 | grep -c \"jsx-a11y\"",
+    },
+    {
+      id: 49,
+      title: "Reduced-motion override (unlayered, Tailwind v4-safe)",
+      lang: "css",
+      body: "Place after `@import \"tailwindcss\";`, outside any `@layer`, so it can beat plain stylesheets.",
+      code: "@media (prefers-reduced-motion: reduce) {\n  *, *::before, *::after {\n    animation-duration: 0.01ms !important;\n    animation-iteration-count: 1 !important;\n    transition-duration: 0.01ms !important;\n    scroll-behavior: auto !important;\n  }\n}",
+    },
+    {
+      id: 50,
+      title: "Skip link markup",
+      lang: "js",
+      body: "First element inside `<body>`. Verify the `!` padding suffix on your Tailwind version.",
+      code: "<a\n  href=\"#main-content\"\n  className=\"sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-[10000] focus:rounded focus:bg-white focus:px-4! focus:py-2! focus:text-black\"\n>\n  Skip to main content\n</a>",
+    },
+    {
+      id: 51,
+      title: "Skip link target after the nav",
+      lang: "js",
+      body: "Put the target around page content only, so nav and footer stay outside it.",
+      code: "<Nav />\n<main id=\"main-content\" tabIndex={-1} className=\"flex-1\">{children}</main>\n<Footer />\n\n/* CSS */\nmain#main-content[tabindex=\"-1\"]:focus {\n  outline: none;\n}",
+    },
+    {
+      id: 52,
+      title: "`LiveRegion` component",
+      lang: "js",
+      body: "Drop into any component tree once; pass a changing `message` prop to trigger a screen-reader announcement without visible UI.",
+      code: "\"use client\";\nimport { useEffect, useState } from \"react\";\n\nexport default function LiveRegion({ message, politeness = \"polite\" }) {\n  const [announced, setAnnounced] = useState(\"\");\n  useEffect(() => {\n    setAnnounced(\"\");\n    const t = setTimeout(() => setAnnounced(message ?? \"\"), 50);\n    return () => clearTimeout(t);\n  }, [message]);\n  return (\n    <div\n      role={politeness === \"assertive\" ? \"alert\" : \"status\"}\n      aria-live={politeness}\n      aria-atomic=\"true\"\n      className=\"sr-only\"\n    >\n      {announced}\n    </div>\n  );\n}",
+    },
+    {
+      id: 53,
+      title: "Move Focus to the Main Region",
+      lang: "js",
+      body: "Call it in click handlers, after the element that held focus unmounts, never in an effect.",
+      code: "function moveFocusToMain() {\n  document.getElementById(\"main-content\")?.focus({ preventScroll: true });\n}",
+    },
+    {
+      id: 54,
+      title: "Image alt fallback logic",
+      lang: "js",
+      body: "Empty alt when the caption is visible, a fallback otherwise.",
+      code: "<img src={media.src} alt={media.alt ?? (media.caption ? \"\" : \"Screenshot\")} loading=\"lazy\" />",
+    },
+    {
+      id: 55,
+      title: "Publish a fixed element's height as a CSS variable",
+      lang: "js",
+      body: "Place it above any early `return null`. It sets no React state.",
+      code: "useEffect(() => {\n  const el = bannerRef.current;\n  if (!visible || !el) return;\n  const root = document.documentElement;\n  const update = () =>\n    root.style.setProperty(\"--fixed-bar-h\", `${el.offsetHeight}px`);\n  update();\n  const observer = new ResizeObserver(update);\n  observer.observe(el);\n  return () => {\n    observer.disconnect();\n    root.style.removeProperty(\"--fixed-bar-h\");\n  };\n}, [visible]);",
+    },
+    {
+      id: 56,
+      title: "Reserve room for a fixed bar",
+      lang: "css",
+      body: "The `0px` fallback means nothing changes when the variable isn't set.",
+      code: "html { scroll-padding-bottom: var(--fixed-bar-h, 0px); }\nbody { padding-bottom: var(--fixed-bar-h, 0px); }",
+    },
+    {
+      id: 57,
+      title: "Scoped focus ring override",
+      lang: "css",
+      body: "Use when one surface's background makes the global ring fail contrast.",
+      code: ".hero :focus-visible {\n  outline-color: #ffffff;\n}",
+    },
+    {
+      id: 58,
+      title: "Quick runtime checks",
+      lang: "js",
+      body: "Run in the DevTools console on localhost.",
+      code: "document.querySelectorAll(\"main\").length\ngetComputedStyle(document.documentElement).getPropertyValue(\"--fixed-bar-h\")\ndocument.activeElement.tagName",
+    },
+    {
+      id: 59,
+      title: "Skip link structure check",
+      lang: "js",
+      body: "Expect `1` and `false` on every page.",
+      code: "document.querySelectorAll('main').length\ndocument.querySelector('main').contains(document.querySelector('nav'))",
+    },
+    {
+      id: 60,
+      title: "Seizure-safety greps",
+      lang: "bash",
+      body: "Any infinite animation under about 0.33s per cycle is a failure. Rerun when map animation or video is added.",
+      code: "grep -rn \"animate-pulse\\|animate-ping\\|animate-bounce\\|@keyframes\\|blink\" app/ components/ css/\ngrep -rn -E \"animation(-duration|-iteration-count|-name)?[[:space:]]*:\" css/ app/globals.css\ngrep -rn \"setInterval\" app/ components/",
+    },
+    {
+      id: 61,
+      title: "Console INP Measurement",
+      lang: "js",
+      body: "Paste in the console, press the controls about 10 times, then read window.__inp.",
+      code: "window.__inp=0;new PerformanceObserver(l=>{for(const e of l.getEntries()){if(e.interactionId&&e.duration>window.__inp)window.__inp=e.duration}}).observe({type:'event',durationThreshold:16});",
+    },
+    {
+      id: 62,
+      title: "Reversible Animation Diagnostic",
+      lang: "js",
+      body: "Changes nothing in the repo; a reload removes it.",
+      code: "document.head.insertAdjacentHTML('beforeend','<style>.your-animated-class{animation:none!important}</style>')",
+    },
+    {
+      id: 63,
+      title: "Safe message lookup for URL-supplied codes",
+      lang: "js",
+      body: "Use for any map keyed by values from the address bar.",
+      code: "function messageFor(code, error) {\n  if (code) return Object.hasOwn(MESSAGES, code) ? MESSAGES[code] : FALLBACK;\n  if (error && Object.hasOwn(MESSAGES, error)) return MESSAGES[error];\n  return FALLBACK;\n}",
+    },
+    {
+      id: 64,
+      title: "Lint regression check against a saved baseline",
+      lang: "bash",
+      body: "An empty diff means no problems were added or removed.",
+      code: "npx eslint app/ components/ > ~/lint-now.txt 2>&1\ndiff <(sed -E 's/^ +[0-9]+:[0-9]+ +//' ~/lint-before.txt | sort) <(sed -E 's/^ +[0-9]+:[0-9]+ +//' ~/lint-now.txt | sort)",
+    },
+    {
+      id: 65,
+      title: "Swap `required` for `aria-required` on form fields",
+      lang: "bash",
+      body: "The lookahead only matches inputs followed by `aria-invalid`.",
+      code: "perl -0pi -e 's/^([ ]+)required\\n([ ]+aria-invalid=)/$1aria-required=\"true\"\\n$2/mg' path/to/form.js",
+    },
+    {
+      id: 66,
+      title: "Console proof that navigation is client-side",
+      lang: "js",
+      body: "Run in the browser console, click a Next Link to another page, then read the value again.",
+      code: "window.__t = 1\n// click a link, then run:\nwindow.__t   // 1 = same document; undefined after a refresh",
+    },
+    {
+      id: 67,
+      title: "macOS find-and-replace across a file",
+      lang: "bash",
+      body: "macOS `sed` needs `-i ''`. Confirm no leftovers with the count.",
+      code: "sed -i '' 's/old@example.com/new@example.com/g' path/to/file\ngrep -c \"old@example.com\" path/to/file",
+    },
+    {
+      id: 68,
+      title: "Center a document body inside a `<main>` wrapper",
+      lang: "css",
+      body: "Targets the div directly inside the page wrapper.",
+      code: ".terms-page > div {\n  max-width: 820px;\n  margin: 0 auto;\n  padding: 56px 32px 120px;\n}",
+    },
+    {
+      id: 69,
+      title: "Pre-flight lint and build against saved baselines",
+      lang: "bash",
+      body: "Stop the dev server first and refresh stale baselines.",
+      code: "npx eslint app/ components/ > ~/lint-after.txt 2>&1\ntail -5 ~/lint-after.txt\ndiff ~/lint-before.txt ~/lint-after.txt\nrm -rf .next\nnpm run build 2>&1 | tee ~/build-after.txt | tail -20\ndiff ~/build-before.txt ~/build-after.txt",
+    },
+    {
+      id: 70,
+      title: "Reproduce a time zone hydration bug",
+      lang: "bash",
+      body: "Run after a build, then compare against your own time zone as a control.",
+      code: "TZ=Pacific/Kiritimati npm start",
+    },
+    {
+      id: 71,
+      title: "Format a date once on the server",
+      lang: "js",
+      body: "Place in the server component and pass the string down as a prop.",
+      code: "const topbarDate = new Date().toLocaleDateString(\"en-US\", {\n  timeZone: \"UTC\",\n  weekday: \"short\",\n  year: \"numeric\",\n  month: \"short\",\n  day: \"numeric\",\n});",
+    },
+    {
+      id: 72,
+      title: "Fail the build on duplicate ids",
+      lang: "js",
+      body: "Place after `DATA` is defined and above the exports.",
+      code: "for (const [listName, items] of Object.entries(DATA)) {\n  const seen = new Set();\n  for (const { id } of items) {\n    if (seen.has(id)) {\n      throw new Error('Duplicate id ' + id + ' in ' + listName);\n    }\n    seen.add(id);\n  }\n}",
+    },
+    {
+      id: 73,
+      title: "Time limit on an outside request",
+      lang: "js",
+      body: "Use on any server call to a third party.",
+      code: "const res = await fetch(url, { signal: AbortSignal.timeout(3000) });",
+    },
   ],
+
 
   // ── resources: flat list; title becomes a link when `url` is set ─────────
   // Fields per entry: id, title, url (optional — plain text if omitted),
@@ -6306,8 +7078,8 @@ optimize: [
     { id: 52, title: "FTC: Complying with COPPA FAQ", url: "https://ftc.gov/tips-advice/business-center/guidance/complying-coppa-frequently-asked-questions", category: "age verification", note: "Official guidance on age screening and handling users under 13." },
     { id: 53, title: "FTC: NGL proposed consent order", url: "https://www.ftc.gov/system/files/ftc_gov/pdf/NGL-ProposedConsentOrder.pdf", category: "age verification", note: "Contains the definition of a 'neutral age screen', including technical means against Back-button retries." },
     { id: 54, title: "Playwright: Test agents", url: "https://playwright.dev/docs/test-agents", category: "test automation", note: "The planner, generator and healer agents; optional for ROA-059 Phase C with review of every generated assertion." },
-    //{ id: 4, title: "Tailwind CSS v4 Docs", url: "https://tailwindcss.com/docs", category: "styling", note: "v4 uses @theme in CSS instead of tailwind.config.js." },
-    //{ id: 4, title: "Tailwind CSS v4 Docs", url: "https://tailwindcss.com/docs", category: "styling", note: "v4 uses @theme in CSS instead of tailwind.config.js." },
+    { id: 55, title: "Vercel: Request headers", url: "https://vercel.com/docs/headers/request-headers", category: "platform headers", note: "Headers Vercel adds to requests, including the country header for ROA-061. Primary source." },
+    { id: 56, title: "Vercel changelog: IP geolocation for serverless functions", url: "https://vercel.com/changelog/ip-geolocation-for-serverless-functions", category: "geolocation", note: "Introduces the geolocation headers with the two letter country code. Primary source." },
     //{ id: 4, title: "Tailwind CSS v4 Docs", url: "https://tailwindcss.com/docs", category: "styling", note: "v4 uses @theme in CSS instead of tailwind.config.js." },
     //{ id: 4, title: "Tailwind CSS v4 Docs", url: "https://tailwindcss.com/docs", category: "styling", note: "v4 uses @theme in CSS instead of tailwind.config.js." },
 
