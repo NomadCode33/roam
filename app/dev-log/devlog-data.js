@@ -394,158 +394,214 @@ const DATA = {
   progression: [
     /*{
       id: 1,
-      date: "December, 2026",
+      date: "December , 2026",
       title: "",
       body: "",
       tag: ""
     },
     {
       id: 1,
-      date: "December, 2026",
+      date: "December , 2026",
       title: "",
       body: "",
       tag: ""
     },
     {
       id: 1,
-      date: "December, 2026",
+      date: "December , 2026",
       title: "",
       body: "",
       tag: ""
     },
     {
       id: 1,
-      date: "December, 2026",
-      title: "",
-      body: "",
-      tag: ""
-    },
-    {
-      id: 1,
-      date: "December, 2026",
-      title: "",
-      body: "",
-      tag: ""
-    },
-    {
-      id: 1,
-      date: "December, 2026",
-      title: "",
-      body: "",
-      tag: ""
-    },
-    {
-      id: 1,
-      date: "December, 2026",
-      title: "",
-      body: "",
-      tag: ""
-    },
-    {
-      id: 1,
-      date: "December, 2026",
-      title: "",
-      body: "",
-      tag: ""
-    },
-    {
-      id: 1,
-      date: "December, 2026",
-      title: "",
-      body: "",
-      tag: ""
-    },
-    {
-      id: 1,
-      date: "December, 2026",
-      title: "",
-      body: "",
-      tag: ""
-    },
-    {
-      id: 1,
-      date: "December, 2026",
-      title: "",
-      body: "",
-      tag: ""
-    },
-    {
-      id: 1,
-      date: "December, 2026",
-      title: "",
-      body: "",
-      tag: ""
-    },
-    {
-      id: 1,
-      date: "December, 2026",
-      title: "",
-      body: "",
-      tag: ""
-    },
-    {
-      id: 1,
-      date: "December, 2026",
-      title: "",
-      body: "",
-      tag: ""
-    },
-    {
-      id: 1,
-      date: "December, 2026",
-      title: "",
-      body: "",
-      tag: ""
-    },
-    {
-      id: 1,
-      date: "December, 2026",
-      title: "",
-      body: "",
-      tag: ""
-    },
-    {
-      id: 1,
-      date: "December, 2026",
-      title: "",
-      body: "",
-      tag: ""
-    },
-    {
-      id: 1,
-      date: "December, 2026",
-      title: "",
-      body: "",
-      tag: ""
-    },
-    {
-      id: 1,
-      date: "December, 2026",
-      title: "",
-      body: "",
-      tag: ""
-    },
-    {
-      id: 1,
-      date: "December, 2026",
-      title: "",
-      body: "",
-      tag: ""
-    },
-    {
-      id: 1,
-      date: "December, 2026",
-      title: "",
-      body: "",
-      tag: ""
-    },
-    {
-      id: 388,
       date: "December , 2026",
       title: "",
       body: "",
       tag: ""
     },*/
+    {
+      id: 412,
+      date: "December 23, 2026",
+      title: "Follow up records ROA-068 to ROA-071",
+      body: "Grant audit, lookup time limit, workflow split with required checks, and local Chrome testing. Numbers are provisional.",
+      tag: "documentation"
+    },
+    {
+      id: 411,
+      date: "December 23, 2026",
+      title: "Production verified",
+      body: "Production pages were checked and good. The `main` push run passed its unit job, with integration skipped as designed.",
+      tag: "deployment"
+    },
+    {
+      id: 410,
+      date: "December 23, 2026",
+      title: "Required status checks deferred",
+      body: "A skipped integration job counts as passing a required check. The workflow will be split first, under ROA-070.",
+      tag: "decision"
+    },
+    {
+      id: 409,
+      date: "December 23, 2026",
+      title: "Flaky CI sign-up resolved with a lookup time limit",
+      body: "A sign-up took 10,572 ms against a 10 second test limit. Added a 3 second limit to the country lookup and a test for it, bringing the unit total to 44. Two CI attempts then passed. The lookup as the cause is a strong inference.",
+      tag: "fixed"
+    },
+    {
+      id: 408,
+      date: "December 23, 2026",
+      title: "CI actions updated and Redis proxy pinned",
+      body: "Moved `checkout` and `setup-node` to v5 and `upload-artifact` to v6, and pinned the proxy image by digest.",
+      tag: "refactor"
+    },
+    {
+      id: 407,
+      date: "December 23, 2026",
+      title: "CI workflow and pull request checks",
+      body: "GitHub Actions runs unit tests on every push and database plus browser tests on pull requests. The first integration run failed on sign-up, so server logs and failure artifacts were added.",
+      tag: "feature"
+    },
+    {
+      id: 406,
+      date: "December 23, 2026",
+      title: "End-to-end and accessibility tests",
+      body: "17 tests pass: 5 authentication journeys and 12 axe checks across 6 pages in light and dark, with zero serious or critical issues. They use local Supabase, Mailpit links and Turnstile dummy keys, and include a wrong password control.",
+      tag: "feature"
+    },
+    {
+      id: 405,
+      date: "December 23, 2026",
+      title: "Sentry can be switched off for test builds",
+      body: "All three Sentry configs now also check `NEXT_PUBLIC_SENTRY_DISABLED`, which only the test script sets.",
+      tag: "refactor"
+    },
+    {
+      id: 404,
+      date: "December 23, 2026",
+      title: "Local browser tests run on Google Chrome",
+      body: "Playwright's Chromium install is unsupported on macOS 13, so local runs use installed Chrome and CI uses bundled Chromium. Replaced unused `@axe-core/react` with `@axe-core/playwright`.",
+      tag: "decision"
+    },
+    {
+      id: 403,
+      date: "December 23, 2026",
+      title: "Row level security tests",
+      body: "14 pgTAP assertions pass, covering protected column access, cross-user row isolation, core app tables, and admin controls",
+      tag: "feature"
+    },
+    {
+      id: 402,
+      date: "December 23, 2026",
+      title: "`TRUNCATE` and `TRIGGER` deferred to a grant audit",
+      body: "ROA-059 changes no production grants. The work moves to ROA-068.",
+      tag: "decision"
+    },
+    {
+      id: 401,
+      date: "December 22, 2026",
+      title: "Local database permissions matched to hosted",
+      body: "Local defaults were wider than production. A third migration applied the difference, and `db diff` then reported no schema changes.",
+      tag: "fixed"
+    },
+    {
+      id: 400,
+      date: "December 22, 2026",
+      title: "Hosted schema reproduced locally",
+      body: "Supabase CLI 3.8.0 linked to the project. Added a baseline migration with PostGIS in `public` and a separate migration for the `on_auth_user_created` trigger. All 14 app tables are present.",
+      tag: "feature"
+    },
+    {
+      id: 399,
+      date: "December 22, 2026",
+      title: "Nightly backup cannot restore accounts",
+      body: "The R2 backup holds roles, the `public` schema and its data. It omits `auth.users`, the sign-up trigger and Storage files. A restore test ticket is on the list.",
+      tag: "open"
+    },
+    {
+      id: 398,
+      date: "December 22, 2026",
+      title: "Edge cases and route rule checks",
+      body: "Added leap day birthdays, unreadable dates, country lookup results and proof that sign-up applies the real password and age rules. Total reached 43 tests across 6 files.",
+      tag: "feature"
+    },
+    {
+      id: 397,
+      date: "December 22, 2026",
+      title: "Unit and route tests added",
+      body: "Vitest 5.1.2 with 36 passing tests across 5 files. A deliberately broken assertion failed as expected, proving the suite can catch an error.",
+      tag: "feature"
+    },
+    {
+      id: 396,
+      date: "December 22, 2026",
+      title: "`redact()` only checks top level keys",
+      body: "A nested `password` value would still be logged.",
+      tag: "open"
+    },
+    {
+      id: 395,
+      date: "December 22, 2026",
+      title: "`calculateAge` can pass a user one day early",
+      body: "A `YYYY-MM-DD` birth date is parsed as UTC and read in local time. In a Pacific time zone this can shift the date by one day. A UTC server is unaffected. Tests pin `TZ=UTC`.",
+      tag: "open"
+    },
+    {
+      id: 394,
+      date: "December 22, 2026",
+      title: "Test architecture settled for ROA-059",
+      body: "Chose Vitest for unit and route tests, pgTAP for database tests, Playwright with axe for end-to-end tests and GitHub Actions for CI. The repo stays public on purpose. Unit tests fake Redis, browser tests use a local Redis stand in, and tests live in their respective folders.",
+      tag: "decision"
+    },
+    {
+      id: 393,
+      date: "December 22, 2026",
+      title: "Shipped ROA-067 to production",
+      body: "Preview and production dev log pages work properly, with no Sentry errors.",
+      tag: "deployment"
+    },
+    {
+      id: 392,
+      date: "December 22, 2026",
+      title: "Local verification passed",
+      body: "Build succeeded, lint held at the baseline of 102 problems (101 errors, 1 warning), #418 stayed gone, and all eight tabs showed no key warnings in `next dev`.",
+      tag: "documentation"
+    },
+    {
+      id: 392,
+      date: "December 22, 2026",
+      title: "Renumbered progression ids",
+      body: "Removed the duplicate 334 and renumbered it and the entries above to keep ids in order. The build passed, and the next progression id is 378.",
+      tag: "fixed"
+    },
+    {
+      id: 391,
+      date: "December 22, 2026",
+      title: "Added a duplicate id build guard",
+      body: "`devlog-data.js` now throws when any list in `DATA` repeats an id. With the duplicate still present, the build failed with `duplicate id 334 in DATA.progression`, proving the guard works.",
+      tag: "feature"
+    },
+    {
+      id: 390,
+      date: "December 22, 2026",
+      title: "Moved the top bar date to the server",
+      body: "`page.jsx` now formats `topbarDate` in `America/Los_Angeles` and passes it to `TabNav` as a prop. Removed `formattedDate` from the client component.",
+      tag: "fixed"
+    },
+    {
+      id: 389,
+      date: "December 22, 2026",
+      title: "Reproduced #418 with a control",
+      body: "A local production build threw #418 under a new time zone and loaded clean under it",
+      tag: "documentation"
+    },
+    {
+      id: 388,
+      date: "December 22, 2026",
+      title: "Traced both dev log errors to their source",
+      body: "React error #418 came from `TabNav.jsx` calling `new Date().toLocaleDateString()` without a time zone, so the server and browser could print different days. The key warning came from two progression entries sharing `id: 334`. Chose to format the date once on the server.",
+      tag: "decision"
+    },
     {
       id: 387,
       date: "December 22, 2026",
@@ -3302,9 +3358,6 @@ const DATA = {
     
     */
   future: [
-    // ROA-016: SESSION 18.4 - 18.5
-    // ROA-044: SESSION 20
-    /* high */
     /*
     { id: , 
       title: "",
@@ -3317,159 +3370,161 @@ const DATA = {
       priority: "high",  
       body: ""
     },*/
+
+    /* high */
     { id: 1, 
       title: "Account-level age flag and review path",
       priority: "high",  
       body: "The cookie lock only covers one browser, and a half-created Google account stays stuck at `/age-gate`. Add a column with GRANT and migration (own ticket), and decide how a mistyped birth year gets reviewed. Needed before launch."
     },
     { id: 2, 
-      title: "Replace the `ip-api.com` lookup with `x-vercel-ip-country`",
+      title: "ROA-068: Grant audit",
       priority: "high",  
-      body: "Today every signup and age-gate call sends the visitor's IP to a third party over plain HTTP, and Sentry stores it. Use Vercel's header, keep the null-country fallback, and update Privacy if any recipient remains."
+      body: "Hosted `anon` and `authenticated` hold TRUNCATE and TRIGGER on app tables, `anon` can write to `spatial_ref_sys`, and most tables lack column locks. Revoke what the app doesn't need, including defaults for new tables. RLS does not restrict TRUNCATE."
     },
     { id: 3, 
-      title: "ROA-049: Next.js 16.4.6 (16.5.3) upgrade and npm audit",
+      title: "Back up accounts and test a restore",
       priority: "high",  
-      body: "Seven advisories were fixed after 16.4.1, and `proxy.js` (Edge, cookies) was outside the first read. Upgrade with `eslint-config-next` pinned and repeat the Sentry check before signups reopen."
+      body: "The nightly backup omits `auth.users`, the sign-up trigger and Storage files. Without accounts, users could not log in after a restore. Add them and prove a restore works."
     },
     { id: 4, 
-      title: "ROA-059: automated tests",
+      title: "ROA-061: Replace the `ip-api.com` lookup with `x-vercel-ip-country`",
       priority: "high",  
-      body: "Vitest for `lib/`, Supabase CLI with pgTAP for RLS, Playwright with axe for end-to-end and GitHub Actions as the gate. It turns the hand-run evidence from this session into repeatable checks."
+      body: "Every sign-up and age-gate call still sends the visitor's IP to a third party over plain HTTP, and Sentry breadcrumbs store it. ROA-059 added a 3 second limit. Use Vercel's header after a forgery test, keep the fail safe to age 16, and update Privacy."
     },
     { id: 5, 
-      title: "Callback logging and a Sentry path for `/auth/callback`",
+      title: "ROA-062: Callback logging and a Sentry path for `/auth/callback`",
       priority: "high",  
       body: "A failed confirm link currently leaves no durable trace. Vercel logs last about an hour, and the callback logs nothing at info level. Log the error code and flow outcome without tokens."
     },
     { id: 6, 
-      title: "Pre-launch audits before signups reopen",
+      title: "Pre-launch checks before sign-ups reopen",
       priority: "high",  
-      body: "Column-grant audit on the other 13 tables, the ROA-001 policy check, and ROA-044 paperwork. Signups stay OFF until these are done. The ROA-008C pieces are done."
+      body: "Finish the ROA-068 grant audit, the ROA-001 policy check, ROA-044 paperwork and the restore test. Sign-ups stay OFF until these are done."
     },
     { id: 7, 
-      title: "Verify `redact()` against a real sensitive payload",
-      priority: "high",  
-      body: "The redaction logic in `lib/logger.js` was explained and understood via code walkthrough but never exercised with a live call passing a real `password`/`token`-shaped key through `logRequest`. Needed before trusting the 'no sensitive data leaks' Done-When item in a real production scenario rather than on code-reading alone."
-    },
-    { id: 8, 
-      title: "Column-grant audit of every other table",
-      priority: "high",  
-      body: "The same default grants probably exist on posts, comments, and the rest (inferred). RLS does not hide columns, so the grant queries need running per table before signups reopen."
-    },
-    { id: 9, 
-      title: "ROA-018 — Install and Initialize PostHog",
+      title: "ROA-018: Install and Initialize PostHog",
       priority: "high",  
       body: "Now fully unblocked (`deps: ['ROA-002','ROA-007'], both closed`). The consent gate point already exists inside `CookieBanner.jsx`'s `handleAccept`. This ticket just needs to install `posthog-js`, wire the init call into that exact gate, and add the seven listed manual tracking events (post created, upvoted, map pin clicked, place viewed, user followed, translate clicked, profile viewed)."
     },
     
     /* medium */
-    { id: 10, 
+    { id: 8, 
       title: "Quieter forgot-password widget",
       priority: "medium",  
       body: "The widget must stay because of the project-wide toggle. Read `components/auth/Captcha.jsx` and consider a less visible Turnstile mode for that page only."
     },
-    { id: 11, 
+    { id: 9, 
       title: "Terms/Privacy change notice and accepted-version tracking",
       priority: "medium",  
       body: "Only `tos_accepted_at` is stored. Add a version column and a mailing path (Gmail SMTP is weak for bulk). Not tied to ROA-050."
     },
-    { id: 12, 
+    { id: 10, 
       title: "Finish the Google consent screen",
       priority: "medium",  
       body: "Status is Testing with no test users yet unlisted accounts signed in. Add the logo, change the support email, and learn whether a vercel.app domain can be verified."
     },
-    { id: 13, 
-      title: "Common-password check",
+    { id: 11, 
+      title: "ROA-063: Stronger password rules",
       priority: "medium",  
-      body: "`12345678` was accepted because `lib/password-policy.js` checks length only. Reopen the rules under ROA-056's Edit 5."
+      body: "`12345678` was accepted because `lib/password-policy.js` checks length only. Add a common password check and extend the unit tests."
     },
-    { id: 14, 
+    { id: 12, 
       title: "ROA-057: typed date-of-birth fields",
       priority: "medium",  
-      body: "Build a shared `DateOfBirthField.jsx` and keep the `roam_age_blocked` lock working. Decide DD/MM order for EU users."
+      body: "Build a shared `DateOfBirthField.jsx` and keep the `roam_age_blocked` lock working. Decide DD/MM order for EU users. Update the sign-up end-to-end test, which selects the current fields."
     },
-    { id: 15, 
+    { id: 13, 
       title: "ROA-041: Fix setState Inside Effects",
       priority: "medium",  
-      body: "Locations are TabNav.jsx line 193 and CookieBanner.jsx line 20, plus a third effect that calls setAnnounced(message ?? '') whose file wasn't shown (probably the LiveRegion component, unverified). Derive values during render where possible and keep the cookie banner focus handlers working."
+      body: "Three errors at `TabNav.jsx` line 193, `CookieBanner.jsx` line 20 and `LiveRegion.jsx` line 9. Derive values during render where possible, keep the cookie banner focus handlers working and add tests."
     },
-    { id: 16, 
+    { id: 14, 
       title: "ROA-040: Escape Unescaped JSX Entities",
       priority: "medium",  
-      body: "The old ~95 count is stale. The 10/31 baseline is 104 problems (102 errors, 2 warnings) in total, which includes the ROA-041 errors, so recount by rule before editing."
+      body: "The 12/23 baseline is 102 problems (101 errors, 1 warning), which includes the ROA-041 errors. The worst files are `terms/page.jsx` and `privacy/page.jsx`. Recount by rule before editing."
     },
-    { id: 17, 
-      title: "ROA-049: Clear the Remaining Non-Breaking Audit Findings",
+    { id: 15, 
+      title: "ROA-062: Sentry coverage, global-error.jsx and Sentry.setUser()",
       priority: "medium",  
-      body: "Run `npm audit fix --dry-run` first, apply the six non-breaking fixes in their own commit, repeat the Sentry test error if @sentry/nextjs, the bundler plugin, or next changes, and decide on shadcn, zod, and moving shadcn to devDependencies. Keeps the audit clean enough that a new critical or high finding stands out. Any time after ROA-044."
+      body: "ROA-017's cleanup removed `app/global-error.jsx`, the file Sentry generates to report root-level React render errors (inference). Decide whether to add it back, and extend `Sentry.setUser()` beyond `auth/signup/route.js`."
     },
-    { id: 18, 
-      title: "Sentry Coverage: global-error.jsx and Sentry.setUser()",
-      priority: "medium",  
-      body: "ROA-017's cleanup removed app/global-error.jsx, the file Sentry generates to report root-level React render errors (inference). Decide whether to add it back, and extend Sentry.setUser() beyond auth/signup/route.js."
-    },
-    { id: 19, 
-      title: "Decide on revoking TRUNCATE and TRIGGER",
-      priority: "medium",  
-      body: "anon and authenticated hold both on public.users, likely on other tables too. The API probably doesn't expose TRUNCATE (inferred, untested), but the grants should be a conscious choice."
-    },
-    { id: 20, 
+    { id: 16, 
       title: "Route guard coverage for new pages and APIs",
       priority: "medium",  
-      body: "proxy.js guards only /dashboard and /age-gate. Add each new route to the guard or give it a `getUser()` plus `confirmed_age` check, and review /api/posts, /api/comments, and /api/translate."
+      body: "`proxy.js` guards only /dashboard and /age-gate. Add each new route to the guard or give it a `getUser()` plus `confirmed_age` check, and review /api/posts, /api/comments, and /api/translate."
     },
-    { id: 21, 
+    { id: 17, 
       title: "Profile columns after the lockdown",
       priority: "medium",  
-      body: "location_preference is readable and editable by every signed-in user. Each new column needs an explicit GRANT, and a logged-out profile page needs a view or an API route."
-    },
-    { id: 22, 
-      title: "Country source for the age rule",
-      priority: "medium",  
-      body: "Decide between the Vercel header and the ip-api.com lookup. The lookup runs over plain HTTP (I believe the free tier has no HTTPS, unverified) and sends user IPs. The fail-safe to age 16 stays. Sentry breadcrumbs also store the full visitor IP inside the http://ip-api.com/json/<ip> URL (seen 12/16)"
+      body: "`location_preference` is readable and editable by every signed-in user. Each new column needs an explicit GRANT, and a logged-out profile page needs a view or an API route."
     },
 
     /* low */
-    { id: 23, 
-      title: "Safari VoiceOver pass",
+    { id: 18, 
+      title: "ROA-070: Split the integration workflow and require checks",
       priority: "low",  
-      body: "`/age-gate` and `/signup` are untested in Safari, and the Turnstile widget names aren't recorded. Chrome read the Terms label as 'Roam'sTerms' (unconfirmed)."
+      body: "A skipped integration job counts as passing a required check. Move it to its own pull request workflow, get five green runs, then require both checks so untested code cannot merge."
+    },
+    { id: 19, 
+      title: "Fix the `calculateAge` time zone bug",
+      priority: "low",  
+      body: "A birth date is parsed as UTC and read in local time, so a Pacific machine can pass a user one day early. Compare calendar dates."
+    },
+    { id: 20, 
+      title: "Redact nested keys",
+      priority: "low",  
+      body: "ROA-059 proved `redact()` hides a top level `password`. A nested one is still logged. Make it walk nested objects and arrays."
+    },
+    { id: 21, 
+      title: "ROA-071: Move local testing to a new laptop",
+      priority: "low",  
+      body: "macOS 13 stops at Docker Desktop 4.48.0 and cannot install Playwright's Chromium. On a supported machine, update Docker and decide whether to return to bundled Chromium."
+    },
+    { id: 22, 
+      title: "Make CI lint blocking",
+      priority: "low",  
+      body: "Lint runs with `continue-on-error` while old errors remain. Remove that line after ROA-040 and ROA-041 bring errors to zero."
+    },
+    { id: 23, 
+      title: "Clear the remaining moderate audit findings",
+      priority: "low",  
+      body: "`npm audit` shows 7 moderate findings. Identify the newest one and use `npm audit fix --dry-run` before changing anything."
     },
     { id: 24, 
-      title: "ROA-050: sending domain and Resend (optional)",
-      priority: "low",  
-      body: "Only when you decide to buy a domain. It would fix spam placement, allow support@/privacy@ aliases and let the Privacy stand-in entry be swapped."
-    },
-    { id: 25, 
-      title: "ROA-050: Resend on a verified domain",
-      priority: "low",  
-      body: "Blocked until a domain exists. Swaps the sender, publishes SPF, DKIM, and DMARC, retests inbox placement on fresh Gmail and Outlook accounts, and retires the Gmail app password. It becomes high priority before real traffic if placement is still mixed."
-    },
-    { id: 26, 
-      title: "Check the vendor beliefs written into tickets",
-      priority: "low",  
-      body: "Outlook SCL 5 meaning, Supabase's custom-domain add-on, Resend's SMTP details and daily cap, and Gmail's daily ceiling. Confirm each on the vendor's own page before relying on it."
-    },
-    { id: 27, 
       title: "ROA-042: Logo Navigation and Scroll Reset",
       priority: "low",  
-      body: "The Roam logo doesn't navigate home when already on `/`, and page navigation doesn't reliably scroll to top. Wrap the logo in a real <Link href="/"> with forced scroll reset."
+      body: "The Roam logo doesn't navigate home when already on `/`, and page navigation doesn't reliably scroll to top. Wrap the logo in a real <Link href='/'> with forced scroll reset, and add a focus reset test."
     },
-    { id: 28, 
+    { id: 25, 
       title: "ROA-046: Dev-Log Tabs Keep the Previous Scroll Position",
       priority: "low",  
       body: "Three decisions are open: dock save and restore behavior, back and forward behavior, and direct ?tab= loads."
     },
-    { id: 29, 
+    { id: 26, 
       title: "ROA-047: Build the About Page",
       priority: "low",  
       body: "The footer About link points to # on every page. Needs owner copy before build, one h1, and the shared page shell."
     },
-    { id: 30, 
+    { id: 27, 
       title: "ROA-048: Dev-Log Input Delay (Conditional)",
       priority: "low",  
       body: "Open only if slowness is reported on a real device or field INP on /dev-log exceeds 200ms. Start with a Chrome Performance trace."
+    },
+    { id: 28, 
+      title: "ROA-050: Sending domain and Resend (optional)",
+      priority: "low",  
+      body: "Only when you decide to buy a domain. Swap the sender, publish SPF, DKIM and DMARC, retest inbox placement on Gmail and Outlook, add support@ and privacy@ aliases and retire the Gmail app password. Becomes high priority before real traffic if placement is still mixed."
+    },
+    { id: 29, 
+      title: "Check the vendor beliefs written into tickets",
+      priority: "low",  
+      body: "Outlook SCL 5 meaning, Supabase's custom-domain add-on, Resend's SMTP details and daily cap, and Gmail's daily ceiling. Confirm each on the vendor's own page before relying on it."
+    },
+    { id: 30, 
+      title: "Safari VoiceOver pass",
+      priority: "low",  
+      body: "`/age-gate` and `/signup` are untested in Safari, and the Turnstile widget names aren't recorded. Chrome read the Terms label as 'Roam'sTerms' (unconfirmed)."
     },
     { id: 31, 
       title: "Windows NVDA Skip Link Retest",
@@ -3482,14 +3537,9 @@ const DATA = {
       body: "Neither exists yet. Run docs/a11y-checklist.md when the map tickets and the first real modal are built, including focus return on close."
     },
     { id: 33, 
-      title: "Lint cleanup (ROA-040 and ROA-041)",
-      priority: "low",  
-      body: "The last full count was 102 (12/10); not re-run since the 12/17 edits (status unconfirmed). About 99 are unescaped-entity errors (inferred), and 3 are set-state-in-effect errors in TabNav.jsx, CookieBanner.jsx, and LiveRegion.jsx."
-    },
-    { id: 34, 
       title: "Small ROA-044 follow-ups",
       priority: "low",  
-      body: "The route's 409 also covers 'no public.users row'. The ROA-044 dev-log entry (devlog-data.js line 1610) still reads as pending work."
+      body: "The route's 409 also covers 'no public.users row'. The ROA-044 dev-log entry in `devlog-data.js` may still read as pending work (status unconfirmed)."
     }
   ],
 
@@ -3576,34 +3626,67 @@ const DATA = {
     }, 
     */
 optimize: [
-    /*{
-      id: 2,
+    {
+      id: 100,
       month: "December 2026",
-      date: "December 02, 2026",
-      title: "",
-      body: "",
+      date: "December 23, 2026",
+      title: "Country lookup: bounded wait",
+      body: "I realized an external call with no limit can hold a real user's sign-up.",
       bullets: [
-        "",
-        "",
-        "",
-        ""
+        "Added `AbortSignal.timeout(3000)`",
+        "A timeout falls back to the stricter EU age rule"
+      ],
+      tags: "refactor"
+    },
+    {
+      id: 99,
+      month: "December 2026",
+      date: "December 23, 2026",
+      title: "CI dependencies: predictable versions",
+      body: "I learned that a `latest` image can change without any code change.",
+      bullets: [
+        "Pinned the Redis proxy by digest",
+        "Moved actions to Node 24 versions"
+      ],
+      tags: "refactor"
+    },
+    {
+      id: 98,
+      month: "December 2026",
+      date: "December 23, 2026",
+      title: "CI: make failures explain themselves",
+      body: "I realized a red check without server logs leaves only guesses.",
+      bullets: [
+        "Piped web server output into the test log",
+        "Uploaded results only on failure, kept for 3 days"
+      ],
+      tags: "refactor"
+    },
+    {
+      id: 97,
+      month: "December 2026",
+      date: "December 23, 2026",
+      title: "Sentry configs: keep test noise out",
+      body: "I realized a local production build counts as production, so tests could report fake errors.",
+      bullets: [
+        "Added a second condition to all three `enabled` flags",
+        "Set the flag only inside a testing file"
       ],
       tags: "refactor"
     },
     {
       id: 96,
       month: "December 2026",
-      date: "December 2, 2026",
-      title: "",
-      body: "",
+      date: "December 22, 2026",
+      title: "Dev log top bar: single source for the date",
+      body: "I realized a value that depends on the clock should be calculated once and shared, not recalculated in the browser.",
       bullets: [
-        "",
-        "",
-        "",
-        ""
+        "The server component formats the date with a fixed time zone.",
+        "The client component only displays the prop it receives.",
+        "Every visitor now sees the Pacific date."
       ],
       tags: "refactor"
-    },*/
+    },
     {
       id: 95,
       month: "December 2026",
@@ -5100,6 +5183,16 @@ optimize: [
     { id: 248, topic: "Sentry stores visitor IPs by default", body: "Both test events showed the visitor IP with no ip-api call involved. Privacy has to name Sentry unless the IP is scrubbed." },
     { id: 249, topic: "A production control decides regressions", body: "The `/dev-log` error #418 appeared on production's 16.4.1 build too, so it was not caused by the upgrade. Without that control I could not tell." },
     { id: 250, topic: "Server side rules are advisory when the client can bypass them", body: "The reset form calls Supabase directly, so a reuse check on our server can be skipped by a determined user. Native Supabase settings are the only unbypassable rules." },
+    { id: 251, topic: "Hydration needs matching text", body: "React attaches to server HTML. If the browser renders different text, it reports error #418." },
+    { id: 252, topic: "Module level checks can guard a build", body: "Next.js evaluated the data file while collecting page data, so a thrown error stopped the build without a new dependency." },
+    { id: 253, topic: "A blocked request is not an app error", body: "`ERR_BLOCKED_BY_CLIENT` on Sentry requests means something in the browser stopped them, likely an extension. Check monitoring in Incognito." },
+    { id: 254, topic: "Local defaults are not production", body: "A schema dump adds grants but did not remove the wider local defaults. Compare permissions before trusting security tests." },
+    { id: 255, topic: "Grants and row level security behave differently", body: "A missing grant raises error `42501`. A row hidden by a policy gives no error and changes nothing." },
+    { id: 254, topic: "Config changes need a restart", body: "Editing the config file for testing does not change running containers." },
+    { id: 255, topic: "Every refusal test needs a control", body: "A matching success case shows that the refusal means something." },
+    { id: 256, topic: "One green run does not fix a flaky test", body: "Logs and request durations exposed the delay that retries would have hidden." },
+    { id: 257, topic: "A skipped job can satisfy a required check", body: "Gate design has to account for which events create each check." },
+    //{ id: 20, topic: "", body: "" },
     //{ id: 20, topic: "", body: "" },
     //{ id: 20, topic: "", body: "" },
     //{ id: 20, topic: "", body: "" },
@@ -5156,7 +5249,74 @@ optimize: [
         "",
         ""
       ] 
+    },
+    { 
+      id: 2, 
+      title: "", 
+      status: "fixed", 
+      date: "December , 2026", 
+      body: [
+        "",
+        "",
+        "",
+        ""
+      ] 
     },*/
+    { 
+      id: 134, 
+      title: "Sign-up could stall in CI", 
+      status: "fixed", 
+      date: "December 23, 2026", 
+      body: [
+        "**Symptom:** the button stayed on `Creating account...` past the test limit.",
+        "**Cause:** inferred to be a country lookup with no time limit.",
+        "**Fix:** 3 second limit.",
+        "**Verified:** two passing CI attempts."
+      ] 
+    },
+    { 
+      id: 133, 
+      title: "Local sign-up sent no confirmation email", 
+      status: "fixed", 
+      date: "December 23, 2026", 
+      body: [
+        "**Symptom:** sign-up returned 200 but Mailpit had nothing.",
+        "**Cause:** the running auth container still had autoconfirm on.",
+        "**Fix:** restarted with confirmation enabled.",
+        "**Verified:** autoconfirm read `false` and all authentication tests passed."
+      ] 
+    },
+    { 
+      id: 132, 
+      title: "Local permissions wider than production", 
+      status: "fixed", 
+      date: "December 22, 2026", 
+      body: [
+        "**Symptom:** local `anon` could read and write app tables.",
+        "**Cause:** local default privileges.",
+        "**Fix:** a migration built from the schema diff.",
+        "**Verified:** `db diff` reported no schema changes."
+      ] 
+    },
+    { 
+      id: 131, 
+      title: "Docker would not run after install", 
+      status: "fixed", 
+      date: "December 22, 2026", 
+      body: "The `docker` command was missing after the app was installed. Restarting the Mac got it working, and `hello-world` confirmed it."
+    },
+    { 
+      id: 130, 
+      title: "React error #418 on the dev log", 
+      status: "fixed", 
+      date: "December 22, 2026", 
+      body: [
+        "**Symptom:** production builds logged a hydration text mismatch.",
+        "**Cause:** the top bar date was formatted separately on the server and in the browser with no fixed time zone.",
+        "**Fix:** format it on the server and pass it as a prop.",
+        "**Verified:** no #418 locally or on Preview under a different time zone."
+      ] 
+    },
     { 
       id: 129, 
       title: "Audit critical and high findings after the Next upgrade", 
