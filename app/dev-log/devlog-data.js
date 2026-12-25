@@ -421,147 +421,147 @@ const DATA = {
       tag: ""
     },*/
     {
-      id: 412,
+      id: 413,
       date: "December 23, 2026",
       title: "Follow up records ROA-068 to ROA-071",
       body: "Grant audit, lookup time limit, workflow split with required checks, and local Chrome testing. Numbers are provisional.",
       tag: "documentation"
     },
     {
-      id: 411,
+      id: 412,
       date: "December 23, 2026",
       title: "Production verified",
       body: "Production pages were checked and good. The `main` push run passed its unit job, with integration skipped as designed.",
       tag: "deployment"
     },
     {
-      id: 410,
+      id: 411,
       date: "December 23, 2026",
       title: "Required status checks deferred",
       body: "A skipped integration job counts as passing a required check. The workflow will be split first, under ROA-070.",
       tag: "decision"
     },
     {
-      id: 409,
+      id: 410,
       date: "December 23, 2026",
       title: "Flaky CI sign-up resolved with a lookup time limit",
       body: "A sign-up took 10,572 ms against a 10 second test limit. Added a 3 second limit to the country lookup and a test for it, bringing the unit total to 44. Two CI attempts then passed. The lookup as the cause is a strong inference.",
       tag: "fixed"
     },
     {
-      id: 408,
+      id: 409,
       date: "December 23, 2026",
       title: "CI actions updated and Redis proxy pinned",
       body: "Moved `checkout` and `setup-node` to v5 and `upload-artifact` to v6, and pinned the proxy image by digest.",
       tag: "refactor"
     },
     {
-      id: 407,
+      id: 408,
       date: "December 23, 2026",
       title: "CI workflow and pull request checks",
       body: "GitHub Actions runs unit tests on every push and database plus browser tests on pull requests. The first integration run failed on sign-up, so server logs and failure artifacts were added.",
       tag: "feature"
     },
     {
-      id: 406,
+      id: 407,
       date: "December 23, 2026",
       title: "End-to-end and accessibility tests",
       body: "17 tests pass: 5 authentication journeys and 12 axe checks across 6 pages in light and dark, with zero serious or critical issues. They use local Supabase, Mailpit links and Turnstile dummy keys, and include a wrong password control.",
       tag: "feature"
     },
     {
-      id: 405,
+      id: 406,
       date: "December 23, 2026",
       title: "Sentry can be switched off for test builds",
       body: "All three Sentry configs now also check `NEXT_PUBLIC_SENTRY_DISABLED`, which only the test script sets.",
       tag: "refactor"
     },
     {
-      id: 404,
+      id: 405,
       date: "December 23, 2026",
       title: "Local browser tests run on Google Chrome",
       body: "Playwright's Chromium install is unsupported on macOS 13, so local runs use installed Chrome and CI uses bundled Chromium. Replaced unused `@axe-core/react` with `@axe-core/playwright`.",
       tag: "decision"
     },
     {
-      id: 403,
+      id: 404,
       date: "December 23, 2026",
       title: "Row level security tests",
       body: "14 pgTAP assertions pass, covering protected column access, cross-user row isolation, core app tables, and admin controls",
       tag: "feature"
     },
     {
-      id: 402,
+      id: 403,
       date: "December 23, 2026",
       title: "`TRUNCATE` and `TRIGGER` deferred to a grant audit",
       body: "ROA-059 changes no production grants. The work moves to ROA-068.",
       tag: "decision"
     },
     {
-      id: 401,
+      id: 402,
       date: "December 22, 2026",
       title: "Local database permissions matched to hosted",
       body: "Local defaults were wider than production. A third migration applied the difference, and `db diff` then reported no schema changes.",
       tag: "fixed"
     },
     {
-      id: 400,
+      id: 401,
       date: "December 22, 2026",
       title: "Hosted schema reproduced locally",
       body: "Supabase CLI 3.8.0 linked to the project. Added a baseline migration with PostGIS in `public` and a separate migration for the `on_auth_user_created` trigger. All 14 app tables are present.",
       tag: "feature"
     },
     {
-      id: 399,
+      id: 400,
       date: "December 22, 2026",
       title: "Nightly backup cannot restore accounts",
       body: "The R2 backup holds roles, the `public` schema and its data. It omits `auth.users`, the sign-up trigger and Storage files. A restore test ticket is on the list.",
       tag: "open"
     },
     {
-      id: 398,
+      id: 399,
       date: "December 22, 2026",
       title: "Edge cases and route rule checks",
       body: "Added leap day birthdays, unreadable dates, country lookup results and proof that sign-up applies the real password and age rules. Total reached 43 tests across 6 files.",
       tag: "feature"
     },
     {
-      id: 397,
+      id: 398,
       date: "December 22, 2026",
       title: "Unit and route tests added",
       body: "Vitest 5.1.2 with 36 passing tests across 5 files. A deliberately broken assertion failed as expected, proving the suite can catch an error.",
       tag: "feature"
     },
     {
-      id: 396,
+      id: 397,
       date: "December 22, 2026",
       title: "`redact()` only checks top level keys",
       body: "A nested `password` value would still be logged.",
       tag: "open"
     },
     {
-      id: 395,
+      id: 396,
       date: "December 22, 2026",
       title: "`calculateAge` can pass a user one day early",
       body: "A `YYYY-MM-DD` birth date is parsed as UTC and read in local time. In a Pacific time zone this can shift the date by one day. A UTC server is unaffected. Tests pin `TZ=UTC`.",
       tag: "open"
     },
     {
-      id: 394,
+      id: 395,
       date: "December 22, 2026",
       title: "Test architecture settled for ROA-059",
       body: "Chose Vitest for unit and route tests, pgTAP for database tests, Playwright with axe for end-to-end tests and GitHub Actions for CI. The repo stays public on purpose. Unit tests fake Redis, browser tests use a local Redis stand in, and tests live in their respective folders.",
       tag: "decision"
     },
     {
-      id: 393,
+      id: 394,
       date: "December 22, 2026",
       title: "Shipped ROA-067 to production",
       body: "Preview and production dev log pages work properly, with no Sentry errors.",
       tag: "deployment"
     },
     {
-      id: 392,
+      id: 393,
       date: "December 22, 2026",
       title: "Local verification passed",
       body: "Build succeeded, lint held at the baseline of 102 problems (101 errors, 1 warning), #418 stayed gone, and all eight tabs showed no key warnings in `next dev`.",
@@ -5188,10 +5188,10 @@ optimize: [
     { id: 253, topic: "A blocked request is not an app error", body: "`ERR_BLOCKED_BY_CLIENT` on Sentry requests means something in the browser stopped them, likely an extension. Check monitoring in Incognito." },
     { id: 254, topic: "Local defaults are not production", body: "A schema dump adds grants but did not remove the wider local defaults. Compare permissions before trusting security tests." },
     { id: 255, topic: "Grants and row level security behave differently", body: "A missing grant raises error `42501`. A row hidden by a policy gives no error and changes nothing." },
-    { id: 254, topic: "Config changes need a restart", body: "Editing the config file for testing does not change running containers." },
-    { id: 255, topic: "Every refusal test needs a control", body: "A matching success case shows that the refusal means something." },
-    { id: 256, topic: "One green run does not fix a flaky test", body: "Logs and request durations exposed the delay that retries would have hidden." },
-    { id: 257, topic: "A skipped job can satisfy a required check", body: "Gate design has to account for which events create each check." },
+    { id: 256, topic: "Config changes need a restart", body: "Editing the config file for testing does not change running containers." },
+    { id: 257, topic: "Every refusal test needs a control", body: "A matching success case shows that the refusal means something." },
+    { id: 258, topic: "One green run does not fix a flaky test", body: "Logs and request durations exposed the delay that retries would have hidden." },
+    { id: 259, topic: "A skipped job can satisfy a required check", body: "Gate design has to account for which events create each check." },
     //{ id: 20, topic: "", body: "" },
     //{ id: 20, topic: "", body: "" },
     //{ id: 20, topic: "", body: "" },
