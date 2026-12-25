@@ -4,9 +4,14 @@ import { useEffect, useState } from "react";
 
 export default function LiveRegion({ message, politeness = "polite" }) {
   const [announced, setAnnounced] = useState("");
+  const [lastMessage, setLastMessage] = useState(message);
+
+  if (lastMessage !== message) {
+    setLastMessage(message);
+    setAnnounced("");
+  }
 
   useEffect(() => {
-    setAnnounced("");
     const t = setTimeout(() => setAnnounced(message ?? ""), 50);
     return () => clearTimeout(t);
   }, [message]);
