@@ -1,25 +1,31 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useEffect, useRef, useSyncExternalStore } from "react";
 import Link from 'next/link';
 import { CONSENT_COOKIE, parseConsent, hasConsentDecision } from "../lib/consent";
 import "../css/cookieBanner.css";
 
+const listeners = new Set();
+let dismissed = false; // hides the banner even if the browser refuses the cookie
+
+function subscribe(onChange) {
+  listeners.add(onChange);
+  return () => listeners.delete(onChange);
+}
+
+function needsConsent() {
+  if (dismissed) return false;
+  const match = document.cookie
+    .split("; ")
+    .find((row) => row.startsWith(`${CONSENT_COOKIE}=`));
+  return !hasConsentDecision(parseConsent(match ? match.split("=")[1] : null));
+}
+
+const serverSnapshot = () => false;
+
 export default function CookieBanner() {
-  const [visible, setVisible] = useState(false);
+  const visible = useSyncExternalStore(subscribe, needsConsent, serverSnapshot);
   const bannerRef = useRef(null);
-
-  useEffect(() => {
-    const match = document.cookie
-      .split("; ")
-      .find((row) => row.startsWith(`${CONSENT_COOKIE}=`));
-    const rawValue = match ? match.split("=")[1] : null;
-    const decision = parseConsent(rawValue);
-
-    if (!hasConsentDecision(decision)) {
-      setVisible(true);
-    }
-  }, []);
 
   useEffect(() => {
     const el = bannerRef.current;
@@ -39,6 +45,8 @@ export default function CookieBanner() {
   function setConsentCookie(value) {
     const oneYear = 60 * 60 * 24 * 365;
     document.cookie = `${CONSENT_COOKIE}=${value}; path=/; max-age=${oneYear}; SameSite=Lax`;
+    dismissed = true;
+    listeners.forEach((notify) => notify());
   }
 
   function moveFocusToMain() {
@@ -49,13 +57,11 @@ export default function CookieBanner() {
     setConsentCookie("accepted");
     // PostHog init call goes here once ROA-0XX installs the package.
     // Intentionally left as a marker, not a silent no-op — see note below.
-    setVisible(false);
     moveFocusToMain();
   }
 
   function handleDecline() {
     setConsentCookie("declined");
-    setVisible(false);
     moveFocusToMain();
   }
 
