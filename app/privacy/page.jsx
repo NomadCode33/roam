@@ -7,7 +7,7 @@ export default function Privacy() {
         <div className="hero-inner">
           <span className="hero-eyebrow">Legal · Privacy</span>
           <h1>Privacy Policy of Roam</h1>
-          <p>This policy explains what data we collect, why we collect it, and what rights you have over it. We've tried to write it in plain language — not just legal boilerplate.</p>
+          <p>This policy explains what data we collect, why we collect it, and what rights you have over it. We&apos;ve tried to write it in plain language — not just legal boilerplate.</p>
           <div className="hero-meta">
             <span><strong>Last updated</strong> · December 10, 2026</span>
             <span><strong>Owner</strong> · Roam, Tacoma, WA, USA</span>
@@ -106,7 +106,7 @@ export default function Privacy() {
               </div>
 
               <div className="callout">
-                <p><strong>Community-contributed place data.</strong> Map pins and place data submitted by Users are stored in our <code>places</code> table and may be visible to other Users of the Application as part of Roam's core discovery experience. Do not submit location information you don't want visible to other Users.</p>
+                <p><strong>Community-contributed place data.</strong> Map pins and place data submitted by Users are stored in our <code>places</code> table and may be visible to other Users of the Application as part of Roam&apos;s core discovery experience. Do not submit location information you don&apos;t want visible to other Users.</p>
               </div>
             </section>
 
@@ -115,7 +115,7 @@ export default function Privacy() {
               <h3>Methods of processing</h3>
               <p>The Owner takes appropriate security measures to prevent unauthorized access, disclosure, modification, or unauthorized destruction of the Data. Data processing is carried out using computers and/or IT tools, following organizational procedures strictly related to the purposes indicated. In addition to the Owner, Data may in some cases be accessible to external parties (technical service providers, mail carriers, hosting providers, IT companies, communications agencies) appointed, where necessary, as Data Processors. An updated list of these parties may be requested from the Owner at any time.</p>
               <h3>Place</h3>
-              <p>Data is processed at the Owner's place of operation in Tacoma, WA, United States, and in any other places where the parties involved in processing are located. Depending on the User's location, data transfers may involve transferring Data to a country other than their own — see the relevant sections below for details on where transferred Data is processed.</p>
+              <p>Data is processed at the Owner&apos;s place of operation in Tacoma, WA, United States, and in any other places where the parties involved in processing are located. Depending on the User&apos;s location, data transfers may involve transferring Data to a country other than their own — see the relevant sections below for details on where transferred Data is processed.</p>
               <h3>Retention time</h3>
               <p>Unless specified otherwise, Personal Data is processed and stored for as long as required by the purpose it was collected for, and may be retained longer where required by law or based on User consent.</p>
               <p>To limit abuse, sign-up, login, and password-reset requests are rate-limited. For this we temporarily keep a normalized form of the email address and the IP address in our rate-limiting service (Upstash) for up to two hours.</p>
@@ -152,7 +152,7 @@ export default function Privacy() {
               </details>
 
               <h3>Displaying content from external platforms</h3>
-              <p>These services allow you to view content hosted on external platforms directly within this Application and interact with it. They may still collect web traffic data for the pages on which they're installed, even if you don't directly use them.</p>
+              <p>These services allow you to view content hosted on external platforms directly within this Application and interact with it. They may still collect web traffic data for the pages on which they&apos;re installed, even if you don&apos;t directly use them.</p>
               <details className="sub-processor">
                 <summary>
                   <span>Mapbox Widget<div className="meta-line">Mapbox Inc. · United States</div></span>
@@ -165,14 +165,14 @@ export default function Privacy() {
               </details>
 
               <h3>Registration and authentication</h3>
-              <p>By registering or authenticating, Users allow this Application to identify them and give them access to dedicated services. Some registration services may also collect Personal Data for targeting and profiling purposes; see each service's description for details.</p>
+              <p>By registering or authenticating, Users allow this Application to identify them and give them access to dedicated services. Some registration services may also collect Personal Data for targeting and profiling purposes; see each service&apos;s description for details.</p>
               <details className="sub-processor">
                 <summary>
                   <span>Google OAuth<div className="meta-line">Google Ireland Limited · Ireland</div></span>
                 </summary>
                 <div className="body">
                   <p>A registration and authentication service connected to the Google network.</p>
-                  <p><strong>Personal Data processed:</strong> Trackers, Usage Data, and other Data specified in the service's privacy policy.</p>
+                  <p><strong>Personal Data processed:</strong> Trackers, Usage Data, and other Data specified in the service&apos;s privacy policy.</p>
                   <p><strong>Privacy Policy:</strong> <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">policies.google.com/privacy</a></p>
                 </div>
               </details>
@@ -182,20 +182,20 @@ export default function Privacy() {
                 </summary>
                 <div className="body">
                   <p>A registration and authentication service that lets Users sign in using their Apple ID.</p>
-                  <p><strong>Personal Data processed:</strong> Trackers, Usage Data, and identity token data (such as a verified email or private relay address) as specified in Apple's privacy policy.</p>
+                  <p><strong>Personal Data processed:</strong> Trackers, Usage Data, and identity token data (such as a verified email or private relay address) as specified in Apple&apos;s privacy policy.</p>
                   <p><strong>Privacy Policy:</strong> <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">apple.com/legal/privacy</a></p>
                 </div>
               </details>
 
               <h3>Infrastructure, hosting, and application services</h3>
-              <p>These services store, secure, and operate the core Application on the Owner's behalf.</p>
+              <p>These services store, secure, and operate the core Application on the Owner&apos;s behalf.</p>
 
               <details className="sub-processor">
                 <summary>
                   <span>Supabase<div className="meta-line">Supabase, Inc. · United States</div></span>
                 </summary>
                 <div className="body">
-                  <p>Provides the Application's database, authentication, and file storage infrastructure, including the encrypted storage of account, profile, post, and place data described elsewhere in this policy.</p>
+                  <p>Provides the Application&apos;s database, authentication, and file storage infrastructure, including the encrypted storage of account, profile, post, and place data described elsewhere in this policy.</p>
                   <p><strong>Personal Data processed:</strong> account and profile data, authentication credentials and tokens, posts, comments, place data, and uploaded media.</p>
                   <p><strong>Privacy Policy:</strong> <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">supabase.com/privacy</a></p>
                 </div>
@@ -348,7 +348,7 @@ export default function Privacy() {
             <section id="additional-info-on-collection-and-processing">
               <h2>Additional Information About Data Collection and Processing</h2>
               <h3>Legal action</h3>
-              <p>The User's Personal Data may be used for legal purposes by the Owner in court or in proceedings arising from improper use of this Application. The Owner may be required to disclose Personal Data upon request of public authorities.</p>
+              <p>The User&apos;s Personal Data may be used for legal purposes by the Owner in court or in proceedings arising from improper use of this Application. The Owner may be required to disclose Personal Data upon request of public authorities.</p>
               <h3>System logs and maintenance</h3>
               <p>For operation and maintenance purposes, this Application and third-party services may collect files that record interaction with this Application, or use other Personal Data such as IP address, for this purpose.</p>
               <h3>Changes to this privacy policy</h3>
@@ -364,7 +364,7 @@ export default function Privacy() {
               <h3>Data Controller (or Owner)</h3>
               <p>The natural or legal person who, alone or jointly with others, determines the purposes and means of processing Personal Data, including the security measures for this Application. Unless otherwise specified, the Data Controller is the Owner of this Application.</p>
               <h3>Tracker</h3>
-              <p>Any technology — e.g. Cookies, unique identifiers, web beacons, embedded scripts, e-tags, and fingerprinting — that enables the tracking of Users, for example by accessing or storing information on the User's device.</p>
+              <p>Any technology — e.g. Cookies, unique identifiers, web beacons, embedded scripts, e-tags, and fingerprinting — that enables the tracking of Users, for example by accessing or storing information on the User&apos;s device.</p>
 
               <div className="callout">
                 <p><strong>Data deletion.</strong> You can request deletion of your account and associated Personal Data at any time using the contact details in this document. A self-service account deletion flow within the Application is planned; until it ships, deletion requests are handled manually by the Owner and will be completed within the timeframe required by applicable law.</p>

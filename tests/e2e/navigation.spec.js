@@ -22,3 +22,9 @@ test('dev log: tab follows the URL, including Back', async ({ page }) => {
   await page.goBack();
   await current(page, /Bug Log/);
 });
+test('legal pages show no literal entities', async ({ page }) => {
+  for (const path of ['/privacy', '/terms']) {
+    await page.goto(path);
+    await expect(page.locator('body')).not.toContainText(/&(apos|quot|rsquo);/);
+  }
+});

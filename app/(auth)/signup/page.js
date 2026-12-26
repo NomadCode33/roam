@@ -250,7 +250,7 @@ export default function Signup() {
               aria-describedby={problem?.field === 'tos' ? 'tos-error' : undefined}
             />
             <label className="age-text" htmlFor="tosgate">
-              I agree to Roam's{' '}
+              I agree to Roam&apos;s{' '}
               <Link href="/terms" target="_blank" rel="noopener noreferrer">Terms</Link> and <Link href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</Link>.
             </label>
             {problem?.field === 'tos' && (

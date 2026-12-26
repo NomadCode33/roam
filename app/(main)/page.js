@@ -50,7 +50,7 @@ export default function Home() {
           <div className="feat-icon"><IconFlame size={20} stroke={2} color="#E8C547" /></div>
           <div className="feat-title">Live heatmap</div>
           <div className="feat-desc">
-            See what's trending in your neighborhood right now, filtered by vibe.
+            See what&apos;s trending in your neighborhood right now, filtered by vibe.
           </div>
         </div>
       </section>
@@ -58,7 +58,7 @@ export default function Home() {
       <section className="mission">
         <div className="mission-h">Built for people who actually know their city</div>
         <p className="mission-sub">
-          Roam exists because the best places don't show up on tourist lists.
+          Roam exists because the best places don&apos;t show up on tourist lists.
           They live in the minds of locals — and now they live on the map.
         </p>
         <Link href="/signup" className="mission-cta">Join the map</Link>

@@ -129,7 +129,7 @@ export default function Login() {
     <div className="auth-panel-body">
       <div className="auth-form-inner">
         <h1 className="auth-title">Log in</h1>
-        <div className="auth-sub">Continue to see what's new on the map.</div>
+        <div className="auth-sub">Continue to see what&apos;s new on the map.</div>
 
         <button className="oauth-btn" onClick={handleGoogleLogin}>
           <IconBrandGoogle size={18} stroke={2} aria-hidden="true" />
@@ -208,7 +208,7 @@ export default function Login() {
         </form>
 
         <div className="auth-switch">
-          Don't have an account? <Link href="/signup">Sign up</Link>
+          Don&apos;t have an account? <Link href="/signup">Sign up</Link>
         </div>
       </div>
     </div>

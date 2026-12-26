@@ -148,7 +148,7 @@ export default function AgeGate() {
               aria-describedby={invalid.tos ? 'tos-error' : undefined}
             />
             <label className="age-text" htmlFor="tosgate">
-              I agree to Roam's{' '}
+              I agree to Roam&apos;s{' '}
               <Link href="/terms" target="_blank" rel="noopener noreferrer">Terms</Link> and <Link href="/privacy" target="_blank" rel="noopener noreferrer">Privacy Policy</Link>.
             </label>
             {invalid.tos && <span id="tos-error" className="sr-only">Check this box to continue.</span>}

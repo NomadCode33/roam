@@ -7814,7 +7814,7 @@ function FuturePane() {
     <>
       <div className="dn-content-header">
         <div className="dn-content-title">🔮 <span>Future Updates</span></div>
-        <div className="dn-content-desc">What's coming next for Roam.</div>
+        <div className="dn-content-desc">What&apos;s coming next for Roam.</div>
         <div className="dn-count-line"><span>{items.length}</span> features planned</div>
         {/* Pinned card slot for this tab — renders PINNED.future, or an inherited card via appliesTo; see the Pinned Cards reference block near the top of the file */}
         <PinnedCard id="future" />
