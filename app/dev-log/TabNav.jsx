@@ -7,7 +7,7 @@
 // the server component (page.jsx), already resolved server-side. That split is
 // what makes the dev log's real content show up in the raw HTML response
 // instead of only existing after hydration.
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useOptimistic, useTransition } from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { TABS, DATA, formatCount, VALID_TAB_IDS, DEFAULT_TAB } from "./devlog-data";
 
@@ -177,23 +177,12 @@ const TabNav = ({ activeTabId, activePane, topbarDate }) => {
   const pathname = usePathname();
   const searchParams = useSearchParams();
 
-  // Local state mirrors the server-resolved activeTabId so the sidebar
-  // highlight updates instantly on click, before the server round-trip lands.
-  const [activeTab, setActiveTabState] = useState(activeTabId);
-
-  // Keeps local state in sync with the URL in both directions:
-  //  - back/forward navigation and direct/bookmarked links update `activeTab`
-  //  - clicking a sidebar tab pushes a new URL (see setActiveTab below)
-  // Guards against invalid/missing ?tab= by silently normalizing to the default
-  // rather than rendering a blank pane.
-  useEffect(() => {
-    const urlTab = searchParams.get("tab");
-    const normalized = VALID_TAB_IDS.has(urlTab) ? urlTab : DEFAULT_TAB;
-    if (normalized !== activeTab) {
-      setActiveTabState(normalized);
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchParams]);
+  // The URL is the source of truth. useOptimistic lights up the clicked
+  // button at once, then falls back to the URL value when navigation ends.
+  const urlTab = searchParams.get("tab");
+  const urlActive = VALID_TAB_IDS.has(urlTab) ? urlTab : DEFAULT_TAB;
+  const [activeTab, setOptimisticTab] = useOptimistic(urlActive);
+  const [, startTransition] = useTransition();
 
   // Single entry point for tab switches — updates local state immediately (no
   // flash while the URL updates) and pushes the new query string. The server
@@ -201,8 +190,10 @@ const TabNav = ({ activeTabId, activePane, topbarDate }) => {
   // `scroll: false` keeps ScrollDock's own scroll-restoration behavior intact
   // instead of Next.js jumping the page to top.
   const setActiveTab = (id) => {
-    setActiveTabState(id);
-    router.push(`${pathname}?tab=${id}`, { scroll: false });
+    startTransition(() => {
+      setOptimisticTab(id);
+      router.push(`${pathname}?tab=${id}`, { scroll: false });
+    });
   };
 
   // Ref to the scrollable content container — passed to ScrollDock so it can
@@ -272,7 +263,7 @@ const TabNav = ({ activeTabId, activePane, topbarDate }) => {
             animation exactly like the old eight-div version did. */}
         {/* eslint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- scroll container needs keyboard access (axe scrollable-region-focusable) */}
         <main id="main-content" className="dn-main" ref={mainScrollRef} tabIndex={0} aria-label="Dev log content">
-          <div className="dn-pane active" key={activeTab}>
+          <div className="dn-pane active" key={activeTabId}>
             {activePane}
           </div>
         </main>
