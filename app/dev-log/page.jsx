@@ -21,6 +21,8 @@ import "../../css/devlog.css";
 import TabNav from "./TabNav";
 import { PANES, VALID_TAB_IDS, DEFAULT_TAB } from "./devlog-data";
 
+export const metadata = { title: 'Dev Log | Roam' };
+
 // Next.js passes searchParams as a prop to server components. In Next.js 15+
 // it's a Promise and must be awaited; on 13.4–14 it's a plain object and the
 // await is a harmless no-op, so this form works on both.

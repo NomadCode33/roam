@@ -1,5 +1,7 @@
 import "../../css/legal/terms.css"
 
+export const metadata = { title: 'Terms | Roam' };
+
 export default function Terms() {
   return (
     <main id="main-content" tabIndex={-1} className="terms-page">

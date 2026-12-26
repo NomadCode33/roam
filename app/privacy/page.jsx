@@ -1,5 +1,7 @@
 import "../../css/legal/privacy.css"
 
+export const metadata = { title: 'Privacy Policy | Roam' };
+
 export default function Privacy() {
   return (
     <main id="main-content" tabIndex={-1} className="privacy-page">

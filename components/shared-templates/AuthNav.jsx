@@ -1,7 +1,7 @@
 'use client';
 
 import { usePathname } from 'next/navigation';
-import Link from 'next/link';
+import HomeLink from './HomeLink';
 
 const TAGLINES = {
   '/login': 'Welcome back',
@@ -18,7 +18,7 @@ export default function AuthNav() {
 
   return (
     <nav className="auth-nav">
-      <Link href="/" className="auth-nav-logo">Roam</Link>
+      <HomeLink className="auth-nav-logo" />
       {tagline && <div className="auth-nav-tagline">{tagline}</div>}
     </nav>
   );

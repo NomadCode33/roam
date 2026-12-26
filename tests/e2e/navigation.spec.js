@@ -28,3 +28,20 @@ test('legal pages show no literal entities', async ({ page }) => {
     await expect(page.locator('body')).not.toContainText(/&(apos|quot|rsquo);/);
   }
 });
+
+test('focus restarts at the top after following a link', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('contentinfo').getByRole('link', { name: 'Privacy' }).click();
+  await expect(page).toHaveURL(/\/privacy/);
+  await expect(page.locator('#route-start')).toBeFocused();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('link', { name: 'Skip to main content' })).toBeFocused();
+});
+
+test('logo on / scrolls back to the top', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => window.scrollTo({ top: document.body.scrollHeight, behavior: 'instant' }));
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  await page.locator('.site-nav-logo').dispatchEvent('click');
+  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
+});

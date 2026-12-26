@@ -2,6 +2,7 @@ import { Playfair_Display, DM_Sans, Russo_One, Exo_2 } from "next/font/google"; 
 import "./globals.css";
 import { ToastProvider } from "@/components/toast/ToastProvider";
 import AuthErrorReader from "@/components/auth/AuthErrorReader";
+import RouteFocus from "@/components/a11y/RouteFocus";
 
 // To add in fonts
 // If you don't want size or weight, don't include them
@@ -43,11 +44,13 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
+      data-scroll-behavior="smooth"
       className={`${playfair.variable} ${dmSans.variable} ${russoOne.variable} ${exo2.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <ToastProvider>
           <AuthErrorReader />
+          <RouteFocus />
           <a
             href="#main-content"
             className="sr-only focus:not-sr-only focus:fixed focus:top-[8px] focus:left-[8px] focus:z-[10000] focus:rounded focus:bg-white focus:px-[16px]! focus:py-[8px]! focus:text-black"
