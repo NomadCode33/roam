@@ -45,3 +45,12 @@ test('logo on / scrolls back to the top', async ({ page }) => {
   await page.locator('.site-nav-logo').dispatchEvent('click');
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 });
+
+test('each dev log tab opens at its top', async ({ page }) => {
+  await page.goto('/dev-log?tab=progression');
+  const main = page.locator('.dn-main');
+  await main.evaluate((el) => el.scrollTo({ top: 600, behavior: 'instant' }));
+  await page.getByRole('button', { name: /Bug Log/ }).click();
+  await expect(page).toHaveURL(/tab=bugs/);
+  await expect.poll(() => main.evaluate((el) => el.scrollTop)).toBe(0);
+});

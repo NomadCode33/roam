@@ -7,7 +7,7 @@
 // the server component (page.jsx), already resolved server-side. That split is
 // what makes the dev log's real content show up in the raw HTML response
 // instead of only existing after hydration.
-import { useState, useEffect, useRef, useOptimistic, useTransition } from "react";
+import { useState, useEffect, useLayoutEffect, useRef, useOptimistic, useTransition } from "react";
 import { useRouter, usePathname, useSearchParams } from "next/navigation";
 import { TABS, DATA, formatCount, VALID_TAB_IDS, DEFAULT_TAB } from "./devlog-data";
 
@@ -201,6 +201,10 @@ const TabNav = ({ activeTabId, activePane, topbarDate }) => {
   // this layout (sidebar + topbar stay fixed).
   const mainScrollRef = useRef(null);
 
+  useLayoutEffect(() => {
+    mainScrollRef.current?.scrollTo({ top: 0, behavior: "instant" });
+  }, [activeTabId]);
+
   const sections = [...new Set(TABS.map((t) => t.section))];
 
   // Badge count read straight from the imported DATA object — the same source
@@ -271,7 +275,7 @@ const TabNav = ({ activeTabId, activePane, topbarDate }) => {
 
       {/* Persistent scroll dock — lives outside .dn-main/.dn-pane so it never
           remounts on tab switch; fixed-position via CSS, bottom-right. */}
-      <ScrollDock scrollRef={mainScrollRef} activeTab={activeTab} />
+      <ScrollDock scrollRef={mainScrollRef} activeTab={activeTabId} />
     </div>
   );
 };
